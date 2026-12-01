@@ -59,7 +59,7 @@
       position: fixed;
       top: 0;
       bottom: 0;
-      width: 180px; /* Ancho base */
+      width: 180px;
       background-image: url('descarga-removebg-preview.png');
       background-repeat: no-repeat;
       background-position: center;
@@ -79,12 +79,10 @@
       transform: scaleX(-1);
     }
 
-    /* Ajuste para móvil: ambos lados visibles y suaves */
     @media (max-width: 1023px) {
       .floral-frame {
-        width: 120px; /* Más anchas en móvil */
+        width: 120px;
         opacity: 0.9;
-        /* Degradado para que se difuminen hacia el centro */
         -webkit-mask-image: linear-gradient(to right, black 40%, transparent 100%);
         mask-image: linear-gradient(to right, black 40%, transparent 100%);
       }
@@ -95,7 +93,6 @@
       .floral-frame-right {
         background-position: right center;
         background-size: auto 100%;
-        /* Invertimos el degradado para el lado derecho */
         -webkit-mask-image: linear-gradient(to left, black 40%, transparent 100%);
         mask-image: linear-gradient(to left, black 40%, transparent 100%);
       }
@@ -112,7 +109,6 @@
 
     @keyframes title-appear { 0% { opacity: 0; scale: .94; filter: blur(4px); } 20%, 72% { opacity: 1; scale: 1; filter: blur(0); } 100% { opacity: 0; scale: 1.02; filter: blur(2px); } }
 
-    /* TÍTULO MÁS RESALTADO (ROSA + BRILLO BLANCO) */
     .opening-title {
       position: absolute; left: 50%; top: 50%; z-index: 30; width: max-content; max-width: calc(100vw - 3rem);
       translate: -50% -50%; 
@@ -128,10 +124,8 @@
       animation: title-appear 3500ms ease-in-out 700ms both;
     }
     
-    /* ===== NUEVO MARCO CREATIVO PARA LA FOTO ===== */
     .invitation-card { 
       will-change: transform, opacity, mask-image, border-radius; 
-      /* Borde creativo: esquinas asimétricas y sombra suave */
       border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; 
       box-shadow: 0 20px 40px rgba(231, 84, 128, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.5);
       transition: border-radius 0.3s ease;
@@ -140,11 +134,9 @@
     .sparkle { position: absolute; width: 5px; height: 5px; border-radius: 9999px; background: #f8c8dc; box-shadow: 0 0 8px 3px rgb(231 84 128 / 65%); animation: sparkle-glow 2200ms ease-in-out infinite alternate; }
     @keyframes sparkle-glow { from { opacity: .35; scale: .7; } to { opacity: .9; scale: 1.15; } }
     
-    /* Brillo sutil para el texto negro */
     @keyframes letter-glow-dark { from { text-shadow: 0 0 2px rgba(0,0,0,0.05); } to { text-shadow: 0 0 8px rgba(0,0,0,0.15); } }
     .luminous-text-dark :is(p) { animation: letter-glow-dark 2200ms ease-in-out infinite alternate; }
 
-    /* Brillo para títulos rosas */
     @keyframes letter-glow { from { text-shadow: 0 0 2px rgb(231 84 128 / 15%); } to { text-shadow: 0 0 8px rgb(231 84 128 / 65%); } }
     .luminous-text-rosa :is(h1, h2, .titulo-rosa) { animation: letter-glow 2200ms ease-in-out infinite alternate; }
 
@@ -165,6 +157,143 @@
     .click-sparkle-dot { position: fixed; pointer-events: none; z-index: 9999; width: 6px; height: 6px; translate: -50% -50%; border-radius: 9999px; background: #fff; box-shadow: 0 0 8px 3px rgb(231 84 128 / 75%); animation: click-sparkle-fly 800ms ease-out forwards; }
     @keyframes click-sparkle-fly { 0% { opacity: 1; scale: 1; translate: -50% -50%; } 100% { opacity: 0; scale: .2; translate: calc(-50% + var(--dx)) calc(-50% + var(--dy)); } }
 
+    /* ===== SOBRE DE CIERRE ===== */
+    .cierre-section {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+
+    .sobre-wrapper {
+      perspective: 1200px;
+      cursor: pointer;
+      position: relative;
+      width: min(320px, 80vw);
+      aspect-ratio: 4 / 3;
+      margin: 2rem auto;
+      transition: transform 0.4s ease;
+    }
+
+    .sobre-wrapper:hover { transform: scale(1.03); }
+
+    .sobre {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #fff 0%, #fdf2f6 100%);
+      border: 2px solid #f8c8dc;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(231, 84, 128, 0.25);
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .sobre-solapa {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      background: linear-gradient(160deg, #fbd3e0 0%, #f8c8dc 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(.6,-0.3,.3,1.4);
+      z-index: 3;
+      border-bottom: 1px solid rgba(231,84,128,.15);
+    }
+
+    .sobre-wrapper.abierto .sobre-solapa {
+      transform: rotateX(-180deg);
+    }
+
+    .carta {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 6%;
+      top: 18%;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(231,84,128,.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      transform: translateY(0);
+      transition: transform 1s cubic-bezier(.3,.9,.3,1) 0.35s, opacity .6s ease 0.35s;
+      z-index: 2;
+      opacity: 0;
+    }
+
+    .sobre-wrapper.abierto .carta {
+      transform: translateY(-55%) scale(1.05);
+      opacity: 1;
+      z-index: 5;
+    }
+
+    .carta h2 {
+      font-family: 'Great Vibes', cursive;
+      color: #e75480;
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      line-height: 1.1;
+      margin: 0;
+      text-shadow: 0 0 12px rgba(231,84,128,.35);
+    }
+
+    .carta p {
+      font-family: 'Cormorant Garamond', serif;
+      color: #4a4a4a;
+      font-size: clamp(.85rem, 3vw, 1rem);
+      margin-top: .6rem;
+      letter-spacing: .08em;
+    }
+
+    .sello {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      translate: -50% -50%;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffd6e5, #e75480 70%);
+      box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(231,84,128,.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.4rem;
+      z-index: 4;
+      transition: opacity .4s ease, transform .4s ease;
+    }
+
+    .sobre-wrapper.abierto .sello {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+
+    /* Overlay de transición */
+    .transition-overlay {
+      position: fixed;
+      inset: 0;
+      background: #fdf2f6;
+      z-index: 99999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+
+    .transition-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       body.scroll-locked { overflow: auto !important; height: auto !important; }
@@ -172,6 +301,7 @@
       .opening-title { display: none; }
       .click-sparkle, .click-sparkle-dot { display: none; }
       .parallax-text, .invitation-card, .flower-flight { transition: none; transform: none !important; opacity: 1 !important; filter: none !important; clip-path: none !important; }
+      .sobre-solapa, .carta, .sello { transition: none !important; }
     }
   </style>
 </head>
@@ -182,17 +312,19 @@
   <div class="floral-frame floral-frame-left" aria-hidden="true"></div>
   <div class="floral-frame floral-frame-right" aria-hidden="true"></div>
 
+  <!-- OVERLAY DE TRANSICIÓN -->
+  <div class="transition-overlay" id="transition-overlay" aria-hidden="true"></div>
+
   <!-- CONTENIDO PRINCIPAL -->
   <main class="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-6 sm:px-8 lg:px-12 xl:px-16">
 
     <div class="flex w-full flex-col items-center lg:flex-row lg:items-start lg:gap-12 xl:gap-20 lg:py-12">
 
-      <!-- FOTO (CON EFECTO DE CORAZÓN A MARCO CREATIVO) -->
+      <!-- FOTO -->
       <section aria-label="Fotografía de la quinceañera" class="w-full py-10 lg:sticky lg:top-16 lg:w-[40%] lg:self-start lg:py-16 relative z-30">
         <div id="hero-sticky-wrapper" class="relative w-full lg:sticky lg:top-16">
           <div class="relative inline-block w-full">
             
-            <!-- Capa de flores (Controladas por JS) -->
             <div class="pointer-events-none absolute inset-0 z-20" aria-hidden="true" id="flowers-container">
               <div class="flower-flight w-[31%]" data-heart-x="50%" data-heart-y="50%" data-final-x="7%" data-final-y="8%">
                 <img src="Botánica_y_Elementos_Florales_____-removebg-preview.png" class="flower-art w-full -rotate-12 drop-shadow-lg" alt="">
@@ -224,7 +356,6 @@
 
             <p class="opening-title font-script text-5xl sm:text-6xl" aria-hidden="true">Mis XV años</p>
 
-            <!-- Contenedor de la foto con marco creativo -->
             <div class="invitation-card relative z-10 isolate mx-auto overflow-hidden w-[min(320px,calc(100vw-2rem))] sm:w-[min(360px,calc(100vw-2rem))] lg:w-full aspect-[3/4] min-h-[420px] sm:aspect-[4/5] sm:min-h-0" 
                  id="hero-photo" 
                  style="opacity: 0; transform: scale(0.8); -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><path d=\"M 50,25 C 50,25 35,-5 10,15 C -15,35 15,75 50,95 C 85,75 115,35 90,15 C 65,-5 50,25 50,25 Z\" fill=\"black\" /></svg>'); mask-image: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><path d=\"M 50,25 C 50,25 35,-5 10,15 C -15,35 15,75 50,95 C 85,75 115,35 90,15 C 65,-5 50,25 50,25 Z\" fill=\"black\" /></svg>'); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;">
@@ -234,10 +365,9 @@
         </div>
       </section>
 
-      <!-- INFO CON SCROLL POR SECCIONES -->
+      <!-- INFO -->
       <div class="w-full lg:w-[60%] lg:py-16 flex flex-col items-center relative z-10">
 
-        <!-- SECCIÓN 1: TÍTULO -->
         <section id="seccion-titulo" class="flex min-h-0 md:min-h-[75svh] w-full flex-col items-center justify-center px-4 py-12 md:py-16 text-center">
           <p class="parallax-text mb-4 text-xs uppercase tracking-[.4em] text-texto-secundario sm:text-sm" data-speed="0.04" data-fade="0.8">
             Te invitamos a celebrar
@@ -253,7 +383,6 @@
           </p>
         </section>
 
-        <!-- DIVISOR FLORAL -->
         <div class="flower-divider" aria-hidden="true" data-aos="fade-in" data-aos-duration="800">
           <img src="Botánica_y_Elementos_Florales_____-removebg-preview.png" alt="">
           <img src="descarga__4_-removebg-preview.png" alt="">
@@ -261,14 +390,12 @@
           <img src="descarga__5_-removebg-preview.png" alt="">
         </div>
 
-        <!-- SECCIÓN 2: MENSAJE -->
         <section id="seccion-mensaje" class="flex min-h-0 md:min-h-[75svh] w-full flex-col items-center justify-center px-4 py-12 md:py-16 text-center">
           <p class="parallax-text mx-auto max-w-lg text-lg leading-relaxed text-texto-principal sm:text-xl lg:text-2xl luminous-text-dark" data-speed="0.07" data-fade="1">
             Con la bendición de Dios y el amor de mis padres, quiero compartir contigo la alegría de celebrar esta etapa tan especial de mi vida.
           </p>
         </section>
 
-        <!-- DIVISOR FLORAL -->
         <div class="flower-divider" aria-hidden="true" data-aos="fade-in" data-aos-duration="800">
           <img src="descarga__2_-removebg-preview.png" alt="">
           <img src="descarga__5_-removebg-preview.png" alt="">
@@ -276,7 +403,6 @@
           <img src="descarga__4_-removebg-preview.png" alt="">
         </div>
 
-        <!-- SECCIÓN 3: PADRES -->
         <section id="seccion-papas" class="flex min-h-0 md:min-h-[75svh] w-full flex-col items-center justify-center px-4 py-12 md:py-16 text-center">
           <p class="parallax-text mb-5 text-lg uppercase tracking-[.2em] text-rosa-fuerte sm:text-xl lg:text-2xl luminous-text-rosa" data-speed="0.04" data-fade="0.8">
             Mis padres
@@ -287,7 +413,6 @@
           </p>
         </section>
 
-        <!-- DIVISOR FLORAL -->
         <div class="flower-divider" aria-hidden="true" data-aos="fade-in" data-aos-duration="800">
           <img src="descarga__4_-removebg-preview.png" alt="">
           <img src="Botánica_y_Elementos_Florales_____-removebg-preview.png" alt="">
@@ -295,14 +420,12 @@
           <img src="descarga__2_-removebg-preview.png" alt="">
         </div>
 
-        <!-- SECCIÓN 4: FECHA Y LUGARES -->
         <section id="seccion-fecha" class="flex min-h-0 md:min-h-[85svh] w-full flex-col items-center justify-center px-4 py-12 md:py-16 text-center">
           <p class="parallax-text text-2xl uppercase tracking-[.1em] text-rosa-fuerte sm:text-3xl lg:text-4xl luminous-text-rosa" data-speed="0.08" data-fade="1">
             27 de diciembre<br>de 2026
           </p>
 
           <div class="mt-10 md:mt-12 grid w-full max-w-md gap-8 sm:grid-cols-2 mx-auto">
-            <!-- Ceremonia -->
             <div class="parallax-text flex flex-col items-center" data-speed="0.06" data-fade="0.95">
               <p class="mb-2 text-base font-semibold uppercase tracking-[.2em] text-rosa-fuerte sm:text-lg">
                 Ceremonia
@@ -315,7 +438,6 @@
               </p>
             </div>
 
-            <!-- Recepción -->
             <div class="parallax-text flex flex-col items-center" data-speed="0.06" data-fade="0.95">
               <p class="mb-2 text-base font-semibold uppercase tracking-[.2em] text-rosa-fuerte sm:text-lg">
                 Recepción
@@ -331,7 +453,6 @@
           </div>
         </section>
 
-        <!-- DIVISOR FLORAL -->
         <div class="flower-divider" aria-hidden="true" data-aos="fade-in" data-aos-duration="800">
           <img src="Botánica_y_Elementos_Florales_____-removebg-preview.png" alt="">
           <img src="descarga__2_-removebg-preview.png" alt="">
@@ -339,7 +460,6 @@
           <img src="descarga__5_-removebg-preview.png" alt="">
         </div>
 
-        <!-- SECCIÓN 5: MENSAJE FINAL + PASE -->
         <section id="seccion-final" class="flex min-h-0 md:min-h-[85svh] w-full flex-col items-center justify-center px-4 py-12 md:py-16 text-center">
           <p class="parallax-text mx-auto mb-8 md:mb-10 max-w-md text-lg italic leading-relaxed text-texto-principal sm:text-xl lg:text-2xl luminous-text-dark" data-speed="0.08" data-fade="1">
             ¡Será un placer contar con tu presencia!
@@ -371,6 +491,27 @@
             En el menú del navegador, elige «Instalar aplicación» o «Añadir a pantalla de inicio».
           </p>
         </section>
+
+        <!-- SECCIÓN DE CIERRE CON SOBRE ANIMADO -->
+        <section id="seccion-cierre" class="cierre-section" aria-label="Cierre de la invitación">
+          <p class="text-xs uppercase tracking-[.4em] text-texto-secundario mb-4">Con cariño</p>
+          
+          <div class="sobre-wrapper" id="sobre-wrapper" role="button" tabindex="0" aria-label="Abrir sobre de despedida">
+            <div class="sobre">
+              <div class="sobre-solapa"></div>
+              <div class="carta">
+                <h2>Mis XV años</h2>
+                <p>Zuceth Alejandra</p>
+                <p class="mt-2 text-xs tracking-[.15em]">27 · 12 · 2026</p>
+              </div>
+              <div class="sello">♥</div>
+            </div>
+          </div>
+          
+          <p class="mt-8 text-sm text-texto-secundario italic max-w-xs mx-auto" id="sobre-hint">
+            Toca el sobre para cerrar
+          </p>
+        </section>
       </div>
     </div>
   </main>
@@ -394,25 +535,20 @@
     const heroPhoto = document.querySelector('#hero-photo');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     
-    // Variables de animación
     let currentProgress = 0; 
     let targetProgress = 0;  
     const smoothFactor = 0.04; 
 
-    // Variables de bloqueo
     let hasOpened = false; 
     let isLocked = true; 
     
-    // Tiempo de apertura automática (en milisegundos)
-    const autoOpenDuration = 4000; // 4 segundos para abrirse
+    const autoOpenDuration = 4000;
     const startTime = performance.now();
 
     function animate() {
       const now = performance.now();
       const elapsed = now - startTime;
 
-      /* --- 1. LÓGICA DE APERTURA AUTOMÁTICA Y BLOQUEO --- */
-      
       if (!hasOpened) {
         targetProgress = Math.min(elapsed / autoOpenDuration, 1);
         
@@ -427,7 +563,6 @@
 
       currentProgress += (targetProgress - currentProgress) * smoothFactor;
 
-      // FASE 1: Flores se abren (0 al 50% del progreso)
       let flowerProgress = Math.min(currentProgress / 0.5, 1);
       flowerProgress = 1 - Math.pow(1 - flowerProgress, 3); 
 
@@ -445,7 +580,6 @@
         flower.style.opacity = 1 - (flowerProgress * 0.3);
       });
 
-      // FASE 2: Foto aparece y máscara se expande (50 al 100% del progreso)
       if (heroPhoto) {
         let photoProgress = Math.max(0, (currentProgress - 0.5) / 0.5);
         photoProgress = 1 - Math.pow(1 - photoProgress, 3); 
@@ -453,11 +587,9 @@
         heroPhoto.style.opacity = photoProgress;
         heroPhoto.style.transform = `scale(${0.8 + (0.2 * photoProgress)})`;
 
-        // Máscara
         if (photoProgress > 0.95) {
             heroPhoto.style.webkitMaskImage = 'none';
             heroPhoto.style.maskImage = 'none';
-            // Aquí aplicamos el nuevo border-radius creativo
             heroPhoto.style.borderRadius = '30% 70% 70% 30% / 30% 30% 70% 70%';
         } else {
             heroPhoto.style.webkitMaskImage = "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><path d=\"M 50,25 C 50,25 35,-5 10,15 C -15,35 15,75 50,95 C 85,75 115,35 90,15 C 65,-5 50,25 50,25 Z\" fill=\"black\" /></svg>')";
@@ -466,8 +598,6 @@
         }
       }
 
-      /* --- 2. PARALLAX TEXTOS (SOLO DESKTOP) --- */
-      // Solo aplicamos parallax de texto si ya se desbloqueó el scroll
       if (!isLocked) {
         const scrollY = window.scrollY || window.pageYOffset;
         const viewportH = window.innerHeight;
@@ -508,10 +638,8 @@
     }
 
     if (!reduceMotion) {
-      // Iniciamos la animación
       requestAnimationFrame(animate);
     } else {
-      // Si el usuario prefiere movimiento reducido, desbloqueamos inmediatamente
       document.body.classList.remove('scroll-locked');
     }
 
@@ -593,6 +721,81 @@
       if (event.target.closest('#install-app')) return;
       createSparkleBurst(event.clientX, event.clientY);
     });
+
+    /* ===== SOBRE DE CIERRE Y TRANSICIÓN AL INICIO ===== */
+    const sobreWrapper = document.getElementById('sobre-wrapper');
+    const transitionOverlay = document.getElementById('transition-overlay');
+    const sobreHint = document.getElementById('sobre-hint');
+    let sobreAbierto = false;
+    let transicionEnCurso = false;
+
+    function abrirSobreYVolver() {
+      if (sobreAbierto || transicionEnCurso) return;
+      sobreAbierto = true;
+
+      // Abrir el sobre (animación de solapa y carta)
+      sobreWrapper.classList.add('abierto');
+      sobreHint.textContent = '¡Gracias por acompañarme!';
+
+      // Esperar a que la carta termine de mostrarse (1.6s aprox)
+      setTimeout(() => {
+        if (transicionEnCurso) return;
+        transicionEnCurso = true;
+
+        // Activar overlay de transición (fade a rosa)
+        transitionOverlay.classList.add('active');
+
+        // Cuando el overlay está completamente opaco (0.8s), saltar al inicio
+        setTimeout(() => {
+          // Desactivar parallax temporalmente para evitar saltos visuales
+          const originalScrollBehavior = document.documentElement.style.scrollBehavior;
+          document.documentElement.style.scrollBehavior = 'auto';
+
+          // Scroll instantáneo al inicio mientras está cubierto
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
+          // Restaurar scroll-behavior
+          document.documentElement.style.scrollBehavior = originalScrollBehavior;
+
+          // Cerrar el sobre después de volver al inicio (para que esté listo si se vuelve a bajar)
+          setTimeout(() => {
+            // Quitar overlay suavemente
+            transitionOverlay.classList.remove('active');
+
+            // Resetear el sobre después de que el overlay se haya ido
+            setTimeout(() => {
+              sobreWrapper.classList.remove('abierto');
+              sobreHint.textContent = 'Toca el sobre para cerrar';
+              sobreAbierto = false;
+              transicionEnCurso = false;
+            }, 900);
+          }, 200);
+        }, 850);
+      }, 1600);
+    }
+
+    sobreWrapper.addEventListener('click', abrirSobreYVolver);
+    sobreWrapper.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        abrirSobreYVolver();
+      }
+    });
+
+    /* ===== DETECTAR CUANDO SE LLEGA AL FINAL (opcional: auto-abrir) ===== */
+    // Si quieres que el sobre se abra solo al llegar al final, descomenta:
+    /*
+    const cierreSection = document.getElementById('seccion-cierre');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio > 0.7) {
+          // Auto-abrir después de 1.5s de estar viendo el sobre
+          setTimeout(() => abrirSobreYVolver(), 1500);
+        }
+      });
+    }, { threshold: 0.7 });
+    observer.observe(cierreSection);
+    */
   </script>
 </body>
 </html>
