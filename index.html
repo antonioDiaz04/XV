@@ -101,57 +101,90 @@
     .click-sparkle-dot { position: fixed; pointer-events: none; z-index: 9999; width: 6px; height: 6px; translate: -50% -50%; border-radius: 9999px; background: #fff; box-shadow: 0 0 8px 3px rgb(231 84 128 / 75%); animation: click-sparkle-fly 800ms ease-out forwards; }
     @keyframes click-sparkle-fly { 0% { opacity: 1; scale: 1; translate: -50% -50%; } 100% { opacity: 0; scale: .2; translate: calc(-50% + var(--dx)) calc(-50% + var(--dy)); } }
 
-    /* ===== CARTA INICIAL ===== */
-    #intro-carta {
+    /* ===== SOBRE INICIAL ===== */
+    #intro-sobre {
       position: fixed; inset: 0; z-index: 100000;
-      display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at center, #fdf2f6 0%, #fbd3e0 100%);
-      transition: opacity 1s ease;
-    }
-    #intro-carta.oculta { opacity: 0; pointer-events: none; }
-
-    .carta-intro {
-      width: min(340px, 82vw); aspect-ratio: 3/4;
-      background: linear-gradient(145deg, #fff 0%, #fdf2f6 100%);
-      border: 2px solid #f8c8dc; border-radius: 14px;
-      box-shadow: 0 25px 60px rgba(231,84,128,.35), 0 0 0 6px rgba(255,255,255,.6);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 2rem 1.5rem; text-align: center; position: relative; overflow: hidden;
-      animation: carta-entrada 1.2s cubic-bezier(.2,.75,.25,1) both;
+      background: radial-gradient(circle at center, #fdf2f6 0%, #fbd3e0 100%);
+      transition: opacity 1s ease; cursor: pointer;
     }
-    .carta-intro::before {
-      content: ""; position: absolute; top: -10px; left: 50%; translate: -50% 0;
-      width: 80px; height: 20px; background: #f8c8dc; border-radius: 0 0 40px 40px;
-      box-shadow: 0 2px 6px rgba(231,84,128,.2);
+    #intro-sobre.oculta { opacity: 0; pointer-events: none; }
+
+    .sobre-intro-wrapper {
+      perspective: 1200px; position: relative;
+      width: min(320px, 82vw); aspect-ratio: 4/3;
+      animation: sobre-entrada 1.2s cubic-bezier(.2,.75,.25,1) both;
     }
-    @keyframes carta-entrada {
-      0% { opacity: 0; transform: scale(.7) translateY(40px); }
+    @keyframes sobre-entrada {
+      0% { opacity: 0; transform: scale(.6) translateY(40px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .carta-intro h1 {
+    .sobre-intro {
+      position: absolute; inset: 0;
+      background: linear-gradient(145deg, #fff 0%, #fdf2f6 100%);
+      border: 2px solid #f8c8dc; border-radius: 12px;
+      box-shadow: 0 25px 60px rgba(231,84,128,.35), 0 0 0 6px rgba(255,255,255,.6);
+      overflow: hidden; transform-style: preserve-3d;
+    }
+    .sobre-intro-solapa {
+      position: absolute; top: 0; left: 0; width: 100%; height: 60%;
+      background: linear-gradient(160deg, #fbd3e0 0%, #f8c8dc 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 1.1s cubic-bezier(.6,-0.3,.3,1.4);
+      z-index: 3;
+      border-bottom: 1px solid rgba(231,84,128,.15);
+    }
+    .sobre-intro-wrapper.abierto .sobre-intro-solapa { transform: rotateX(-180deg); }
+
+    .sobre-intro-carta {
+      position: absolute; left: 6%; right: 6%; bottom: 6%; top: 18%;
+      background: #fff; border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(231,84,128,.15);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 1rem; text-align: center;
+      transform: translateY(0); opacity: 0;
+      transition: transform 1s cubic-bezier(.3,.9,.3,1) 0.35s, opacity .6s ease 0.35s;
+      z-index: 2;
+    }
+    .sobre-intro-wrapper.abierto .sobre-intro-carta {
+      transform: translateY(-58%) scale(1.05); opacity: 1; z-index: 5;
+    }
+    .sobre-intro-carta h1 {
       font-family: 'Great Vibes', cursive; color: #e75480;
-      font-size: clamp(2.4rem, 9vw, 3.4rem); line-height: 1; margin: 0;
-      text-shadow: 0 0 18px rgba(231,84,128,.45);
+      font-size: clamp(1.9rem, 7vw, 2.8rem); line-height: 1; margin: 0;
+      text-shadow: 0 0 14px rgba(231,84,128,.4);
     }
-    .carta-intro .nombre {
+    .sobre-intro-carta .nombre {
       font-family: 'Cormorant Garamond', serif; color: #1a1a1a;
-      font-size: clamp(1rem, 4vw, 1.3rem); letter-spacing: .18em; margin-top: 1rem;
+      font-size: clamp(.9rem, 3.6vw, 1.1rem); letter-spacing: .16em; margin-top: .6rem;
     }
-    .carta-intro .fecha {
+    .sobre-intro-carta .fecha {
       font-family: 'Cormorant Garamond', serif; color: #e75480;
-      font-size: clamp(.85rem, 3.5vw, 1rem); letter-spacing: .25em; margin-top: .6rem;
+      font-size: clamp(.75rem, 3vw, .9rem); letter-spacing: .22em; margin-top: .4rem;
     }
-    .carta-intro .linea {
-      width: 60px; height: 1px; background: #f8c8dc; margin: 1.2rem auto;
-    }
-    .carta-intro .corazon {
-      font-size: 1.6rem; color: #e75480; animation: latido 1.6s ease-in-out infinite;
+    .sobre-intro-carta .corazon {
+      font-size: 1.4rem; color: #e75480; margin-top: .5rem;
+      animation: latido 1.6s ease-in-out infinite;
     }
     @keyframes latido { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
-    .carta-intro .toca {
-      font-family: 'Cormorant Garamond', serif; font-size: .8rem; color: #4a4a4a;
-      letter-spacing: .15em; margin-top: 1.4rem; text-transform: uppercase;
-      opacity: .75; animation: parpadeo 2s ease-in-out infinite;
+
+    .sobre-intro-sello {
+      position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+      width: 54px; height: 54px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffd6e5, #e75480 70%);
+      box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(231,84,128,.45);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.4rem; z-index: 4;
+      transition: opacity .4s ease, transform .4s ease;
+    }
+    .sobre-intro-wrapper.abierto .sobre-intro-sello { opacity: 0; transform: translate(-50%,-50%) scale(.6); }
+
+    .sobre-intro-hint {
+      margin-top: 2rem; font-family: 'Cormorant Garamond', serif;
+      font-size: .85rem; color: #4a4a4a; letter-spacing: .2em;
+      text-transform: uppercase; opacity: .75;
+      animation: parpadeo 2s ease-in-out infinite;
     }
     @keyframes parpadeo { 0%,100% { opacity: .4; } 50% { opacity: .9; } }
 
@@ -182,26 +215,32 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       body.scroll-locked { overflow: auto !important; height: auto !important; }
-      .flower-flight, .flower-art, .sparkle, .opening-title, .luminous-text-dark > *, .luminous-text-rosa > *, .click-sparkle, .click-sparkle::before, .click-sparkle::after, .click-sparkle-dot, .flower-divider img, .carta-intro, .carta-intro .corazon, .carta-intro .toca, .sobre-lluvia { animation: none; }
+      .flower-flight, .flower-art, .sparkle, .opening-title, .luminous-text-dark > *, .luminous-text-rosa > *, .click-sparkle, .click-sparkle::before, .click-sparkle::after, .click-sparkle-dot, .flower-divider img, .sobre-intro-wrapper, .sobre-intro-carta .corazon, .sobre-intro-hint, .sobre-lluvia { animation: none; }
       .opening-title { display: none; }
       .click-sparkle, .click-sparkle-dot { display: none; }
       .parallax-text, .invitation-card, .flower-flight { transition: none; transform: none !important; opacity: 1 !important; filter: none !important; clip-path: none !important; }
+      .sobre-intro-solapa, .sobre-intro-carta, .sobre-intro-sello { transition: none !important; }
     }
   </style>
 </head>
 <body class="min-h-screen overflow-x-hidden font-elegante bg-white scroll-locked">
 
-  <!-- CARTA INICIAL -->
-  <div id="intro-carta" role="dialog" aria-label="Invitación">
-    <div class="carta-intro">
-      <h1>Mis XV años</h1>
-      <p class="nombre">Zuceth Alejandra</p>
-      <p class="nombre" style="margin-top:.3rem; font-size:.9em;">Nochebuena Morales</p>
-      <div class="linea"></div>
-      <p class="fecha">27 · 12 · 2026</p>
-      <p class="corazon">♥</p>
-      <p class="toca">Toca para abrir</p>
+  <!-- SOBRE INICIAL -->
+  <div id="intro-sobre" role="dialog" aria-label="Invitación" tabindex="0">
+    <div class="sobre-intro-wrapper" id="sobre-intro-wrapper">
+      <div class="sobre-intro">
+        <div class="sobre-intro-solapa"></div>
+        <div class="sobre-intro-carta">
+          <h1>Mis XV años</h1>
+          <p class="nombre">Zuceth Alejandra</p>
+          <p class="nombre" style="margin-top:.25rem; font-size:.85em;">Nochebuena Morales</p>
+          <p class="fecha">27 · 12 · 2026</p>
+          <p class="corazon">♥</p>
+        </div>
+        <div class="sobre-intro-sello">♥</div>
+      </div>
     </div>
+    <p class="sobre-intro-hint">Toca para abrir</p>
   </div>
 
   <div class="floral-frame floral-frame-left" aria-hidden="true"></div>
@@ -486,7 +525,6 @@
       createSparkleBurst(event.clientX, event.clientY);
     });
 
-    /* ===== LLUVIA DE SOBRES ===== */
     function lanzarLluviaSobres(cantidad = 30, duracion = 3500) {
       if (reduceMotion) return;
       const colores = ['#fff', '#fbd3e0', '#fdf2f6', '#f8c8dc'];
@@ -497,8 +535,7 @@
         sobre.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
         sobre.style.animationDelay = (Math.random() * 1.5) + 's';
         sobre.style.background = `linear-gradient(145deg, ${colores[Math.floor(Math.random()*colores.length)]} 0%, #fbd3e0 100%)`;
-        const escala = 0.6 + Math.random() * 0.8;
-        sobre.style.transform = `scale(${escala})`;
+        sobre.style.transform = `scale(${0.6 + Math.random() * 0.8})`;
         sobre.style.width = (38 + Math.random() * 20) + 'px';
         sobre.style.height = (28 + Math.random() * 14) + 'px';
         document.body.appendChild(sobre);
@@ -506,22 +543,27 @@
       }
     }
 
-    /* ===== CARTA INICIAL ===== */
-    const introCarta = document.getElementById('intro-carta');
+    /* ===== SOBRE INICIAL ===== */
+    const introSobre = document.getElementById('intro-sobre');
+    const sobreWrapper = document.getElementById('sobre-intro-wrapper');
     let introAbierta = false;
 
     function abrirIntro() {
       if (introAbierta) return;
       introAbierta = true;
-      lanzarLluviaSobres(30, 3500);
-      introCarta.classList.add('oculta');
-      document.body.classList.remove('scroll-locked');
-      setTimeout(() => { introCarta.style.display = 'none'; }, 1100);
+
+      sobreWrapper.classList.add('abierto');
+      lanzarLluviaSobres(35, 4000);
+
+      setTimeout(() => {
+        introSobre.classList.add('oculta');
+        document.body.classList.remove('scroll-locked');
+        setTimeout(() => { introSobre.style.display = 'none'; }, 1100);
+      }, 1400);
     }
 
-    introCarta.addEventListener('click', abrirIntro);
-    introCarta.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirIntro(); } });
-    introCarta.setAttribute('tabindex', '0');
+    introSobre.addEventListener('click', abrirIntro);
+    introSobre.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirIntro(); } });
 
     /* ===== BOTÓN VOLVER AL INICIO CON LLUVIA ===== */
     const btnVolver = document.getElementById('btn-volver');
@@ -530,7 +572,7 @@
     btnVolver.addEventListener('click', () => {
       if (volviendo) return;
       volviendo = true;
-      lanzarLluviaSobres(40, 4000);
+      lanzarLluviaSobres(45, 4500);
 
       setTimeout(() => {
         const original = document.documentElement.style.scrollBehavior;
@@ -538,7 +580,7 @@
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         document.documentElement.style.scrollBehavior = original;
         volviendo = false;
-      }, 900);
+      }, 1000);
     });
   </script>
 </body>
