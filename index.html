@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mis XV años | Zuceth Alejandra</title>
+  <title>Mis XV años | Suzeth Alejandra</title>
   <meta name="theme-color" content="#f8c8dc">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -101,7 +101,6 @@
     .click-sparkle-dot { position: fixed; pointer-events: none; z-index: 9999; width: 6px; height: 6px; translate: -50% -50%; border-radius: 9999px; background: #fff; box-shadow: 0 0 8px 3px rgb(231 84 128 / 75%); animation: click-sparkle-fly 800ms ease-out forwards; }
     @keyframes click-sparkle-fly { 0% { opacity: 1; scale: 1; translate: -50% -50%; } 100% { opacity: 0; scale: .2; translate: calc(-50% + var(--dx)) calc(-50% + var(--dy)); } }
 
-    /* ===== SOBRE INICIAL ===== */
     #intro-sobre {
       position: fixed; inset: 0; z-index: 100000;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -188,7 +187,6 @@
     }
     @keyframes parpadeo { 0%,100% { opacity: .4; } 50% { opacity: .9; } }
 
-    /* ===== LLUVIA DE SOBRES ===== */
     .sobre-lluvia {
       position: fixed; top: -60px; pointer-events: none; z-index: 99998;
       width: 44px; height: 32px;
@@ -225,14 +223,13 @@
 </head>
 <body class="min-h-screen overflow-x-hidden font-elegante bg-white scroll-locked">
 
-  <!-- SOBRE INICIAL -->
   <div id="intro-sobre" role="dialog" aria-label="Invitación" tabindex="0">
     <div class="sobre-intro-wrapper" id="sobre-intro-wrapper">
       <div class="sobre-intro">
         <div class="sobre-intro-solapa"></div>
         <div class="sobre-intro-carta">
           <h1>Mis XV años</h1>
-          <p class="nombre">Zuceth Alejandra</p>
+          <p class="nombre">Suzeth Alejandra</p>
           <p class="nombre" style="margin-top:.25rem; font-size:.85em;">Nochebuena Morales</p>
           <p class="fecha">27 · 12 · 2026</p>
           <p class="corazon">♥</p>
@@ -301,7 +298,7 @@
             Mis XV años
           </h1>
           <p class="parallax-text mt-6 text-2xl tracking-[.14em] text-rosa-fuerte sm:text-3xl lg:text-4xl" data-speed="0.06" data-fade="0.9">
-            Zuceth Alejandra
+            Suzeth Alejandra
           </p>
           <p class="parallax-text mt-2 text-lg tracking-[.18em] text-texto-principal sm:text-xl lg:text-2xl" data-speed="0.05" data-fade="0.9">
             Nochebuena Morales
@@ -388,7 +385,7 @@
         <section id="seccion-cierre" class="flex min-h-[60svh] w-full flex-col items-center justify-center px-4 py-16 text-center">
           <p class="text-xs uppercase tracking-[.4em] text-texto-secundario mb-4">Con cariño</p>
           <h2 class="font-script text-4xl sm:text-5xl text-rosa-fuerte luminous-text-rosa mb-2">Mis XV años</h2>
-          <p class="text-lg tracking-[.18em] text-texto-principal">Zuceth Alejandra</p>
+          <p class="text-lg tracking-[.18em] text-texto-principal">Suzeth Alejandra</p>
           <p class="text-sm tracking-[.2em] text-texto-secundario mt-2">Nochebuena Morales</p>
           <div class="my-6 h-px w-16 bg-rosa-oscuro"></div>
           <p class="text-base text-rosa-fuerte tracking-[.15em]">27 · 12 · 2026</p>
@@ -543,7 +540,6 @@
       }
     }
 
-    /* ===== SOBRE INICIAL ===== */
     const introSobre = document.getElementById('intro-sobre');
     const sobreWrapper = document.getElementById('sobre-intro-wrapper');
     let introAbierta = false;
@@ -551,10 +547,8 @@
     function abrirIntro() {
       if (introAbierta) return;
       introAbierta = true;
-
       sobreWrapper.classList.add('abierto');
       lanzarLluviaSobres(35, 4000);
-
       setTimeout(() => {
         introSobre.classList.add('oculta');
         document.body.classList.remove('scroll-locked');
@@ -565,7 +559,6 @@
     introSobre.addEventListener('click', abrirIntro);
     introSobre.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirIntro(); } });
 
-    /* ===== BOTÓN VOLVER AL INICIO CON LLUVIA ===== */
     const btnVolver = document.getElementById('btn-volver');
     let volviendo = false;
 
@@ -573,7 +566,6 @@
       if (volviendo) return;
       volviendo = true;
       lanzarLluviaSobres(45, 4500);
-
       setTimeout(() => {
         const original = document.documentElement.style.scrollBehavior;
         document.documentElement.style.scrollBehavior = 'auto';
