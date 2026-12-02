@@ -97,10 +97,10 @@
       pointer-events: none;
     }
 
-    /* ===== SEPARADORES DE FLORES ===== */
+    /* ===== SEPARADORES DE FLORES CORREGIDOS ===== */
     .separador-floral {
       width: 100%;
-      height: 150px; /* Espacio vertical */
+      height: 140px;
       position: relative;
       pointer-events: none;
       overflow: hidden;
@@ -109,23 +109,24 @@
     .rama-floral {
       position: absolute;
       height: auto;
-      width: 220px; /* Tamaño de la rama */
-      max-width: 50vw;
-      opacity: 0.85;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1));
+      width: 200px;
+      max-width: 55vw;
+      opacity: 0.9;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
     }
 
-    /* Variantes para alternar lados */
+    /* Rama Derecha: Tallo a la derecha, flores hacia el centro (izquierda) */
     .rama-derecha {
-      right: -30px;
+      right: -20px;
       top: 50%;
-      transform: translateY(-50%) rotate(-10deg);
+      transform: translateY(-50%) scaleX(-1) rotate(-15deg); 
     }
 
+    /* Rama Izquierda: Tallo a la izquierda, flores hacia el centro (derecha) */
     .rama-izquierda {
-      left: -30px;
+      left: -20px;
       top: 50%;
-      transform: translateY(-50%) scaleX(-1) rotate(-10deg); /* Invierte la imagen */
+      transform: translateY(-50%) rotate(-15deg);
     }
 
     /* ===== SOBRE INICIAL ===== */
@@ -336,7 +337,7 @@
       </p>
     </section>
 
-    <!-- SEPARADOR: Rama a la derecha (más abajo) -->
+    <!-- SEPARADOR: Rama a la derecha -->
     <div class="separador-floral">
       <img src="3447924d-060b-42b4-8fa0-e64f0d228caf_removalai_preview.png" class="rama-floral rama-derecha" alt="Rama de flores derecha">
     </div>
@@ -359,7 +360,7 @@
       </div>
     </section>
 
-    <!-- SEPARADOR: Rama a la izquierda (más abajo) -->
+    <!-- SEPARADOR: Rama a la izquierda -->
     <div class="separador-floral">
       <img src="3447924d-060b-42b4-8fa0-e64f0d228caf_removalai_preview.png" class="rama-floral rama-izquierda" alt="Rama de flores izquierda">
     </div>
@@ -376,7 +377,7 @@
       <p class="texto-principal text-xs uppercase tracking-[.25em] mb-1" style="font-weight: 700; color: #b02a4e;">Evento exclusivo para adultos</p>
       <p class="texto-principal text-sm mb-12">Agradecemos tu comprensión.</p>
 
-      <!-- Separador final antes del botón (derecha) -->
+      <!-- Separador final antes del botón -->
       <div class="separador-floral" style="margin-bottom: 2rem;">
         <img src="3447924d-060b-42b4-8fa0-e64f0d228caf_removalai_preview.png" class="rama-floral rama-derecha" alt="Rama de flores derecha">
       </div>
