@@ -77,7 +77,6 @@
       z-index: 10;
     }
 
-    /* La foto va al fondo, centrada y recortada en ovalo */
     .foto-espejo {
       position: absolute;
       top: 12%; 
@@ -90,13 +89,56 @@
       border: 2px solid #fff;
     }
 
-    /* El marco del espejo va adelante */
     .marco-espejo {
       position: relative;
       width: 100%;
       display: block;
       z-index: 2;
       pointer-events: none;
+    }
+
+    /* ===== SEPARADORES DE FLORES (RAMAS) ===== */
+    .separador-floral {
+      width: 100%;
+      height: 120px; /* Altura del espacio vacío */
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .rama-floral {
+      position: absolute;
+      height: 160px; /* Tamaño de la rama */
+      width: auto;
+      object-fit: contain;
+      opacity: 0.9;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    }
+
+    /* Diferentes posiciones para que no sea lineal */
+    .rama-izquierda {
+      left: -20px;
+      transform: rotate(-15deg);
+    }
+    .rama-derecha {
+      right: -20px;
+      transform: rotate(15deg) scaleX(-1);
+    }
+    .rama-centro {
+      left: 50%;
+      transform: translateX(-50%) rotate(0deg);
+    }
+    .rama-izq-arriba {
+      left: 10%;
+      transform: rotate(-30deg) scale(0.8);
+      top: -20px;
+    }
+    .rama-der-abajo {
+      right: 10%;
+      transform: rotate(25deg) scaleX(-1) scale(0.9);
+      bottom: -20px;
     }
 
     /* ===== SOBRE INICIAL ===== */
@@ -227,7 +269,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       body.scroll-locked { overflow: auto !important; height: auto !important; }
-      .luminous-text-rosa > *, .click-sparkle, .sobre-intro-wrapper, .sobre-intro-hint, .sobre-lluvia { animation: none; }
+      .luminous-text-rosa > *, .click-sparkle, .sobre-intro-wrapper, .sobre-intro-hint, .sobre-lluvia, .rama-floral { animation: none; }
       .click-sparkle { display: none; }
       .sobre-intro-solapa, .sobre-intro-carta, .sobre-intro-sello { transition: none !important; }
     }
@@ -259,7 +301,6 @@
     <!-- SECCIÓN HERO (PORTADA) -->
     <section class="seccion-contenido" style="min-height: 100svh; justify-content: flex-start; padding-top: 10vh;">
       
-      <!-- TEXTO SUPERIOR -->
       <div class="mt-4 mb-2">
         <p class="texto-principal text-xs sm:text-sm uppercase tracking-[.4em]">Te invitamos a celebrar</p>
         <h1 class="titulo-seccion luminous-text-rosa text-5xl sm:text-6xl md:text-7xl leading-none mt-2">Mis XV años</h1>
@@ -271,7 +312,6 @@
         <img src="Espejo con rosas ovalo.png" alt="Marco de espejo con rosas" class="marco-espejo">
       </div>
 
-      <!-- TEXTO INFERIOR -->
       <div class="mt-4">
         <p class="texto-principal text-2xl sm:text-3xl tracking-[.14em] text-rosa-fuerte" style="color: #b02a4e; font-weight: 700;">Suzeth Alejandra</p>
         <p class="texto-principal text-lg sm:text-xl tracking-[.18em] mt-2">Nochebuena Morales</p>
@@ -283,12 +323,22 @@
       </div>
     </section>
 
+    <!-- SEPARADOR: Rama a la derecha -->
+    <div class="separador-floral">
+      <img src="3447924d-060b-42b4-8fa0-e64f0d228caf_removalai_preview.png" class="rama-floral rama-derecha" alt="">
+    </div>
+
     <!-- SECCIÓN MENSAJE -->
     <section class="seccion-contenido" style="min-height: 50svh;">
       <p class="texto-principal max-w-lg text-lg sm:text-xl leading-relaxed mx-auto">
         Con la bendición de Dios y el amor de mis padres, quiero compartir contigo la alegría de celebrar esta etapa tan especial de mi vida.
       </p>
     </section>
+
+    <!-- SEPARADOR: Rama a la izquierda -->
+    <div class="separador-floral">
+      <img src="3447924d-060b-42b4-8fa0-e64f0d228caf_removalai_preview.png" class="rama-floral rama-izquierda" alt="">
+    </div>
 
     <!-- SECCIÓN PADRES -->
     <section class="seccion-contenido" style="min-height: 50svh;">
@@ -298,6 +348,11 @@
         Amairany Gpe. Morales Nochebuena
       </p>
     </section>
+
+    <!-- SEPARADOR: Rama al centro -->
+    <div class="separador-floral">
+      <img src="3447924d-060b-42b4-8fa0-e64f0d228caf_removalai_preview.png" class="rama-floral rama-centro" alt="">
+    </div>
 
     <!-- SECCIÓN FECHA Y LUGAR -->
     <section class="seccion-contenido" style="min-height: 60svh;">
@@ -317,6 +372,11 @@
       </div>
     </section>
 
+    <!-- SEPARADOR: Rama un poco más arriba a la izquierda -->
+    <div class="separador-floral">
+      <img src="3447924d-060b-42b4-8fa0-e64f0d228caf_removalai_preview.png" class="rama-floral rama-izq-arriba" alt="">
+    </div>
+
     <!-- SECCIÓN PASE Y CIERRE -->
     <section class="seccion-contenido" style="padding-bottom: 6rem; min-height: 70svh;">
       <h2 class="titulo-seccion luminous-text-rosa text-3xl sm:text-4xl mb-6">¡Será un placer contar con tu presencia!</h2>
@@ -328,6 +388,11 @@
 
       <p class="texto-principal text-xs uppercase tracking-[.25em] mb-1" style="font-weight: 700; color: #b02a4e;">Evento exclusivo para adultos</p>
       <p class="texto-principal text-sm mb-12">Agradecemos tu comprensión.</p>
+
+      <!-- Separador final antes del botón -->
+      <div class="separador-floral" style="margin-bottom: 2rem;">
+        <img src="3447924d-060b-42b4-8fa0-e64f0d228caf_removalai_preview.png" class="rama-floral rama-der-abajo" alt="">
+      </div>
 
       <button id="btn-volver" type="button" class="rounded-full border-2 border-rosa-fuerte px-8 py-3 text-xs uppercase tracking-[.2em] text-rosa-fuerte transition hover:bg-rosa-fuerte hover:text-white font-bold">
         Volver al inicio
@@ -345,7 +410,6 @@
     const sobreWrapper = document.getElementById('sobre-intro-wrapper');
     let introAbierta = false;
 
-    // Abrir sobre
     function abrirIntro() {
       if (introAbierta) return;
       introAbierta = true;
@@ -361,7 +425,6 @@
     introSobre.addEventListener('click', abrirIntro);
     introSobre.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirIntro(); } });
 
-    // Volver al inicio
     const btnVolver = document.getElementById('btn-volver');
     let volviendo = false;
     btnVolver.addEventListener('click', () => {
@@ -377,7 +440,6 @@
       }, 1000);
     });
 
-    // Lluvia de sobres
     function lanzarLluviaSobres(cantidad = 30, duracion = 3500) {
       if (reduceMotion) return;
       const colores = ['#fff', '#fbd3e0', '#fdf2f6', '#f8c8dc'];
@@ -396,7 +458,6 @@
       }
     }
 
-    // Brillo al dar clic
     function createSparkleBurst(x, y) {
       if (reduceMotion) return;
       const star = document.createElement('span');
