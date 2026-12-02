@@ -17,9 +17,8 @@
       theme: {
         extend: {
           colors: {
-            rosa: { fondo: '#fdf2f6', pagina: '#ffffff', oscuro: '#f8c8dc', fuerte: '#e75480', suave: '#fbd3e0' },
-            texto: { principal: '#1a1a1a', secundario: '#4a4a4a' },
-            dorado: '#b89b4a',
+            rosa: { fondo: '#fdf2f6', pagina: '#ffffff', oscuro: '#d65f82', fuerte: '#b02a4e', suave: '#fbd3e0' },
+            texto: { principal: '#ffffff', secundario: '#ffffff' },
           },
           fontFamily: {
             script: ['"Great Vibes"', 'cursive'],
@@ -30,17 +29,89 @@
       }
     }
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
   <style>
     html { scroll-behavior: smooth; }
-    body { background: #ffffff; }
+    
+    /* Fondo general rosa difuminado */
+    body { 
+      background: linear-gradient(135deg, #fae2e8 0%, #eeb1c1 50%, #d6788f 100%);
+      background-attachment: fixed;
+      color: #ffffff; 
+    }
+    
     body.scroll-locked { overflow: hidden !important; height: 100vh !important; }
+
+    /* ===== TEXTOS Y TÍTULOS ===== */
+    .titulo-seccion {
+      font-family: 'Great Vibes', cursive;
+      color: #ffffff;
+      text-shadow: 0 4px 15px rgba(176, 42, 78, 0.4), 0 1px 3px rgba(0,0,0,0.2);
+      letter-spacing: 1px;
+    }
+    
+    .texto-blanco-resaltado {
+      font-family: 'Cormorant Garamond', serif;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(176, 42, 78, 0.5);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== DIVISORES Y BORDES ORGÁNICOS ===== */
+    .divisor-organico {
+      width: 100%;
+      height: 40px;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 C200,80 400,0 600,60 C800,120 1000,20 1200,80 L1200,120 L0,120 Z' fill='%23eeb1c1' opacity='0.3'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-repeat: no-repeat;
+      margin: -20px 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ===== SECCIONES ===== */
+    .seccion-contenido {
+      position: relative;
+      width: 100%;
+      padding: 4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 10;
+    }
+
+    /* ===== FOTO EN ÓVALO PERFECTO ===== */
+    .marco-foto-oval {
+      position: relative;
+      width: min(280px, 75vw);
+      aspect-ratio: 3/4; /* Un poco más alto que ancho para que se vea bien el óvalo */
+      margin: 2.5rem auto;
+      border-radius: 50% / 50%; /* Esto crea el óvalo perfecto */
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(176, 42, 78, 0.4);
+      border: 6px solid #ffffff;
+      z-index: 10;
+    }
+    .marco-foto-oval img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center;
+    }
+
+    .flor-decorativa {
+      position: absolute;
+      width: 120px;
+      z-index: 15;
+      filter: drop-shadow(0 5px 15px rgba(176, 42, 78, 0.3));
+      pointer-events: none;
+    }
 
     /* ===== SOBRE INICIAL ===== */
     #intro-sobre {
       position: fixed; inset: 0; z-index: 100000;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: #f4f4f4;
+      background: radial-gradient(circle at center, #fae2e8 0%, #d6788f 100%);
       transition: opacity 1s ease; cursor: pointer;
     }
     #intro-sobre.oculta { opacity: 0; pointer-events: none; }
@@ -57,22 +128,20 @@
     
     .sobre-fondo {
       position: absolute; inset: 0;
-      background-color: #f7f7f7;
-      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      border: 1px solid #e5e5e5; border-radius: 4px;
-      box-shadow: 0 25px 60px rgba(0,0,0,.1);
+      background-color: #fffafb;
+      border: 2px solid #ffffff; border-radius: 8px;
+      box-shadow: 0 25px 60px rgba(176, 42, 78, 0.3);
       z-index: 1;
     }
     
     .sobre-intro-solapa {
       position: absolute; top: 0; left: 0; width: 100%; height: 65%;
-      background: linear-gradient(160deg, #f0f0f0 0%, #e5e5e5 100%);
+      background: linear-gradient(160deg, #fbd3e0 0%, #d65f82 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transition: transform 1.1s cubic-bezier(.6,-0.3,.3,1.4);
       z-index: 3;
-      border-bottom: 1px solid rgba(0,0,0,.05);
-      border-radius: 4px 4px 0 0;
+      border-radius: 6px 6px 0 0;
     }
     .sobre-intro-wrapper.abierto .sobre-intro-solapa { transform: rotateX(-180deg); }
 
@@ -93,22 +162,22 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;
     }
     .carta-mis {
-      font-family: 'Cormorant Garamond', serif; color: #b89b4a;
+      font-family: 'Cormorant Garamond', serif; color: #b02a4e;
       font-size: clamp(1rem, 4vw, 1.4rem); letter-spacing: .35em; margin-bottom: -1rem;
-      text-transform: uppercase; font-weight: 500;
+      text-transform: uppercase; font-weight: 600;
     }
     .carta-xv {
-      font-family: 'Playfair Display', serif; font-style: italic; color: #b89b4a;
+      font-family: 'Playfair Display', serif; font-style: italic; color: #b02a4e;
       font-size: clamp(6rem, 22vw, 9rem); line-height: 1; letter-spacing: -0.1em; margin: 0;
-      text-shadow: 0 4px 10px rgba(184, 155, 74, 0.15);
+      text-shadow: 0 4px 10px rgba(176, 42, 78, 0.2);
     }
     .carta-nombre {
-      font-family: 'Cormorant Garamond', serif; color: #b3747b;
+      font-family: 'Cormorant Garamond', serif; color: #4a4a4a;
       font-size: clamp(1.8rem, 8vw, 2.8rem); letter-spacing: .18em; margin-top: 1.5rem;
       text-transform: uppercase; font-weight: 600;
     }
     .carta-fecha {
-      font-family: 'Cormorant Garamond', serif; color: #b89b4a;
+      font-family: 'Cormorant Garamond', serif; color: #b02a4e;
       font-size: clamp(0.8rem, 3.5vw, 1rem); letter-spacing: .25em; margin-top: 1rem;
       text-transform: uppercase; font-weight: 600;
     }
@@ -116,8 +185,8 @@
     .sobre-intro-sello {
       position: absolute; left: 50%; top: 50%; translate: -50% -50%;
       width: 56px; height: 56px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ffd6e5, #e75480 70%);
-      box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(231,84,128,.45);
+      background: radial-gradient(circle at 35% 30%, #ffd6e5, #b02a4e 70%);
+      box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(176,42,78,.45);
       display: flex; align-items: center; justify-content: center;
       color: #fff; font-size: 1.5rem; z-index: 6;
       transition: opacity .4s ease, transform .4s ease;
@@ -126,28 +195,28 @@
 
     .sobre-intro-hint {
       margin-top: 2.5rem; font-family: 'Cormorant Garamond', serif;
-      font-size: .85rem; color: #4a4a4a; letter-spacing: .2em;
-      text-transform: uppercase; opacity: .75;
+      font-size: .9rem; color: #4a4a4a; letter-spacing: .2em;
+      text-transform: uppercase; opacity: .8;
       animation: parpadeo 2s ease-in-out infinite;
     }
-    @keyframes parpadeo { 0%,100% { opacity: .4; } 50% { opacity: .9; } }
+    @keyframes parpadeo { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
 
     /* ===== LLUVIA DE SOBRES ===== */
     .sobre-lluvia {
       position: fixed; top: -60px; pointer-events: none; z-index: 99998;
       width: 44px; height: 32px;
       background: linear-gradient(145deg, #fff 0%, #fbd3e0 100%);
-      border: 1.5px solid #f8c8dc; border-radius: 5px;
-      box-shadow: 0 4px 12px rgba(231,84,128,.25);
+      border: 1.5px solid #d65f82; border-radius: 5px;
+      box-shadow: 0 4px 12px rgba(176,42,78,.25);
       animation: caer-sobre linear forwards;
     }
     .sobre-lluvia::before {
       content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 65%;
-      background: #f8c8dc; clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: #fbd3e0; clip-path: polygon(0 0, 100% 0, 50% 100%);
     }
     .sobre-lluvia::after {
       content: "♥"; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
-      color: #e75480; font-size: 12px; z-index: 2;
+      color: #b02a4e; font-size: 12px; z-index: 2;
     }
     @keyframes caer-sobre {
       0% { transform: translateY(0) rotate(0deg); opacity: 0; }
@@ -156,168 +225,25 @@
       100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
     }
 
-    /* ===== HERO FULL SCREEN (ESTILO IMAGEN) ===== */
-    .hero-fullscreen {
-      position: relative;
-      min-height: 100vh;
-      min-height: 100svh;
-      width: 100%;
-      background-color: #fffafb;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      overflow: hidden;
-    }
-
-    .hero-floral-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('descarga-removebg-preview.png'); /* Aquí va tu imagen de flores de fondo general */
-      background-size: cover;
-      background-position: center;
-      opacity: 0.15; /* Muy sutil para no tapar la foto */
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .hero-foto-container {
-      position: relative;
-      width: 80vw;
-      max-width: 340px;
-      aspect-ratio: 3 / 4;
-      margin-top: 6vh;
-      z-index: 10;
-    }
-
-    /* Marco ovalado para la foto */
-    .hero-foto-marco {
-      position: absolute;
-      inset: 0;
-      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; /* Forma de huevo/óvalo */
-      overflow: hidden;
-      box-shadow: 0 15px 35px rgba(231, 84, 128, 0.2), 0 0 0 8px #fff;
-      background: #fff;
-    }
-    .hero-foto-marco img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    /* Las flores que rodean la foto */
-    .flor-hero {
-      position: absolute;
-      width: 25%; /* Tamaño relativo a la foto */
-      z-index: 15;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
-    }
-    .flor-1 { top: -10%; left: -15%; rotate: -15deg; width: 40%; }
-    .flor-2 { top: 20%; right: -20%; rotate: 20deg; width: 35%; }
-    .flor-3 { bottom: 10%; left: -20%; rotate: -35deg; width: 45%; }
-    .flor-4 { bottom: -10%; right: -10%; rotate: 10deg; width: 30%; }
-    .flor-5 { top: 45%; left: -25%; rotate: 5deg; width: 28%; }
-    .flor-6 { top: 60%; right: -15%; rotate: -10deg; width: 22%; }
-
-    .hero-textos {
-      position: relative;
-      z-index: 20;
-      margin-top: 4vh;
-      text-align: center;
-      padding: 0 1rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .hero-invitacion {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(0.7rem, 2.5vw, 0.9rem);
-      letter-spacing: .35em;
-      color: #4a4a4a;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-xv {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(3.5rem, 12vw, 5rem);
-      color: #e75480;
-      line-height: 1;
-      margin: 0;
-      text-shadow: 0 4px 15px rgba(231, 84, 128, 0.3);
-    }
-
-    .hero-nombre {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.4rem, 5vw, 2rem);
-      color: #e75480;
-      letter-spacing: .15em;
-      margin-top: 0.8rem;
-    }
-
-    .hero-apellidos {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1rem, 3.5vw, 1.3rem);
-      color: #1a1a1a;
-      letter-spacing: .2em;
-      margin-top: 0.4rem;
-    }
-
-    /* Indicador de scroll */
-    .scroll-indicator {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      color: #e75480;
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      opacity: 0.7;
-      animation: bounce 2s infinite;
-      z-index: 20;
-    }
-    @keyframes bounce {
-      0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
-      40% { transform: translateY(-10px) translateX(-50%); }
-      60% { transform: translateY(-5px) translateX(-50%); }
-    }
-
-    /* Resto de estilos para las secciones de abajo */
-    .parallax-text { will-change: transform, opacity, filter; transition: transform 120ms linear, opacity 120ms linear, filter 120ms linear; }
-    @keyframes letter-glow-dark { from { text-shadow: 0 0 2px rgba(0,0,0,0.05); } to { text-shadow: 0 0 8px rgba(0,0,0,0.15); } }
-    .luminous-text-dark :is(p) { animation: letter-glow-dark 2200ms ease-in-out infinite alternate; }
-    @keyframes letter-glow { from { text-shadow: 0 0 2px rgb(231 84 128 / 15%); } to { text-shadow: 0 0 8px rgb(231 84 128 / 65%); } }
+    /* ===== ANIMACIONES SUAVES ===== */
+    @keyframes letter-glow { from { text-shadow: 0 0 2px rgb(255 255 255 / 15%); } to { text-shadow: 0 0 8px rgb(255 255 255 / 65%); } }
     .luminous-text-rosa :is(h1, h2, .titulo-rosa) { animation: letter-glow 2200ms ease-in-out infinite alternate; }
 
-    .flower-divider { display: flex; align-items: center; justify-content: center; gap: 1.25rem; width: 100%; padding: 2rem 1rem; }
-    .flower-divider::before, .flower-divider::after { content: ""; flex: 1; height: 1px; max-width: 220px; background: linear-gradient(to right, transparent, #f8c8dc, transparent); }
-    .flower-divider img { width: 56px; height: 56px; object-fit: contain; filter: drop-shadow(0 0 6px rgb(231 84 128 / 35%)); animation: divider-sway 4s ease-in-out infinite alternate; }
-    .flower-divider img:nth-child(2) { width: 36px; height: 36px; animation-delay: 600ms; }
-    .flower-divider img:nth-child(4) { width: 36px; height: 36px; animation-delay: 1200ms; }
-    @keyframes divider-sway { from { rotate: -6deg; scale: .95; } to { rotate: 6deg; scale: 1.05; } }
-
-    .click-sparkle { position: fixed; pointer-events: none; z-index: 9999; width: 10px; height: 10px; translate: -50% -50%; border-radius: 9999px; background: radial-gradient(circle, #fff 0%, #ffd6e5 40%, #e75480 100%); box-shadow: 0 0 6px 2px rgb(255 255 255 / 90%), 0 0 14px 6px rgb(231 84 128 / 70%), 0 0 26px 10px rgb(248 200 220 / 50%); animation: click-sparkle-burst 900ms cubic-bezier(.2,.75,.25,1) forwards; }
+    .click-sparkle { position: fixed; pointer-events: none; z-index: 9999; width: 10px; height: 10px; translate: -50% -50%; border-radius: 9999px; background: radial-gradient(circle, #fff 0%, #ffd6e5 40%, #b02a4e 100%); box-shadow: 0 0 6px 2px rgb(255 255 255 / 90%), 0 0 14px 6px rgb(176 42 78 / 70%); animation: click-sparkle-burst 900ms cubic-bezier(.2,.75,.25,1) forwards; }
     @keyframes click-sparkle-burst { 0% { opacity: 1; scale: .3; filter: blur(0); } 40% { opacity: 1; scale: 1.4; } 100% { opacity: 0; scale: 2.4; filter: blur(6px); } }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       body.scroll-locked { overflow: auto !important; height: auto !important; }
-      .luminous-text-dark > *, .luminous-text-rosa > *, .click-sparkle, .flower-divider img, .sobre-intro-wrapper, .sobre-intro-hint, .sobre-lluvia, .scroll-indicator { animation: none; }
-      .click-sparkle, .click-sparkle-dot { display: none; }
-      .parallax-text { transition: none; transform: none !important; opacity: 1 !important; filter: none !important; }
+      .luminous-text-rosa > *, .click-sparkle, .sobre-intro-wrapper, .sobre-intro-hint, .sobre-lluvia { animation: none; }
+      .click-sparkle { display: none; }
       .sobre-intro-solapa, .sobre-intro-carta, .sobre-intro-sello { transition: none !important; }
     }
   </style>
 </head>
-<body class="min-h-screen overflow-x-hidden font-elegante bg-white scroll-locked">
+<body class="min-h-screen overflow-x-hidden font-elegante scroll-locked">
 
-  <!-- SOBRE INICIAL (Diseño Elegante) -->
+  <!-- SOBRE INICIAL -->
   <div id="intro-sobre" role="dialog" aria-label="Invitación" tabindex="0">
     <div class="sobre-intro-wrapper" id="sobre-intro-wrapper">
       <div class="sobre-fondo"></div>
@@ -336,177 +262,106 @@
   </div>
 
   <!-- CONTENIDO PRINCIPAL -->
-  <main class="relative z-10 w-full flex flex-col items-center">
+  <main class="relative z-10 w-full flex flex-col items-center overflow-hidden">
 
-    <!-- SECCIÓN HERO FULLSCREEN (Igual a la foto que enviaste) -->
-    <section class="hero-fullscreen">
-      <!-- Fondo sutil de flores -->
-      <div class="hero-floral-bg"></div>
+    <!-- SECCIÓN HERO (PORTADA) -->
+    <section class="seccion-contenido" style="min-height: 100svh; justify-content: flex-start; padding-top: 10vh;">
+      
+      <!-- Flores decorativas en las esquinas -->
+      <img src="Botánica_y_Elementos_Florales_____-removebg-preview.png" class="flor-decorativa" style="top: 5%; left: -5%; width: 40%; transform: rotate(-15deg);" alt="">
+      <img src="descarga__2_-removebg-preview.png" class="flor-decorativa" style="top: 15%; right: -5%; width: 35%; transform: rotate(20deg);" alt="">
+      <img src="descarga__4_-removebg-preview.png" class="flor-decorativa" style="bottom: 15%; left: -10%; width: 35%; transform: rotate(45deg);" alt="">
+      <img src="descarga__5_-removebg-preview.png" class="flor-decorativa" style="bottom: 5%; right: -5%; width: 40%; transform: rotate(-10deg);" alt="">
 
-      <!-- Foto con flores alrededor -->
-      <div class="hero-foto-container">
-        <div class="hero-foto-marco">
-          <img src="1.jpeg" alt="Fotografía de la quinceañera">
-        </div>
-        
-        <!-- Aquí reutilizamos tus imágenes de flores para crear el marco -->
-        <img src="Botánica_y_Elementos_Florales_____-removebg-preview.png" class="flor-hero flor-1" alt="">
-        <img src="descarga__2_-removebg-preview.png" class="flor-hero flor-2" alt="">
-        <img src="descarga__4_-removebg-preview.png" class="flor-hero flor-3" alt="">
-        <img src="descarga__5_-removebg-preview.png" class="flor-hero flor-4" alt="">
-        <img src="Botánica_y_Elementos_Florales_____-removebg-preview.png" class="flor-hero flor-5" style="transform: scaleX(-1);" alt="">
-        <img src="descarga__2_-removebg-preview.png" class="flor-hero flor-6" style="transform: scaleY(-1);" alt="">
+      <p class="texto-blanco-resaltado text-xs sm:text-sm uppercase tracking-[.4em] mb-4">Te invitamos a celebrar</p>
+      
+      <h1 class="titulo-seccion text-5xl sm:text-6xl md:text-7xl leading-none mb-6">Mis XV años</h1>
+      
+      <!-- Foto en Óvalo Perfecto -->
+      <div class="marco-foto-oval">
+        <img src="1.jpeg" alt="Fotografía de la quinceañera">
       </div>
 
-      <!-- Textos debajo de la foto -->
-      <div class="hero-textos">
-        <p class="hero-invitacion">Te invitamos a celebrar</p>
-        <h1 class="hero-xv">Mis XV años</h1>
-        <p class="hero-nombre">Suzeth Alejandra</p>
-        <p class="hero-apellidos">Nochebuena Morales</p>
-      </div>
+      <p class="texto-blanco-resaltado text-2xl sm:text-3xl tracking-[.14em] text-rosa-fuerte mt-4" style="color: #fff; font-weight: 600;">Suzeth Alejandra</p>
+      <p class="texto-blanco-resaltado text-lg sm:text-xl tracking-[.18em] mt-2">Nochebuena Morales</p>
 
-      <!-- Flechita indicando scroll -->
-      <div class="scroll-indicator">
-        <span>Desliza</span>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 flex flex-col items-center gap-1 animate-bounce">
+        <span class="text-[0.65rem] uppercase tracking-[0.2em]">Desliza</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
       </div>
     </section>
 
-    <!-- RESTO DE SECCIONES -->
-    <div class="w-full max-w-4xl flex flex-col items-center px-6 sm:px-8">
+    <div class="divisor-organico"></div>
 
-      <div class="flower-divider" aria-hidden="true" data-aos="fade-in" data-aos-duration="800">
-        <img src="Botánica_y_Elementos_Florales_____-removebg-preview.png" alt="">
-        <img src="descarga__4_-removebg-preview.png" alt="">
-        <img src="descarga__2_-removebg-preview.png" alt="">
-        <img src="descarga__5_-removebg-preview.png" alt="">
-      </div>
+    <!-- SECCIÓN MENSAJE -->
+    <section class="seccion-contenido" style="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px);">
+      <p class="texto-blanco-resaltado max-w-lg text-lg sm:text-xl leading-relaxed mx-auto">
+        Con la bendición de Dios y el amor de mis padres, quiero compartir contigo la alegría de celebrar esta etapa tan especial de mi vida.
+      </p>
+    </section>
 
-      <section id="seccion-mensaje" class="flex min-h-[60svh] w-full flex-col items-center justify-center px-4 py-12 text-center">
-        <p class="parallax-text mx-auto max-w-lg text-lg leading-relaxed text-texto-principal sm:text-xl lg:text-2xl luminous-text-dark" data-speed="0.07" data-fade="1">
-          Con la bendición de Dios y el amor de mis padres, quiero compartir contigo la alegría de celebrar esta etapa tan especial de mi vida.
-        </p>
-      </section>
+    <div class="divisor-organico" style="transform: rotate(180deg);"></div>
 
-      <div class="flower-divider" aria-hidden="true" data-aos="fade-in" data-aos-duration="800">
-        <img src="descarga__2_-removebg-preview.png" alt="">
-        <img src="descarga__5_-removebg-preview.png" alt="">
-        <img src="Botánica_y_Elementos_Florales_____-removebg-preview.png" alt="">
-        <img src="descarga__4_-removebg-preview.png" alt="">
-      </div>
+    <!-- SECCIÓN PADRES -->
+    <section class="seccion-contenido">
+      <h2 class="titulo-seccion text-3xl sm:text-4xl mb-4">Mis Padres</h2>
+      <p class="texto-blanco-resaltado text-xl leading-loose sm:text-2xl">
+        Alejandro Nochebuena Medécigo<br>
+        Amairany Gpe. Morales Nochebuena
+      </p>
+    </section>
 
-      <section id="seccion-papas" class="flex min-h-[60svh] w-full flex-col items-center justify-center px-4 py-12 text-center">
-        <p class="parallax-text mb-5 text-lg uppercase tracking-[.2em] text-rosa-fuerte sm:text-xl lg:text-2xl luminous-text-rosa" data-speed="0.04" data-fade="0.8">
-          Mis padres
-        </p>
-        <p class="parallax-text text-xl leading-loose text-texto-principal sm:text-2xl lg:text-3xl" data-speed="0.08" data-fade="1">
-          Alejandro Nochebuena Medécigo<br>
-          Amairany Gpe. Morales Nochebuena
-        </p>
-      </section>
+    <div class="divisor-organico"></div>
 
-      <div class="flower-divider" aria-hidden="true" data-aos="fade-in" data-aos-duration="800">
-        <img src="descarga__4_-removebg-preview.png" alt="">
-        <img src="Botánica_y_Elementos_Florales_____-removebg-preview.png" alt="">
-        <img src="descarga__5_-removebg-preview.png" alt="">
-        <img src="descarga__2_-removebg-preview.png" alt="">
-      </div>
-
-      <section id="seccion-fecha" class="flex min-h-[70svh] w-full flex-col items-center justify-center px-4 py-12 text-center">
-        <p class="parallax-text text-2xl uppercase tracking-[.1em] text-rosa-fuerte sm:text-3xl lg:text-4xl luminous-text-rosa" data-speed="0.08" data-fade="1">
-          27 de diciembre<br>de 2026
-        </p>
-        <div class="mt-10 md:mt-12 grid w-full max-w-md gap-8 sm:grid-cols-2 mx-auto">
-          <div class="parallax-text flex flex-col items-center" data-speed="0.06" data-fade="0.95">
-            <p class="mb-2 text-base font-semibold uppercase tracking-[.2em] text-rosa-fuerte sm:text-lg">Ceremonia</p>
-            <p class="text-base font-medium text-texto-principal sm:text-lg">5:00 p. m.</p>
-            <p class="mt-2 text-sm leading-relaxed text-texto-secundario sm:text-base">Iglesia de Tres Cruces</p>
-          </div>
-          <div class="parallax-text flex flex-col items-center" data-speed="0.06" data-fade="0.95">
-            <p class="mb-2 text-base font-semibold uppercase tracking-[.2em] text-rosa-fuerte sm:text-lg">Recepción</p>
-            <p class="text-base font-medium text-texto-principal sm:text-lg">7:00 p. m.</p>
-            <p class="mt-2 text-sm leading-relaxed text-texto-secundario sm:text-base">Salón Don Beto<br>Huejutla de Reyes, Hidalgo</p>
-          </div>
+    <!-- SECCIÓN FECHA Y LUGAR -->
+    <section class="seccion-contenido" style="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px);">
+      <h2 class="titulo-seccion text-4xl sm:text-5xl mb-8">27 de Diciembre<br>de 2026</h2>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-lg">
+        <div>
+          <p class="texto-blanco-resaltado text-lg uppercase tracking-[.2em] mb-2" style="font-weight: 700;">Ceremonia</p>
+          <p class="texto-blanco-resaltado text-base mb-1" style="font-weight: 600;">5:00 p. m.</p>
+          <p class="texto-blanco-resaltado text-sm">Iglesia de Tres Cruces</p>
         </div>
-      </section>
-
-      <div class="flower-divider" aria-hidden="true" data-aos="fade-in" data-aos-duration="800">
-        <img src="Botánica_y_Elementos_Florales_____-removebg-preview.png" alt="">
-        <img src="descarga__2_-removebg-preview.png" alt="">
-        <img src="descarga__4_-removebg-preview.png" alt="">
-        <img src="descarga__5_-removebg-preview.png" alt="">
-      </div>
-
-      <section id="seccion-final" class="flex min-h-[70svh] w-full flex-col items-center justify-center px-4 py-12 text-center">
-        <p class="parallax-text mx-auto mb-8 md:mb-10 max-w-md text-lg italic leading-relaxed text-texto-principal sm:text-xl lg:text-2xl luminous-text-dark" data-speed="0.08" data-fade="1">
-          ¡Será un placer contar con tu presencia!
-        </p>
-        <p class="parallax-text mb-6 md:mb-8 h-px w-20 bg-rosa-oscuro" data-speed="0.04" data-fade="0.8"></p>
-        <p class="parallax-text mb-3 md:mb-4 text-lg font-semibold uppercase tracking-[.3em] text-rosa-fuerte sm:text-xl lg:text-2xl luminous-text-rosa" data-speed="0.04" data-fade="0.85">Pase personal</p>
-        <p class="parallax-text text-xl tracking-[.14em] text-texto-principal sm:text-2xl lg:text-3xl" data-speed="0.06" data-fade="0.95">___ persona</p>
-        <div class="mt-10 md:mt-12 parallax-text max-w-xs" data-speed="0.05" data-fade="0.9">
-          <p class="text-xs font-semibold uppercase tracking-[.25em] text-rosa-fuerte sm:text-sm mb-2">Evento exclusivo para adultos</p>
-          <p class="text-sm leading-relaxed text-texto-secundario sm:text-base">Agradecemos tu comprensión.</p>
+        <div>
+          <p class="texto-blanco-resaltado text-lg uppercase tracking-[.2em] mb-2" style="font-weight: 700;">Recepción</p>
+          <p class="texto-blanco-resaltado text-base mb-1" style="font-weight: 600;">7:00 p. m.</p>
+          <p class="texto-blanco-resaltado text-sm">Salón Don Beto<br>Huejutla de Reyes, Hidalgo</p>
         </div>
-        <button id="install-app" type="button" hidden class="mt-10 md:mt-12 rounded-full border-2 border-rosa-fuerte px-8 py-3 text-xs uppercase tracking-[.2em] text-rosa-fuerte transition hover:bg-rosa-fuerte hover:text-white sm:text-sm">Instalar invitación</button>
-        <p id="install-help" hidden class="mx-auto mt-6 max-w-xs text-sm leading-relaxed text-texto-secundario sm:text-base">En el menú del navegador, elige «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
-      </section>
+      </div>
+    </section>
 
-      <section id="seccion-cierre" class="flex min-h-[60svh] w-full flex-col items-center justify-center px-4 py-16 text-center">
-        <p class="text-xs uppercase tracking-[.4em] text-texto-secundario mb-4">Con cariño</p>
-        <h2 class="font-script text-4xl sm:text-5xl text-rosa-fuerte luminous-text-rosa mb-2">Mis XV años</h2>
-        <p class="text-lg tracking-[.18em] text-texto-principal">Suzeth Alejandra</p>
-        <p class="text-sm tracking-[.2em] text-texto-secundario mt-2">Nochebuena Morales</p>
-        <div class="my-6 h-px w-16 bg-rosa-oscuro"></div>
-        <p class="text-base text-rosa-fuerte tracking-[.15em]">27 · 12 · 2026</p>
-        <button id="btn-volver" type="button" class="mt-10 rounded-full border-2 border-rosa-fuerte px-8 py-3 text-xs uppercase tracking-[.2em] text-rosa-fuerte transition hover:bg-rosa-fuerte hover:text-white">
-          Volver al inicio
-        </button>
-      </section>
+    <div class="divisor-organico" style="transform: rotate(180deg);"></div>
 
-    </div>
+    <!-- SECCIÓN PASE Y CIERRE -->
+    <section class="seccion-contenido" style="padding-bottom: 6rem;">
+      <h2 class="titulo-seccion text-3xl sm:text-4xl mb-4">¡Será un placer contar con tu presencia!</h2>
+      
+      <div class="w-16 h-px bg-white/50 my-6"></div>
+      
+      <p class="texto-blanco-resaltado text-lg uppercase tracking-[.3em] mb-2" style="font-weight: 700;">Pase personal</p>
+      <p class="texto-blanco-resaltado text-3xl tracking-[.14em] mb-8" style="font-weight: 600;">___ persona</p>
+
+      <p class="texto-blanco-resaltado text-xs uppercase tracking-[.25em] mb-1" style="font-weight: 700;">Evento exclusivo para adultos</p>
+      <p class="texto-blanco-resaltado text-sm mb-10">Agradecemos tu comprensión.</p>
+
+      <button id="btn-volver" type="button" class="rounded-full border-2 border-white px-8 py-3 text-xs uppercase tracking-[.2em] text-white transition hover:bg-white hover:text-rosa-fuerte font-bold">
+        Volver al inicio
+      </button>
+    </section>
+
   </main>
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
     AOS.init({ duration: 1000, easing: 'ease-out-cubic', once: true, offset: 100, disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches });
 
-    const parallaxTexts = document.querySelectorAll('.parallax-text');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Parallax sutil para el resto de secciones
-    function animate() {
-      const scrollY = window.scrollY || window.pageYOffset;
-      const viewportH = window.innerHeight;
-      const isDesktop = window.innerWidth >= 1024;
-      
-      parallaxTexts.forEach((el) => {
-        if (!isDesktop) { el.style.transform = 'none'; el.style.opacity = '1'; el.style.filter = 'none'; return; }
-        const rect = el.getBoundingClientRect();
-        const centerY = rect.top + rect.height / 2;
-        const distance = Math.abs(centerY - viewportH / 2);
-        let progress = Math.min(distance / (viewportH * 0.65), 1);
-        progress = Math.pow(progress, 1.2);
-        const fadeStrength = parseFloat(el.dataset.fade || '1');
-        const minOpacity = 0.05 + (1 - fadeStrength) * 0.25;
-        const opacity = 1 - progress * (1 - minOpacity);
-        const speed = parseFloat(el.dataset.speed || '0.05');
-        const offset = (scrollY - (el.offsetTop - viewportH / 2)) * speed * 0.15;
-        const blur = progress * 4 * fadeStrength;
-        el.style.transform = `translate3d(0, ${offset}px, 0)`;
-        el.style.opacity = opacity.toFixed(3);
-        el.style.filter = `blur(${blur.toFixed(2)}px)`;
-      });
-      requestAnimationFrame(animate);
-    }
-    if (!reduceMotion) requestAnimationFrame(animate);
-
-    // Lógica del sobre
     const introSobre = document.getElementById('intro-sobre');
     const sobreWrapper = document.getElementById('sobre-intro-wrapper');
     let introAbierta = false;
 
+    // Abrir sobre
     function abrirIntro() {
       if (introAbierta) return;
       introAbierta = true;
@@ -522,7 +377,7 @@
     introSobre.addEventListener('click', abrirIntro);
     introSobre.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirIntro(); } });
 
-    // Botón volver al inicio
+    // Volver al inicio
     const btnVolver = document.getElementById('btn-volver');
     let volviendo = false;
     btnVolver.addEventListener('click', () => {
@@ -557,7 +412,7 @@
       }
     }
 
-    // Efectos de clic
+    // Brillo al dar clic
     function createSparkleBurst(x, y) {
       if (reduceMotion) return;
       const star = document.createElement('span');
@@ -567,31 +422,9 @@
       setTimeout(() => star.remove(), 950);
     }
     document.addEventListener('pointerdown', (event) => {
-      if (event.target.closest('#install-app')) return;
+      if (event.target.closest('#btn-volver')) return;
       createSparkleBurst(event.clientX, event.clientY);
     });
-
-    // Lógica PWA
-    const installButton = document.querySelector('#install-app');
-    const installHelp = document.querySelector('#install-help');
-    let installPrompt;
-    const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const isStandalone = navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
-    installButton.hidden = isStandalone || isIos;
-    if (isIos && !isStandalone) { installHelp.textContent = 'Para instalar en iPhone: abre en Safari, toca Compartir y elige «Añadir a pantalla de inicio».'; installHelp.hidden = false; }
-    else { installHelp.hidden = isStandalone; }
-    window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); installPrompt = event; installButton.hidden = false; installHelp.hidden = true; });
-    installButton.addEventListener('click', async () => {
-      if (!installPrompt) { installHelp.hidden = false; return; }
-      await installPrompt.prompt();
-      const { outcome } = await installPrompt.userChoice;
-      installPrompt = null;
-      if (outcome === 'accepted') installButton.hidden = true;
-    });
-    window.addEventListener('appinstalled', () => { installButton.hidden = true; installHelp.hidden = true; });
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
-    }
   </script>
 </body>
 </html>
