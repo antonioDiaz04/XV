@@ -33,15 +33,20 @@
     html { scroll-behavior: smooth; }
     html, body { margin: 0; padding: 0; overflow-x: hidden; }
 
+    /* FONDO GENERAL CON LA IMAGEN OP1 */
     body { 
-      background-color: #ffffff;
+      background-image: url('fondo op1.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
       color: #1a1a1a;
       font-family: 'Lato', Arial, sans-serif;
     }
     
     body.scroll-locked { overflow: hidden !important; height: 100vh !important; }
 
-    /* ===== TEXTOS Y TÍTULOS (legibles) ===== */
+    /* ===== TEXTOS Y TÍTULOS ===== */
     .titulo-seccion {
       font-family: 'Playfair Display', Georgia, serif;
       color: #b02a4e;
@@ -55,6 +60,20 @@
       color: #1a1a1a;
       font-weight: 400;
       letter-spacing: 0.3px;
+    }
+
+    /* ===== NUEVO CONTENEDOR BLANCO BORROSO PARA TEXTOS ===== */
+    .caja-texto-difuminada {
+      background-color: rgba(255, 255, 255, 0.75); /* Blanco semitransparente */
+      backdrop-filter: blur(8px); /* Efecto borroso */
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 8px 32px rgba(176, 42, 78, 0.1); /* Sombra suave */
+      width: 100%;
+      max-width: 480px;
+      margin: 1.5rem auto;
     }
 
     /* ===== SECCIONES ===== */
@@ -98,7 +117,7 @@
       pointer-events: none;
     }
 
-    /* ===== SEPARADORES DE FLORES (pegados a la orilla, sin recorte, con sombra) ===== */
+    /* ===== SEPARADORES DE FLORES ===== */
     .separador-floral {
       position: relative;
       width: 100vw;
@@ -121,7 +140,7 @@
       width: 340px;
       max-width: 85vw;
       opacity: 0.95;
-      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.22)) drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+      filter: drop-shadow(0 6px 12px rgba(214, 95, 130, 0.40)) drop-shadow(0 2px 4px rgba(176, 42, 78, 0.30));
     }
 
     .rama-derecha {
@@ -228,7 +247,6 @@
     }
     @keyframes parpadeo { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
 
-    /* ===== LLUVIA DE SOBRES ===== */
     .sobre-lluvia {
       position: fixed; top: -60px; pointer-events: none; z-index: 99998;
       width: 44px; height: 32px;
@@ -252,7 +270,6 @@
       100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
     }
 
-    /* ===== ANIMACIONES SUAVES ===== */
     @keyframes letter-glow { from { text-shadow: 0 0 2px rgb(176 42 78 / 15%); } to { text-shadow: 0 0 8px rgb(176 42 78 / 45%); } }
     .luminous-text-rosa :is(h1, h2, .titulo-rosa) { animation: letter-glow 2200ms ease-in-out infinite alternate; }
 
@@ -294,17 +311,20 @@
     <!-- SECCIÓN HERO (PORTADA) -->
     <section class="seccion-contenido" style="min-height: 100svh; justify-content: flex-start; padding-top: 6vh;">
       
-      <div class="mt-4 mb-2">
+      <!-- CONTENEDOR BLANCO BORROSO PARA TEXTO -->
+      <div class="caja-texto-difuminada mt-4">
         <p class="texto-principal text-xs sm:text-sm uppercase tracking-[.25em]" style="font-weight: 700;">Te invitamos a celebrar</p>
         <h1 class="titulo-seccion luminous-text-rosa text-4xl sm:text-5xl md:text-6xl mt-2">Mis XV años</h1>
       </div>
       
+      <!-- FOTO FUERA DEL CONTENEDOR PARA QUE SE VEA LIMPIA -->
       <div class="contenedor-espejo">
         <img src="1.jpeg" alt="Fotografía de la quinceañera" class="foto-espejo">
         <img src="Espejo con rosas ovalo.png" alt="Marco de espejo con rosas" class="marco-espejo">
       </div>
 
-      <div class="mt-4">
+      <!-- CONTENEDOR BLANCO BORROSO PARA NOMBRES -->
+      <div class="caja-texto-difuminada mt-4">
         <p class="titulo-seccion text-2xl sm:text-3xl tracking-[.05em]">Suzeth Alejandra</p>
         <p class="texto-principal text-lg sm:text-xl tracking-[.1em] mt-2" style="font-weight: 700;">Nochebuena Morales</p>
       </div>
@@ -322,9 +342,11 @@
 
     <!-- SECCIÓN MENSAJE -->
     <section class="seccion-contenido">
-      <p class="texto-principal max-w-lg text-lg sm:text-xl leading-relaxed mx-auto">
-        Con la bendición de Dios y el amor de mis padres, quiero compartir contigo la alegría de celebrar esta etapa tan especial de mi vida.
-      </p>
+      <div class="caja-texto-difuminada">
+        <p class="texto-principal max-w-lg text-lg sm:text-xl leading-relaxed mx-auto">
+          Con la bendición de Dios y el amor de mis padres, quiero compartir contigo la alegría de celebrar esta etapa tan especial de mi vida.
+        </p>
+      </div>
     </section>
 
     <!-- SEPARADOR: Rama a la izquierda -->
@@ -334,11 +356,13 @@
 
     <!-- SECCIÓN PADRES -->
     <section class="seccion-contenido">
-      <h2 class="titulo-seccion luminous-text-rosa text-3xl sm:text-4xl mb-3">Mis Padres</h2>
-      <p class="texto-principal text-lg sm:text-xl leading-loose" style="font-weight: 700;">
-        Alejandro Nochebuena Medécigo<br>
-        Amairany Gpe. Morales Nochebuena
-      </p>
+      <div class="caja-texto-difuminada">
+        <h2 class="titulo-seccion luminous-text-rosa text-3xl sm:text-4xl mb-3">Mis Padres</h2>
+        <p class="texto-principal text-lg sm:text-xl leading-loose" style="font-weight: 700;">
+          Alejandro Nochebuena Medécigo<br>
+          Amairany Gpe. Morales Nochebuena
+        </p>
+      </div>
     </section>
 
     <!-- SEPARADOR: Rama a la derecha -->
@@ -348,18 +372,20 @@
 
     <!-- SECCIÓN FECHA Y LUGAR -->
     <section class="seccion-contenido">
-      <h2 class="titulo-seccion luminous-text-rosa text-3xl sm:text-4xl mb-6">27 de Diciembre<br>de 2026</h2>
-      
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-lg mx-auto">
-        <div>
-          <p class="texto-principal text-lg uppercase tracking-[.12em] mb-2" style="font-weight: 700; color: #b02a4e;">Ceremonia</p>
-          <p class="texto-principal text-lg mb-1" style="font-weight: 700;">5:00 p. m.</p>
-          <p class="texto-principal text-base">Iglesia de Tres Cruces</p>
-        </div>
-        <div>
-          <p class="texto-principal text-lg uppercase tracking-[.12em] mb-2" style="font-weight: 700; color: #b02a4e;">Recepción</p>
-          <p class="texto-principal text-lg mb-1" style="font-weight: 700;">7:00 p. m.</p>
-          <p class="texto-principal text-base">Salón Don Beto<br>Huejutla de Reyes, Hidalgo</p>
+      <div class="caja-texto-difuminada">
+        <h2 class="titulo-seccion luminous-text-rosa text-3xl sm:text-4xl mb-6">27 de Diciembre<br>de 2026</h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-lg mx-auto">
+          <div>
+            <p class="texto-principal text-lg uppercase tracking-[.12em] mb-2" style="font-weight: 700; color: #b02a4e;">Ceremonia</p>
+            <p class="texto-principal text-lg mb-1" style="font-weight: 700;">5:00 p. m.</p>
+            <p class="texto-principal text-base">Iglesia de Tres Cruces</p>
+          </div>
+          <div>
+            <p class="texto-principal text-lg uppercase tracking-[.12em] mb-2" style="font-weight: 700; color: #b02a4e;">Recepción</p>
+            <p class="texto-principal text-lg mb-1" style="font-weight: 700;">7:00 p. m.</p>
+            <p class="texto-principal text-base">Salón Don Beto<br>Huejutla de Reyes, Hidalgo</p>
+          </div>
         </div>
       </div>
     </section>
@@ -370,23 +396,25 @@
     </div>
 
     <!-- SECCIÓN PASE Y CIERRE -->
-    <section class="seccion-contenido" style="padding-bottom: 4rem;">
-      <h2 class="titulo-seccion luminous-text-rosa text-2xl sm:text-3xl mb-4">¡Será un placer contar con tu presencia!</h2>
-      
-      <div class="w-16 h-px bg-rosa-fuerte/50 my-4 mx-auto"></div>
-      
-      <p class="texto-principal text-lg uppercase tracking-[.15em] mb-2" style="font-weight: 700; color: #b02a4e;">Pase personal</p>
-      <p class="texto-principal text-3xl tracking-[.08em] mb-6" style="font-weight: 700;">___ persona</p>
+    <section id="seccion-final" class="seccion-contenido" style="padding-bottom: 4rem;">
+      <div class="caja-texto-difuminada">
+        <h2 class="titulo-seccion luminous-text-rosa text-2xl sm:text-3xl mb-4">¡Será un placer contar con tu presencia!</h2>
+        
+        <div class="w-16 h-px bg-rosa-fuerte/50 my-4 mx-auto"></div>
+        
+        <p class="texto-principal text-lg uppercase tracking-[.15em] mb-2" style="font-weight: 700; color: #b02a4e;">Pase personal</p>
+        <p id="texto-pase" class="texto-principal text-3xl tracking-[.08em] mb-6" style="font-weight: 700;">___ persona</p>
 
-      <p class="texto-principal text-sm uppercase tracking-[.12em] mb-1" style="font-weight: 700; color: #b02a4e;">Evento exclusivo para adultos</p>
-      <p class="texto-principal text-base mb-6">Agradecemos tu comprensión.</p>
+        <p class="texto-principal text-sm uppercase tracking-[.12em] mb-1" style="font-weight: 700; color: #b02a4e;">Evento exclusivo para adultos</p>
+        <p class="texto-principal text-base mb-6">Agradecemos tu comprensión.</p>
+      </div>
 
       <!-- Separador final antes del botón -->
       <div class="separador-floral der" style="margin-bottom: 1rem;">
         <img src="separador.png" class="rama-floral rama-derecha" alt="Rama de flores derecha">
       </div>
 
-      <button id="btn-volver" type="button" class="rounded-full border-2 border-rosa-fuerte px-8 py-3 text-sm uppercase tracking-[.15em] text-rosa-fuerte transition hover:bg-rosa-fuerte hover:text-white font-bold">
+      <button id="btn-volver" type="button" class="rounded-full border-2 border-rosa-fuerte px-8 py-3 text-sm uppercase tracking-[.15em] text-rosa-fuerte bg-white/80 backdrop-blur-sm transition hover:bg-rosa-fuerte hover:text-white font-bold">
         Volver al inicio
       </button>
     </section>
@@ -397,6 +425,37 @@
   <script>
     AOS.init({ duration: 1000, easing: 'ease-out-cubic', once: true, offset: 100, disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches });
 
+    // ==========================================
+    // LÓGICA DEL PASE DINÁMICO
+    // ==========================================
+    const listaInvitados = {
+      "perez-01": { pases: 2 },
+      "juan-02": { pases: 1 },
+      "gomez-03": { pases: 5 },
+      "abuela-04": { pases: 1 },
+      "amigos-05": { pases: 3 }
+    };
+
+    function configurarPase() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const idInvitado = urlParams.get('id');
+      const textoPaseElement = document.getElementById('texto-pase');
+
+      if (idInvitado && listaInvitados[idInvitado] !== undefined) {
+        const cantidadPases = listaInvitados[idInvitado].pases;
+        textoPaseElement.textContent = `${cantidadPases} ${cantidadPases === 1 ? 'persona' : 'personas'}`;
+      } else if (idInvitado) {
+        textoPaseElement.textContent = "Pase no válido";
+      } else {
+        textoPaseElement.textContent = "___ personas";
+      }
+    }
+    
+    document.addEventListener('DOMContentLoaded', configurarPase);
+
+    // ==========================================
+    // LÓGICA DEL SOBRE Y LLUVIA
+    // ==========================================
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const introSobre = document.getElementById('intro-sobre');
     const sobreWrapper = document.getElementById('sobre-intro-wrapper');
@@ -406,7 +465,7 @@
       if (introAbierta) return;
       introAbierta = true;
       sobreWrapper.classList.add('abierto');
-      lanzarLluviaSobres(35, 4000);
+      
       setTimeout(() => {
         introSobre.classList.add('oculta');
         document.body.classList.remove('scroll-locked');
@@ -417,6 +476,21 @@
     introSobre.addEventListener('click', abrirIntro);
     introSobre.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirIntro(); } });
 
+    // Los sobres caen una sola vez al llegar a la sección final
+    const seccionFinal = document.getElementById('seccion-final');
+    let lluviaFinalLanzada = false;
+    const observadorFinal = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting && introAbierta && !lluviaFinalLanzada) {
+          lluviaFinalLanzada = true;
+          lanzarLluviaSobres(35, 4000);
+          observadorFinal.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    observadorFinal.observe(seccionFinal);
+
+    // Y también al pulsar "Volver al inicio"
     const btnVolver = document.getElementById('btn-volver');
     let volviendo = false;
     btnVolver.addEventListener('click', () => {
