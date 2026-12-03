@@ -100,33 +100,33 @@
     /* ===== SEPARADORES DE FLORES ===== */
     .separador-floral {
       width: 100%;
-      height: 160px; /* Un poco más de altura para acomodar el tamaño */
+      height: 160px;
       position: relative;
       pointer-events: none;
-      overflow: hidden;
+      /* Eliminamos el overflow hidden para que la rama pueda salir del contenedor si es necesario */
     }
 
     .rama-floral {
       position: absolute;
       height: auto;
-      width: 280px; /* Hice las ramas más grandes */
-      max-width: 70vw;
+      width: 340px; /* Hice las ramas aún más grandes */
+      max-width: 85vw; /* Asegura que se vean grandes en móviles */
       opacity: 0.95;
       filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
     }
 
-    /* Rama Derecha: Tallo a la derecha, flores hacia el centro */
+    /* Rama Derecha: Pegada totalmente al borde derecho */
     .rama-derecha {
-      right: -50px; /* Movida más hacia afuera */
+      right: 0; 
       top: 50%;
-      transform: translateY(-50%) scaleX(-1) rotate(-15deg); 
+      transform: translateY(-50%) scaleX(-1) rotate(-20deg); 
     }
 
-    /* Rama Izquierda: Tallo a la izquierda, flores hacia el centro */
+    /* Rama Izquierda: Pegada totalmente al borde izquierdo */
     .rama-izquierda {
-      left: -50px; /* Movida más hacia afuera */
+      left: 0; 
       top: 50%;
-      transform: translateY(-50%) rotate(-15deg);
+      transform: translateY(-50%) rotate(-20deg);
     }
 
     /* ===== SOBRE INICIAL ===== */
