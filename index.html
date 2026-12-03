@@ -97,37 +97,40 @@
       pointer-events: none;
     }
 
-    /* ===== SEPARADORES DE FLORES (pegados a la orilla) ===== */
+    /* ===== SEPARADORES DE FLORES (pegados a la orilla, sin recorte) ===== */
     .separador-floral {
       position: relative;
       width: 100vw;
-      height: 160px;
+      height: auto;
       margin-left: calc(50% - 50vw);
       margin-right: calc(50% - 50vw);
+      padding: 2rem 0;
       pointer-events: none;
-      overflow: hidden;
+      overflow: visible;
+      display: flex;
     }
 
+    .separador-floral.der { justify-content: flex-end; }
+    .separador-floral.izq { justify-content: flex-start; }
+
     .rama-floral {
-      position: absolute;
+      position: relative;
+      display: block;
       height: auto;
       width: 340px;
-      max-width: none;
+      max-width: 85vw;
       opacity: 0.95;
       filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
     }
 
-    /* Ajusta el valor negativo si aún ves hueco (-50px, -70px...) */
     .rama-derecha {
-      right: -30px;
-      top: 50%;
-      transform: translateY(-50%) scaleX(-1) rotate(-20deg); 
+      transform: scaleX(-1) rotate(-20deg);
+      margin-right: -30px;
     }
 
     .rama-izquierda {
-      left: -30px;
-      top: 50%;
-      transform: translateY(-50%) rotate(-20deg);
+      transform: rotate(-20deg);
+      margin-left: -30px;
     }
 
     /* ===== SOBRE INICIAL ===== */
@@ -312,7 +315,7 @@
     </section>
 
     <!-- SEPARADOR: Rama a la derecha -->
-    <div class="separador-floral">
+    <div class="separador-floral der">
       <img src="separador.png" class="rama-floral rama-derecha" alt="Rama de flores derecha">
     </div>
 
@@ -324,7 +327,7 @@
     </section>
 
     <!-- SEPARADOR: Rama a la izquierda -->
-    <div class="separador-floral">
+    <div class="separador-floral izq">
       <img src="separador.png" class="rama-floral rama-izquierda" alt="Rama de flores izquierda">
     </div>
 
@@ -338,7 +341,7 @@
     </section>
 
     <!-- SEPARADOR: Rama a la derecha -->
-    <div class="separador-floral">
+    <div class="separador-floral der">
       <img src="separador.png" class="rama-floral rama-derecha" alt="Rama de flores derecha">
     </div>
 
@@ -361,7 +364,7 @@
     </section>
 
     <!-- SEPARADOR: Rama a la izquierda -->
-    <div class="separador-floral">
+    <div class="separador-floral izq">
       <img src="separador.png" class="rama-floral rama-izquierda" alt="Rama de flores izquierda">
     </div>
 
@@ -378,7 +381,7 @@
       <p class="texto-principal text-sm mb-12">Agradecemos tu comprensión.</p>
 
       <!-- Separador final antes del botón -->
-      <div class="separador-floral" style="margin-bottom: 2rem;">
+      <div class="separador-floral der" style="margin-bottom: 2rem;">
         <img src="separador.png" class="rama-floral rama-derecha" alt="Rama de flores derecha">
       </div>
 
