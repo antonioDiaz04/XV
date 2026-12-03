@@ -33,7 +33,7 @@
     html { scroll-behavior: smooth; }
     html, body { margin: 0; padding: 0; overflow-x: hidden; }
 
-    /* FONDO GENERAL CON LA IMAGEN OP1 */
+    /* FONDO GENERAL */
     body { 
       background-image: url('fondo op1.jpeg');
       background-size: cover;
@@ -62,10 +62,10 @@
       letter-spacing: 0.3px;
     }
 
-    /* ===== CONTENEDOR BLANCO MÁS TRANSPARENTE ===== */
+    /* ===== CONTENEDOR BLANCO BORROSO ===== */
     .caja-texto-difuminada {
-      background-color: rgba(255, 255, 255, 0.45); /* Más transparente */
-      backdrop-filter: blur(10px); /* Un poco más de desenfoque para compensar */
+      background-color: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.4);
       border-radius: 20px;
@@ -117,7 +117,7 @@
       pointer-events: none;
     }
 
-    /* ===== SEPARADORES DE FLORES ===== */
+    /* ===== RAMAS FLORALES CON PARALLAX Y Z-INDEX ===== */
     .separador-floral {
       position: relative;
       width: 100vw;
@@ -128,6 +128,7 @@
       pointer-events: none;
       overflow: visible;
       display: flex;
+      z-index: 5; /* Capa media */
     }
 
     .separador-floral.der { justify-content: flex-end; }
@@ -141,6 +142,7 @@
       max-width: 85vw;
       opacity: 0.95;
       filter: drop-shadow(0 6px 12px rgba(214, 95, 130, 0.40)) drop-shadow(0 2px 4px rgba(176, 42, 78, 0.30));
+      will-change: transform; /* Optimización para Parallax */
     }
 
     .rama-derecha {
@@ -153,18 +155,24 @@
       margin-left: -30px;
     }
 
-    /* ===== SOBRE INICIAL ===== */
+    /* ===== SOBRE INICIAL (Ajustado) ===== */
     #intro-sobre {
       position: fixed; inset: 0; z-index: 100000;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: radial-gradient(circle at center, #fae2e8 0%, #d6788f 100%);
+      /* Mismo fondo que la invitación */
+      background-image: url('fondo op1.jpeg');
+      background-size: cover;
+      background-position: center;
       transition: opacity 1s ease; cursor: pointer;
     }
     #intro-sobre.oculta { opacity: 0; pointer-events: none; }
 
     .sobre-intro-wrapper {
       perspective: 1200px; position: relative;
-      width: min(360px, 90vw); aspect-ratio: 4/5;
+      /* Más pequeño y centrado para que no pegue con el top */
+      width: min(300px, 80vw); 
+      aspect-ratio: 4/5;
+      margin-top: 10vh; 
       animation: sobre-entrada 1.2s cubic-bezier(.2,.75,.25,1) both;
     }
     @keyframes sobre-entrada {
@@ -174,10 +182,11 @@
     
     .sobre-fondo {
       position: absolute; inset: 0;
-      background-color: #fffafb;
+      background-color: rgba(255, 250, 251, 0.9); /* Ligeramente transparente */
       border: 2px solid #ffffff; border-radius: 8px;
       box-shadow: 0 25px 60px rgba(176, 42, 78, 0.3);
       z-index: 1;
+      backdrop-filter: blur(4px);
     }
     
     .sobre-intro-solapa {
@@ -209,48 +218,48 @@
     }
     .carta-mis {
       font-family: 'Lato', Arial, sans-serif; color: #b02a4e;
-      font-size: clamp(1rem, 4vw, 1.4rem); letter-spacing: .3em; margin-bottom: -1rem;
+      font-size: clamp(0.9rem, 4vw, 1.2rem); letter-spacing: .3em; margin-bottom: -0.5rem;
       text-transform: uppercase; font-weight: 700;
     }
     .carta-xv {
       font-family: 'Playfair Display', serif; font-style: italic; color: #b02a4e;
-      font-size: clamp(6rem, 22vw, 9rem); line-height: 1; letter-spacing: -0.1em; margin: 0;
+      font-size: clamp(5rem, 20vw, 7rem); line-height: 1; letter-spacing: -0.1em; margin: 0;
       text-shadow: 0 4px 10px rgba(176, 42, 78, 0.2);
     }
     .carta-nombre {
       font-family: 'Lato', Arial, sans-serif; color: #4a4a4a;
-      font-size: clamp(1.6rem, 7vw, 2.4rem); letter-spacing: .15em; margin-top: 1.5rem;
+      font-size: clamp(1.4rem, 6vw, 2rem); letter-spacing: .15em; margin-top: 1rem;
       text-transform: uppercase; font-weight: 700;
     }
     .carta-fecha {
       font-family: 'Lato', Arial, sans-serif; color: #b02a4e;
-      font-size: clamp(0.8rem, 3.5vw, 1rem); letter-spacing: .2em; margin-top: 1rem;
+      font-size: clamp(0.7rem, 3vw, 0.9rem); letter-spacing: .2em; margin-top: 0.8rem;
       text-transform: uppercase; font-weight: 700;
     }
 
     .sobre-intro-sello {
       position: absolute; left: 50%; top: 50%; translate: -50% -50%;
-      width: 56px; height: 56px; border-radius: 50%;
+      width: 50px; height: 50px; border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #ffd6e5, #b02a4e 70%);
       box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(176,42,78,.45);
       display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 1.5rem; z-index: 6;
+      color: #fff; font-size: 1.3rem; z-index: 6;
       transition: opacity .4s ease, transform .4s ease;
     }
     .sobre-intro-wrapper.abierto .sobre-intro-sello { opacity: 0; transform: translate(-50%,-50%) scale(.6); }
 
     .sobre-intro-hint {
-      margin-top: 2.5rem; font-family: 'Lato', Arial, sans-serif;
-      font-size: .9rem; color: #4a4a4a; letter-spacing: .15em;
+      margin-top: 2rem; font-family: 'Lato', Arial, sans-serif;
+      font-size: .85rem; color: #4a4a4a; letter-spacing: .15em;
       text-transform: uppercase; opacity: .8;
       animation: parpadeo 2s ease-in-out infinite;
     }
     @keyframes parpadeo { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
 
-    /* ===== LLUVIA DE SOBRES (AHORA DE ABAJO HACIA ARRIBA) ===== */
+    /* ===== LLUVIA DE SOBRES ===== */
     .sobre-lluvia {
       position: fixed; 
-      bottom: -60px; /* Empiezan abajo */
+      bottom: -60px;
       pointer-events: none; 
       z-index: 99998;
       width: 44px; height: 32px;
@@ -268,7 +277,6 @@
       color: #b02a4e; font-size: 12px; z-index: 2;
     }
     
-    /* Animación: de abajo (-60px) hasta arriba (-110vh) */
     @keyframes subir-sobre {
       0% { transform: translateY(0) rotate(0deg); opacity: 0; }
       10% { opacity: 1; }
@@ -317,17 +325,17 @@
     <!-- SECCIÓN HERO (PORTADA) -->
     <section class="seccion-contenido" style="min-height: 100svh; justify-content: flex-start; padding-top: 6vh;">
       
-      <div class="caja-texto-difuminada mt-4">
+      <div class="caja-texto-difuminada mt-4" data-aos="fade-down" data-aos-duration="1000">
         <p class="texto-principal text-xs sm:text-sm uppercase tracking-[.25em]" style="font-weight: 700;">Te invitamos a celebrar</p>
         <h1 class="titulo-seccion luminous-text-rosa text-4xl sm:text-5xl md:text-6xl mt-2">Mis XV años</h1>
       </div>
       
-      <div class="contenedor-espejo">
+      <div class="contenedor-espejo" data-aos="zoom-in" data-aos-duration="1200" data-aos-delay="200">
         <img src="1.jpeg" alt="Fotografía de la quinceañera" class="foto-espejo">
         <img src="Espejo con rosas ovalo.png" alt="Marco de espejo con rosas" class="marco-espejo">
       </div>
 
-      <div class="caja-texto-difuminada mt-4">
+      <div class="caja-texto-difuminada mt-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
         <p class="titulo-seccion text-2xl sm:text-3xl tracking-[.05em]">Suzeth Alejandra</p>
         <p class="texto-principal text-lg sm:text-xl tracking-[.1em] mt-2" style="font-weight: 700;">Nochebuena Morales</p>
       </div>
@@ -338,28 +346,28 @@
       </div>
     </section>
 
-    <!-- SEPARADOR: Rama a la derecha -->
+    <!-- SEPARADOR: Rama a la derecha con Parallax -->
     <div class="separador-floral der">
-      <img src="separador.png" class="rama-floral rama-derecha" alt="Rama de flores derecha">
+      <img src="separador.png" class="rama-floral rama-derecha" data-parallax="0.15" data-aos="fade-left" data-aos-duration="1200" alt="Rama de flores derecha">
     </div>
 
     <!-- SECCIÓN MENSAJE -->
     <section class="seccion-contenido">
-      <div class="caja-texto-difuminada">
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
         <p class="texto-principal max-w-lg text-lg sm:text-xl leading-relaxed mx-auto">
           Con la bendición de Dios y el amor de mis padres, quiero compartir contigo la alegría de celebrar esta etapa tan especial de mi vida.
         </p>
       </div>
     </section>
 
-    <!-- SEPARADOR: Rama a la izquierda -->
+    <!-- SEPARADOR: Rama a la izquierda con Parallax -->
     <div class="separador-floral izq">
-      <img src="separador.png" class="rama-floral rama-izquierda" alt="Rama de flores izquierda">
+      <img src="separador.png" class="rama-floral rama-izquierda" data-parallax="0.15" data-aos="fade-right" data-aos-duration="1200" alt="Rama de flores izquierda">
     </div>
 
     <!-- SECCIÓN PADRES -->
     <section class="seccion-contenido">
-      <div class="caja-texto-difuminada">
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
         <h2 class="titulo-seccion luminous-text-rosa text-3xl sm:text-4xl mb-3">Mis Padres</h2>
         <p class="texto-principal text-lg sm:text-xl leading-loose" style="font-weight: 700;">
           Alejandro Nochebuena Medécigo<br>
@@ -368,14 +376,14 @@
       </div>
     </section>
 
-    <!-- SEPARADOR: Rama a la derecha -->
+    <!-- SEPARADOR: Rama a la derecha con Parallax -->
     <div class="separador-floral der">
-      <img src="separador.png" class="rama-floral rama-derecha" alt="Rama de flores derecha">
+      <img src="separador.png" class="rama-floral rama-derecha" data-parallax="0.15" data-aos="fade-left" data-aos-duration="1200" alt="Rama de flores derecha">
     </div>
 
     <!-- SECCIÓN FECHA Y LUGAR -->
     <section class="seccion-contenido">
-      <div class="caja-texto-difuminada">
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
         <h2 class="titulo-seccion luminous-text-rosa text-3xl sm:text-4xl mb-6">27 de Diciembre<br>de 2026</h2>
         
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-lg mx-auto">
@@ -393,14 +401,14 @@
       </div>
     </section>
 
-    <!-- SEPARADOR: Rama a la izquierda -->
+    <!-- SEPARADOR: Rama a la izquierda con Parallax -->
     <div class="separador-floral izq">
-      <img src="separador.png" class="rama-floral rama-izquierda" alt="Rama de flores izquierda">
+      <img src="separador.png" class="rama-floral rama-izquierda" data-parallax="0.15" data-aos="fade-right" data-aos-duration="1200" alt="Rama de flores izquierda">
     </div>
 
     <!-- SECCIÓN PASE Y CIERRE -->
     <section id="seccion-final" class="seccion-contenido" style="padding-bottom: 4rem;">
-      <div class="caja-texto-difuminada">
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
         <h2 class="titulo-seccion luminous-text-rosa text-2xl sm:text-3xl mb-4">¡Será un placer contar con tu presencia!</h2>
         
         <div class="w-16 h-px bg-rosa-fuerte/50 my-4 mx-auto"></div>
@@ -414,10 +422,10 @@
 
       <!-- Separador final antes del botón -->
       <div class="separador-floral der" style="margin-bottom: 1rem;">
-        <img src="separador.png" class="rama-floral rama-derecha" alt="Rama de flores derecha">
+        <img src="separador.png" class="rama-floral rama-derecha" data-parallax="0.15" alt="Rama de flores derecha">
       </div>
 
-      <button id="btn-volver" type="button" class="rounded-full border-2 border-rosa-fuerte px-8 py-3 text-sm uppercase tracking-[.15em] text-rosa-fuerte bg-white/60 backdrop-blur-sm transition hover:bg-rosa-fuerte hover:text-white font-bold">
+      <button id="btn-volver" type="button" class="rounded-full border-2 border-rosa-fuerte px-8 py-3 text-sm uppercase tracking-[.15em] text-rosa-fuerte bg-white/60 backdrop-blur-sm transition hover:bg-rosa-fuerte hover:text-white font-bold" data-aos="fade-up" data-aos-duration="1000">
         Volver al inicio
       </button>
     </section>
@@ -426,7 +434,14 @@
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
-    AOS.init({ duration: 1000, easing: 'ease-out-cubic', once: true, offset: 100, disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches });
+    // Inicializamos AOS con animaciones suaves
+    AOS.init({ 
+      duration: 1000, 
+      easing: 'ease-out-cubic', 
+      once: true, 
+      offset: 50, 
+      disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches 
+    });
 
     // ==========================================
     // LÓGICA DEL PASE DINÁMICO
@@ -457,6 +472,22 @@
     document.addEventListener('DOMContentLoaded', configurarPase);
 
     // ==========================================
+    // EFECTO PARALLAX EN LAS RAMAS
+    // ==========================================
+    const ramasParallax = document.querySelectorAll('[data-parallax]');
+    
+    window.addEventListener('scroll', () => {
+      if (window.innerWidth >= 768) { // Solo en pantallas medianas/grandes
+        const scrolled = window.scrollY;
+        ramasParallax.forEach(rama => {
+          const speed = parseFloat(rama.getAttribute('data-parallax')) || 0.1;
+          // Movemos la rama hacia arriba o abajo según el scroll
+          rama.style.transform = `translateY(${scrolled * speed}px) ${rama.classList.contains('rama-derecha') ? 'scaleX(-1) rotate(-20deg)' : 'rotate(-20deg)'}`;
+        });
+      }
+    });
+
+    // ==========================================
     // LÓGICA DEL SOBRE Y LLUVIA
     // ==========================================
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -479,7 +510,6 @@
     introSobre.addEventListener('click', abrirIntro);
     introSobre.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirIntro(); } });
 
-    // Los sobres caen una sola vez al llegar a la sección final
     const seccionFinal = document.getElementById('seccion-final');
     let lluviaFinalLanzada = false;
     const observadorFinal = new IntersectionObserver((entradas) => {
@@ -493,7 +523,6 @@
     }, { threshold: 0.3 });
     observadorFinal.observe(seccionFinal);
 
-    // Y también al pulsar "Volver al inicio"
     const btnVolver = document.getElementById('btn-volver');
     let volviendo = false;
     btnVolver.addEventListener('click', () => {
