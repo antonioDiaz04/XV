@@ -227,7 +227,7 @@
     }
     @keyframes parpadeo { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
 
-    /* ===== LLUVIA DE SOBRES ===== */
+    /* ===== CARTITAS (base) ===== */
     .sobre-lluvia {
       position: fixed; top: -60px; pointer-events: none; z-index: 99998;
       width: 44px; height: 32px;
@@ -249,6 +249,20 @@
       10% { opacity: 1; }
       90% { opacity: 1; }
       100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ===== CARTITAS QUE BROTAN DE ABAJO (final de la página) ===== */
+    .sobre-brota {
+      top: auto;
+      bottom: -60px;
+      animation: brotar 3s linear forwards;
+    }
+    @keyframes brotar {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0; animation-timing-function: cubic-bezier(.2,.8,.3,1); }
+      12%  { opacity: 1; }
+      45%  { transform: translateY(var(--alto)) rotate(var(--giro)); opacity: 1; animation-timing-function: cubic-bezier(.5,0,.9,.6); }
+      85%  { opacity: 1; }
+      100% { transform: translateY(0) rotate(calc(var(--giro) * -1.5)); opacity: 0; }
     }
 
     /* ===== ANIMACIONES SUAVES ===== */
@@ -390,6 +404,9 @@
       </button>
     </section>
 
+    <!-- Marca del final de la página: al verla, brotan las cartitas -->
+    <div id="fin-pagina" style="width:100%; height:2px;"></div>
+
   </main>
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -401,11 +418,11 @@
     const sobreWrapper = document.getElementById('sobre-intro-wrapper');
     let introAbierta = false;
 
+    // Al abrir el sobre ya NO caen cartitas
     function abrirIntro() {
       if (introAbierta) return;
       introAbierta = true;
       sobreWrapper.classList.add('abierto');
-      lanzarLluviaSobres(35, 4000);
       setTimeout(() => {
         introSobre.classList.add('oculta');
         document.body.classList.remove('scroll-locked');
@@ -431,6 +448,7 @@
       }, 1000);
     });
 
+    // Cartitas que caen (se usa en el botón "Volver al inicio")
     function lanzarLluviaSobres(cantidad = 30, duracion = 3500) {
       if (reduceMotion) return;
       const colores = ['#fff', '#fbd3e0', '#fdf2f6', '#f8c8dc'];
@@ -448,6 +466,43 @@
         setTimeout(() => sobre.remove(), duracion + 2000);
       }
     }
+
+    // Cartitas que brotan de abajo hacia arriba (hasta ~la mitad) y vuelven a bajar
+    function brotarSobres(cantidad = 26) {
+      if (reduceMotion) return;
+      const colores = ['#fff', '#fbd3e0', '#fdf2f6', '#f8c8dc'];
+      for (let i = 0; i < cantidad; i++) {
+        const sobre = document.createElement('div');
+        sobre.className = 'sobre-lluvia sobre-brota';
+        const duracion = 2.6 + Math.random() * 1.4;
+        sobre.style.left = (3 + Math.random() * 90) + 'vw';
+        sobre.style.setProperty('--alto', '-' + (30 + Math.random() * 25) + 'vh');
+        sobre.style.setProperty('--giro', (Math.random() * 80 - 40) + 'deg');
+        sobre.style.animationDuration = duracion + 's';
+        sobre.style.animationDelay = (Math.random() * 1.2) + 's';
+        sobre.style.background = `linear-gradient(145deg, ${colores[Math.floor(Math.random()*colores.length)]} 0%, #fbd3e0 100%)`;
+        sobre.style.width = (38 + Math.random() * 20) + 'px';
+        sobre.style.height = (28 + Math.random() * 14) + 'px';
+        document.body.appendChild(sobre);
+        setTimeout(() => sobre.remove(), (duracion + 1.5) * 1000 + 500);
+      }
+    }
+
+    // Se dispara al llegar al final; se vuelve a armar si el usuario se aleja
+    const finPagina = document.getElementById('fin-pagina');
+    let sobresLanzados = false;
+    new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          if (!sobresLanzados && !document.body.classList.contains('scroll-locked')) {
+            sobresLanzados = true;
+            brotarSobres(26);
+          }
+        } else {
+          sobresLanzados = false;
+        }
+      });
+    }, { threshold: 0 }).observe(finPagina);
 
     function createSparkleBurst(x, y) {
       if (reduceMotion) return;
