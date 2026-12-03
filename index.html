@@ -32,8 +32,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
   <style>
     html { scroll-behavior: smooth; }
-    
-    /* Fondo general Blanco Limpio */
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+
     body { 
       background-color: #ffffff;
       color: #1a1a1a; 
@@ -97,33 +97,35 @@
       pointer-events: none;
     }
 
-    /* ===== SEPARADORES DE FLORES ===== */
+    /* ===== SEPARADORES DE FLORES (pegados a la orilla) ===== */
     .separador-floral {
-      width: 100%;
-      height: 160px;
       position: relative;
+      width: 100vw;
+      height: 160px;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
       pointer-events: none;
+      overflow: hidden;
     }
 
     .rama-floral {
       position: absolute;
       height: auto;
-      width: 340px; 
-      max-width: 85vw; 
+      width: 340px;
+      max-width: none;
       opacity: 0.95;
       filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
     }
 
-    /* Rama Derecha: Pegada totalmente al borde derecho */
+    /* Ajusta el valor negativo si aún ves hueco (-50px, -70px...) */
     .rama-derecha {
-      right: 0; 
+      right: -30px;
       top: 50%;
       transform: translateY(-50%) scaleX(-1) rotate(-20deg); 
     }
 
-    /* Rama Izquierda: Pegada totalmente al borde izquierdo */
     .rama-izquierda {
-      left: 0; 
+      left: -30px;
       top: 50%;
       transform: translateY(-50%) rotate(-20deg);
     }
@@ -262,7 +264,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen overflow-x-hidden font-elegante scroll-locked">
+<body class="min-h-screen font-elegante scroll-locked">
 
   <!-- SOBRE INICIAL -->
   <div id="intro-sobre" role="dialog" aria-label="Invitación" tabindex="0">
@@ -283,7 +285,7 @@
   </div>
 
   <!-- CONTENIDO PRINCIPAL -->
-  <main class="relative z-10 w-full flex flex-col items-center overflow-hidden">
+  <main class="relative z-10 w-full flex flex-col items-center overflow-x-clip">
 
     <!-- SECCIÓN HERO (PORTADA) -->
     <section class="seccion-contenido" style="min-height: 100svh; justify-content: flex-start; padding-top: 10vh;">
@@ -293,7 +295,6 @@
         <h1 class="titulo-seccion luminous-text-rosa text-5xl sm:text-6xl md:text-7xl leading-none mt-2">Mis XV años</h1>
       </div>
       
-      <!-- FOTO DENTRO DEL ESPEJO -->
       <div class="contenedor-espejo">
         <img src="1.jpeg" alt="Fotografía de la quinceañera" class="foto-espejo">
         <img src="Espejo con rosas ovalo.png" alt="Marco de espejo con rosas" class="marco-espejo">
