@@ -72,8 +72,8 @@
     /* ===== ESPEJO CON FOTO DENTRO ===== */
     .contenedor-espejo {
       position: relative;
-      width: min(320px, 85vw);
-      margin: 2rem auto;
+      width: min(420px, 95vw);
+      margin: 1rem auto;
       z-index: 10;
     }
 
@@ -97,7 +97,7 @@
       pointer-events: none;
     }
 
-    /* ===== SEPARADORES DE FLORES (pegados a la orilla, sin recorte) ===== */
+    /* ===== SEPARADORES DE FLORES (pegados a la orilla, sin recorte, con sombra) ===== */
     .separador-floral {
       position: relative;
       width: 100vw;
@@ -120,7 +120,7 @@
       width: 340px;
       max-width: 85vw;
       opacity: 0.95;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.22)) drop-shadow(0 2px 4px rgba(0,0,0,0.15));
     }
 
     .rama-derecha {
@@ -291,7 +291,7 @@
   <main class="relative z-10 w-full flex flex-col items-center overflow-x-clip">
 
     <!-- SECCIÓN HERO (PORTADA) -->
-    <section class="seccion-contenido" style="min-height: 100svh; justify-content: flex-start; padding-top: 10vh;">
+    <section class="seccion-contenido" style="min-height: 100svh; justify-content: flex-start; padding-top: 6vh;">
       
       <div class="mt-4 mb-2">
         <p class="texto-principal text-xs sm:text-sm uppercase tracking-[.4em]">Te invitamos a celebrar</p>
