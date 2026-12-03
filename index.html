@@ -62,15 +62,15 @@
       letter-spacing: 0.3px;
     }
 
-    /* ===== NUEVO CONTENEDOR BLANCO BORROSO PARA TEXTOS ===== */
+    /* ===== CONTENEDOR BLANCO MÁS TRANSPARENTE ===== */
     .caja-texto-difuminada {
-      background-color: rgba(255, 255, 255, 0.75); /* Blanco semitransparente */
-      backdrop-filter: blur(8px); /* Efecto borroso */
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      background-color: rgba(255, 255, 255, 0.45); /* Más transparente */
+      backdrop-filter: blur(10px); /* Un poco más de desenfoque para compensar */
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
       border-radius: 20px;
       padding: 2rem 1.5rem;
-      box-shadow: 0 8px 32px rgba(176, 42, 78, 0.1); /* Sombra suave */
+      box-shadow: 0 8px 32px rgba(176, 42, 78, 0.15);
       width: 100%;
       max-width: 480px;
       margin: 1.5rem auto;
@@ -247,13 +247,17 @@
     }
     @keyframes parpadeo { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
 
+    /* ===== LLUVIA DE SOBRES (AHORA DE ABAJO HACIA ARRIBA) ===== */
     .sobre-lluvia {
-      position: fixed; top: -60px; pointer-events: none; z-index: 99998;
+      position: fixed; 
+      bottom: -60px; /* Empiezan abajo */
+      pointer-events: none; 
+      z-index: 99998;
       width: 44px; height: 32px;
       background: linear-gradient(145deg, #fff 0%, #fbd3e0 100%);
       border: 1.5px solid #d65f82; border-radius: 5px;
       box-shadow: 0 4px 12px rgba(176,42,78,.25);
-      animation: caer-sobre linear forwards;
+      animation: subir-sobre linear forwards;
     }
     .sobre-lluvia::before {
       content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 65%;
@@ -263,11 +267,13 @@
       content: "♥"; position: absolute; left: 50%; top: 50%; translate: -50% -50%;
       color: #b02a4e; font-size: 12px; z-index: 2;
     }
-    @keyframes caer-sobre {
+    
+    /* Animación: de abajo (-60px) hasta arriba (-110vh) */
+    @keyframes subir-sobre {
       0% { transform: translateY(0) rotate(0deg); opacity: 0; }
       10% { opacity: 1; }
       90% { opacity: 1; }
-      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+      100% { transform: translateY(-110vh) rotate(-360deg); opacity: 0; }
     }
 
     @keyframes letter-glow { from { text-shadow: 0 0 2px rgb(176 42 78 / 15%); } to { text-shadow: 0 0 8px rgb(176 42 78 / 45%); } }
@@ -311,19 +317,16 @@
     <!-- SECCIÓN HERO (PORTADA) -->
     <section class="seccion-contenido" style="min-height: 100svh; justify-content: flex-start; padding-top: 6vh;">
       
-      <!-- CONTENEDOR BLANCO BORROSO PARA TEXTO -->
       <div class="caja-texto-difuminada mt-4">
         <p class="texto-principal text-xs sm:text-sm uppercase tracking-[.25em]" style="font-weight: 700;">Te invitamos a celebrar</p>
         <h1 class="titulo-seccion luminous-text-rosa text-4xl sm:text-5xl md:text-6xl mt-2">Mis XV años</h1>
       </div>
       
-      <!-- FOTO FUERA DEL CONTENEDOR PARA QUE SE VEA LIMPIA -->
       <div class="contenedor-espejo">
         <img src="1.jpeg" alt="Fotografía de la quinceañera" class="foto-espejo">
         <img src="Espejo con rosas ovalo.png" alt="Marco de espejo con rosas" class="marco-espejo">
       </div>
 
-      <!-- CONTENEDOR BLANCO BORROSO PARA NOMBRES -->
       <div class="caja-texto-difuminada mt-4">
         <p class="titulo-seccion text-2xl sm:text-3xl tracking-[.05em]">Suzeth Alejandra</p>
         <p class="texto-principal text-lg sm:text-xl tracking-[.1em] mt-2" style="font-weight: 700;">Nochebuena Morales</p>
@@ -414,7 +417,7 @@
         <img src="separador.png" class="rama-floral rama-derecha" alt="Rama de flores derecha">
       </div>
 
-      <button id="btn-volver" type="button" class="rounded-full border-2 border-rosa-fuerte px-8 py-3 text-sm uppercase tracking-[.15em] text-rosa-fuerte bg-white/80 backdrop-blur-sm transition hover:bg-rosa-fuerte hover:text-white font-bold">
+      <button id="btn-volver" type="button" class="rounded-full border-2 border-rosa-fuerte px-8 py-3 text-sm uppercase tracking-[.15em] text-rosa-fuerte bg-white/60 backdrop-blur-sm transition hover:bg-rosa-fuerte hover:text-white font-bold">
         Volver al inicio
       </button>
     </section>
