@@ -21,46 +21,47 @@
             texto: { principal: '#1a1a1a', secundario: '#4a4a4a' },
           },
           fontFamily: {
-            script: ['"Great Vibes"', 'cursive'],
-            elegante: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            elegante: ['"Lato"', 'Arial', 'sans-serif'],
             serif: ['"Playfair Display"', 'Georgia', 'serif'],
           }
         }
       }
     }
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
   <style>
     html { scroll-behavior: smooth; }
     html, body { margin: 0; padding: 0; overflow-x: hidden; }
 
     body { 
       background-color: #ffffff;
-      color: #1a1a1a; 
+      color: #1a1a1a;
+      font-family: 'Lato', Arial, sans-serif;
     }
     
     body.scroll-locked { overflow: hidden !important; height: 100vh !important; }
 
-    /* ===== TEXTOS Y TÍTULOS ===== */
+    /* ===== TEXTOS Y TÍTULOS (legibles) ===== */
     .titulo-seccion {
-      font-family: 'Great Vibes', cursive;
+      font-family: 'Playfair Display', Georgia, serif;
       color: #b02a4e;
-      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8);
-      letter-spacing: 1px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.5px;
     }
     
     .texto-principal {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lato', Arial, sans-serif;
       color: #1a1a1a;
-      font-weight: 600;
-      letter-spacing: 0.5px;
+      font-weight: 400;
+      letter-spacing: 0.3px;
     }
 
     /* ===== SECCIONES ===== */
     .seccion-contenido {
       position: relative;
       width: 100%;
-      padding: 3rem 1.5rem;
+      padding: 1.25rem 1.5rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -104,7 +105,7 @@
       height: auto;
       margin-left: calc(50% - 50vw);
       margin-right: calc(50% - 50vw);
-      padding: 2rem 0;
+      padding: 0.25rem 0;
       pointer-events: none;
       overflow: visible;
       display: flex;
@@ -188,9 +189,9 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;
     }
     .carta-mis {
-      font-family: 'Cormorant Garamond', serif; color: #b02a4e;
-      font-size: clamp(1rem, 4vw, 1.4rem); letter-spacing: .35em; margin-bottom: -1rem;
-      text-transform: uppercase; font-weight: 600;
+      font-family: 'Lato', Arial, sans-serif; color: #b02a4e;
+      font-size: clamp(1rem, 4vw, 1.4rem); letter-spacing: .3em; margin-bottom: -1rem;
+      text-transform: uppercase; font-weight: 700;
     }
     .carta-xv {
       font-family: 'Playfair Display', serif; font-style: italic; color: #b02a4e;
@@ -198,14 +199,14 @@
       text-shadow: 0 4px 10px rgba(176, 42, 78, 0.2);
     }
     .carta-nombre {
-      font-family: 'Cormorant Garamond', serif; color: #4a4a4a;
-      font-size: clamp(1.8rem, 8vw, 2.8rem); letter-spacing: .18em; margin-top: 1.5rem;
-      text-transform: uppercase; font-weight: 600;
+      font-family: 'Lato', Arial, sans-serif; color: #4a4a4a;
+      font-size: clamp(1.6rem, 7vw, 2.4rem); letter-spacing: .15em; margin-top: 1.5rem;
+      text-transform: uppercase; font-weight: 700;
     }
     .carta-fecha {
-      font-family: 'Cormorant Garamond', serif; color: #b02a4e;
-      font-size: clamp(0.8rem, 3.5vw, 1rem); letter-spacing: .25em; margin-top: 1rem;
-      text-transform: uppercase; font-weight: 600;
+      font-family: 'Lato', Arial, sans-serif; color: #b02a4e;
+      font-size: clamp(0.8rem, 3.5vw, 1rem); letter-spacing: .2em; margin-top: 1rem;
+      text-transform: uppercase; font-weight: 700;
     }
 
     .sobre-intro-sello {
@@ -220,14 +221,14 @@
     .sobre-intro-wrapper.abierto .sobre-intro-sello { opacity: 0; transform: translate(-50%,-50%) scale(.6); }
 
     .sobre-intro-hint {
-      margin-top: 2.5rem; font-family: 'Cormorant Garamond', serif;
-      font-size: .9rem; color: #4a4a4a; letter-spacing: .2em;
+      margin-top: 2.5rem; font-family: 'Lato', Arial, sans-serif;
+      font-size: .9rem; color: #4a4a4a; letter-spacing: .15em;
       text-transform: uppercase; opacity: .8;
       animation: parpadeo 2s ease-in-out infinite;
     }
     @keyframes parpadeo { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
 
-    /* ===== CARTITAS (base) ===== */
+    /* ===== LLUVIA DE SOBRES ===== */
     .sobre-lluvia {
       position: fixed; top: -60px; pointer-events: none; z-index: 99998;
       width: 44px; height: 32px;
@@ -249,20 +250,6 @@
       10% { opacity: 1; }
       90% { opacity: 1; }
       100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
-    }
-
-    /* ===== CARTITAS QUE BROTAN DE ABAJO (final de la página) ===== */
-    .sobre-brota {
-      top: auto;
-      bottom: -60px;
-      animation: brotar 3s linear forwards;
-    }
-    @keyframes brotar {
-      0%   { transform: translateY(0) rotate(0deg); opacity: 0; animation-timing-function: cubic-bezier(.2,.8,.3,1); }
-      12%  { opacity: 1; }
-      45%  { transform: translateY(var(--alto)) rotate(var(--giro)); opacity: 1; animation-timing-function: cubic-bezier(.5,0,.9,.6); }
-      85%  { opacity: 1; }
-      100% { transform: translateY(0) rotate(calc(var(--giro) * -1.5)); opacity: 0; }
     }
 
     /* ===== ANIMACIONES SUAVES ===== */
@@ -308,8 +295,8 @@
     <section class="seccion-contenido" style="min-height: 100svh; justify-content: flex-start; padding-top: 6vh;">
       
       <div class="mt-4 mb-2">
-        <p class="texto-principal text-xs sm:text-sm uppercase tracking-[.4em]">Te invitamos a celebrar</p>
-        <h1 class="titulo-seccion luminous-text-rosa text-5xl sm:text-6xl md:text-7xl leading-none mt-2">Mis XV años</h1>
+        <p class="texto-principal text-xs sm:text-sm uppercase tracking-[.25em]" style="font-weight: 700;">Te invitamos a celebrar</p>
+        <h1 class="titulo-seccion luminous-text-rosa text-4xl sm:text-5xl md:text-6xl mt-2">Mis XV años</h1>
       </div>
       
       <div class="contenedor-espejo">
@@ -318,12 +305,12 @@
       </div>
 
       <div class="mt-4">
-        <p class="texto-principal text-2xl sm:text-3xl tracking-[.14em] text-rosa-fuerte" style="color: #b02a4e; font-weight: 700;">Suzeth Alejandra</p>
-        <p class="texto-principal text-lg sm:text-xl tracking-[.18em] mt-2">Nochebuena Morales</p>
+        <p class="titulo-seccion text-2xl sm:text-3xl tracking-[.05em]">Suzeth Alejandra</p>
+        <p class="texto-principal text-lg sm:text-xl tracking-[.1em] mt-2" style="font-weight: 700;">Nochebuena Morales</p>
       </div>
 
-      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-[#b02a4e]/70 flex flex-col items-center gap-1 animate-bounce">
-        <span class="text-[0.65rem] uppercase tracking-[0.2em]">Desliza</span>
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-[#b02a4e] flex flex-col items-center gap-1 animate-bounce">
+        <span class="text-[0.7rem] uppercase tracking-[0.2em] font-bold">Desliza</span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
       </div>
     </section>
@@ -334,7 +321,7 @@
     </div>
 
     <!-- SECCIÓN MENSAJE -->
-    <section class="seccion-contenido" style="min-height: 40svh;">
+    <section class="seccion-contenido">
       <p class="texto-principal max-w-lg text-lg sm:text-xl leading-relaxed mx-auto">
         Con la bendición de Dios y el amor de mis padres, quiero compartir contigo la alegría de celebrar esta etapa tan especial de mi vida.
       </p>
@@ -346,9 +333,9 @@
     </div>
 
     <!-- SECCIÓN PADRES -->
-    <section class="seccion-contenido" style="min-height: 40svh;">
-      <h2 class="titulo-seccion luminous-text-rosa text-3xl sm:text-4xl mb-4">Mis Padres</h2>
-      <p class="texto-principal text-xl leading-loose sm:text-2xl">
+    <section class="seccion-contenido">
+      <h2 class="titulo-seccion luminous-text-rosa text-3xl sm:text-4xl mb-3">Mis Padres</h2>
+      <p class="texto-principal text-lg sm:text-xl leading-loose" style="font-weight: 700;">
         Alejandro Nochebuena Medécigo<br>
         Amairany Gpe. Morales Nochebuena
       </p>
@@ -360,19 +347,19 @@
     </div>
 
     <!-- SECCIÓN FECHA Y LUGAR -->
-    <section class="seccion-contenido" style="min-height: 50svh;">
-      <h2 class="titulo-seccion luminous-text-rosa text-4xl sm:text-5xl mb-8">27 de Diciembre<br>de 2026</h2>
+    <section class="seccion-contenido">
+      <h2 class="titulo-seccion luminous-text-rosa text-3xl sm:text-4xl mb-6">27 de Diciembre<br>de 2026</h2>
       
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 w-full max-w-lg mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-lg mx-auto">
         <div>
-          <p class="texto-principal text-lg uppercase tracking-[.2em] mb-2" style="font-weight: 700; color: #b02a4e;">Ceremonia</p>
-          <p class="texto-principal text-base mb-1" style="font-weight: 600;">5:00 p. m.</p>
-          <p class="texto-principal text-sm">Iglesia de Tres Cruces</p>
+          <p class="texto-principal text-lg uppercase tracking-[.12em] mb-2" style="font-weight: 700; color: #b02a4e;">Ceremonia</p>
+          <p class="texto-principal text-lg mb-1" style="font-weight: 700;">5:00 p. m.</p>
+          <p class="texto-principal text-base">Iglesia de Tres Cruces</p>
         </div>
         <div>
-          <p class="texto-principal text-lg uppercase tracking-[.2em] mb-2" style="font-weight: 700; color: #b02a4e;">Recepción</p>
-          <p class="texto-principal text-base mb-1" style="font-weight: 600;">7:00 p. m.</p>
-          <p class="texto-principal text-sm">Salón Don Beto<br>Huejutla de Reyes, Hidalgo</p>
+          <p class="texto-principal text-lg uppercase tracking-[.12em] mb-2" style="font-weight: 700; color: #b02a4e;">Recepción</p>
+          <p class="texto-principal text-lg mb-1" style="font-weight: 700;">7:00 p. m.</p>
+          <p class="texto-principal text-base">Salón Don Beto<br>Huejutla de Reyes, Hidalgo</p>
         </div>
       </div>
     </section>
@@ -383,29 +370,26 @@
     </div>
 
     <!-- SECCIÓN PASE Y CIERRE -->
-    <section class="seccion-contenido" style="padding-bottom: 6rem; min-height: 60svh;">
-      <h2 class="titulo-seccion luminous-text-rosa text-3xl sm:text-4xl mb-6">¡Será un placer contar con tu presencia!</h2>
+    <section class="seccion-contenido" style="padding-bottom: 4rem;">
+      <h2 class="titulo-seccion luminous-text-rosa text-2xl sm:text-3xl mb-4">¡Será un placer contar con tu presencia!</h2>
       
-      <div class="w-16 h-px bg-rosa-fuerte/50 my-6 mx-auto"></div>
+      <div class="w-16 h-px bg-rosa-fuerte/50 my-4 mx-auto"></div>
       
-      <p class="texto-principal text-lg uppercase tracking-[.3em] mb-2" style="font-weight: 700; color: #b02a4e;">Pase personal</p>
-      <p class="texto-principal text-3xl tracking-[.14em] mb-10" style="font-weight: 600;">___ persona</p>
+      <p class="texto-principal text-lg uppercase tracking-[.15em] mb-2" style="font-weight: 700; color: #b02a4e;">Pase personal</p>
+      <p class="texto-principal text-3xl tracking-[.08em] mb-6" style="font-weight: 700;">___ persona</p>
 
-      <p class="texto-principal text-xs uppercase tracking-[.25em] mb-1" style="font-weight: 700; color: #b02a4e;">Evento exclusivo para adultos</p>
-      <p class="texto-principal text-sm mb-12">Agradecemos tu comprensión.</p>
+      <p class="texto-principal text-sm uppercase tracking-[.12em] mb-1" style="font-weight: 700; color: #b02a4e;">Evento exclusivo para adultos</p>
+      <p class="texto-principal text-base mb-6">Agradecemos tu comprensión.</p>
 
       <!-- Separador final antes del botón -->
-      <div class="separador-floral der" style="margin-bottom: 2rem;">
+      <div class="separador-floral der" style="margin-bottom: 1rem;">
         <img src="separador.png" class="rama-floral rama-derecha" alt="Rama de flores derecha">
       </div>
 
-      <button id="btn-volver" type="button" class="rounded-full border-2 border-rosa-fuerte px-8 py-3 text-xs uppercase tracking-[.2em] text-rosa-fuerte transition hover:bg-rosa-fuerte hover:text-white font-bold">
+      <button id="btn-volver" type="button" class="rounded-full border-2 border-rosa-fuerte px-8 py-3 text-sm uppercase tracking-[.15em] text-rosa-fuerte transition hover:bg-rosa-fuerte hover:text-white font-bold">
         Volver al inicio
       </button>
     </section>
-
-    <!-- Marca del final de la página: al verla, brotan las cartitas -->
-    <div id="fin-pagina" style="width:100%; height:2px;"></div>
 
   </main>
 
@@ -418,11 +402,11 @@
     const sobreWrapper = document.getElementById('sobre-intro-wrapper');
     let introAbierta = false;
 
-    // Al abrir el sobre ya NO caen cartitas
     function abrirIntro() {
       if (introAbierta) return;
       introAbierta = true;
       sobreWrapper.classList.add('abierto');
+      lanzarLluviaSobres(35, 4000);
       setTimeout(() => {
         introSobre.classList.add('oculta');
         document.body.classList.remove('scroll-locked');
@@ -448,7 +432,6 @@
       }, 1000);
     });
 
-    // Cartitas que caen (se usa en el botón "Volver al inicio")
     function lanzarLluviaSobres(cantidad = 30, duracion = 3500) {
       if (reduceMotion) return;
       const colores = ['#fff', '#fbd3e0', '#fdf2f6', '#f8c8dc'];
@@ -466,43 +449,6 @@
         setTimeout(() => sobre.remove(), duracion + 2000);
       }
     }
-
-    // Cartitas que brotan de abajo hacia arriba (hasta ~la mitad) y vuelven a bajar
-    function brotarSobres(cantidad = 26) {
-      if (reduceMotion) return;
-      const colores = ['#fff', '#fbd3e0', '#fdf2f6', '#f8c8dc'];
-      for (let i = 0; i < cantidad; i++) {
-        const sobre = document.createElement('div');
-        sobre.className = 'sobre-lluvia sobre-brota';
-        const duracion = 2.6 + Math.random() * 1.4;
-        sobre.style.left = (3 + Math.random() * 90) + 'vw';
-        sobre.style.setProperty('--alto', '-' + (30 + Math.random() * 25) + 'vh');
-        sobre.style.setProperty('--giro', (Math.random() * 80 - 40) + 'deg');
-        sobre.style.animationDuration = duracion + 's';
-        sobre.style.animationDelay = (Math.random() * 1.2) + 's';
-        sobre.style.background = `linear-gradient(145deg, ${colores[Math.floor(Math.random()*colores.length)]} 0%, #fbd3e0 100%)`;
-        sobre.style.width = (38 + Math.random() * 20) + 'px';
-        sobre.style.height = (28 + Math.random() * 14) + 'px';
-        document.body.appendChild(sobre);
-        setTimeout(() => sobre.remove(), (duracion + 1.5) * 1000 + 500);
-      }
-    }
-
-    // Se dispara al llegar al final; se vuelve a armar si el usuario se aleja
-    const finPagina = document.getElementById('fin-pagina');
-    let sobresLanzados = false;
-    new IntersectionObserver((entradas) => {
-      entradas.forEach((entrada) => {
-        if (entrada.isIntersecting) {
-          if (!sobresLanzados && !document.body.classList.contains('scroll-locked')) {
-            sobresLanzados = true;
-            brotarSobres(26);
-          }
-        } else {
-          sobresLanzados = false;
-        }
-      });
-    }, { threshold: 0 }).observe(finPagina);
 
     function createSparkleBurst(x, y) {
       if (reduceMotion) return;
