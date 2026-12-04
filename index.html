@@ -19,6 +19,7 @@
           colors: {
             rosa: { fondo: '#fdf2f6', pagina: '#ffffff', oscuro: '#d65f82', fuerte: '#b02a4e', suave: '#fbd3e0' },
             texto: { principal: '#1a1a1a', secundario: '#4a4a4a' },
+            titulo: '#dd8ba6',
           },
           fontFamily: {
             elegante: ['"Lato"', 'Arial', 'sans-serif'],
@@ -54,6 +55,14 @@
       line-height: 1.2;
       letter-spacing: 0.5px;
     }
+
+    .titulo-dorado {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: rgb(221 139 166);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.5px;
+    }
     
     .texto-principal {
       font-family: 'Lato', Arial, sans-serif;
@@ -62,7 +71,7 @@
       letter-spacing: 0.3px;
     }
 
-    /* ===== CONTENEDOR BLANCO BORROSO ===== */
+    /* ===== CONTENEDOR BLANCO BORROSO (solo para nombre y título) ===== */
     .caja-texto-difuminada {
       background-color: rgba(255, 255, 255, 0.45);
       backdrop-filter: blur(10px);
@@ -322,6 +331,34 @@
       transform: translateY(-2px);
     }
 
+    /* Botón de música */
+    .btn-musica {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      background-color: #b02a4e;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 10px rgba(176, 42, 78, 0.3);
+      cursor: pointer;
+      border: none;
+    }
+    
+    .btn-musica:hover {
+      background-color: #8a1f3d;
+      transform: translateY(-2px);
+    }
+
     @keyframes letter-glow { from { text-shadow: 0 0 2px rgb(176 42 78 / 15%); } to { text-shadow: 0 0 8px rgb(176 42 78 / 45%); } }
     .luminous-text-rosa :is(h1, h2, .titulo-rosa) { animation: letter-glow 2200ms ease-in-out infinite alternate; }
 
@@ -376,7 +413,8 @@
 
       <!-- NOMBRE DE LA QUINCEAÑERA (SIN RECUADRO DE FONDO) -->
       <div class="mt-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
-        <p class="titulo-seccion text-3xl sm:text-4xl tracking-[.05em]">Suzeth Alejandra</p>
+        <p class="titulo-seccion text-3xl sm:text-4xl tracking-[.05em]">Suzeth</p>
+        <p class="titulo-seccion text-3xl sm:text-4xl tracking-[.05em]">Alejandra</p>
       </div>
 
       <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-[#b02a4e] flex flex-col items-center gap-1 animate-bounce">
@@ -392,9 +430,9 @@
 
     <!-- SECCIÓN MENSAJE -->
     <section class="seccion-contenido">
-      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+      <div data-aos="fade-up" data-aos-duration="1000">
         <p class="texto-principal max-w-lg text-lg sm:text-xl leading-relaxed mx-auto">
-          Con la bendición de Dios y el amor de mis padres, quiero compartir contigo la alegría de celebrar esta etapa tan especial de mi vida.
+          ¡Estás invitado a celebrar conmigo mis XV años! Tu presencia hará este día aún más especial.
         </p>
       </div>
     </section>
@@ -404,13 +442,13 @@
       <img src="separador.png" class="rama-floral rama-izquierda" data-parallax="0.15" alt="Rama de flores izquierda">
     </div>
 
-    <!-- SECCIÓN PADRINOS -->
+    <!-- SECCIÓN PADRES -->
     <section class="seccion-contenido">
-      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
-        <h2 class="titulo-seccion luminous-text-rosa text-3xl sm:text-4xl mb-3">Mis Padrinos</h2>
+      <div data-aos="fade-up" data-aos-duration="1000">
+        <h2 class="titulo-dorado text-3xl sm:text-4xl mb-3">Mis Padres</h2>
         <p class="texto-principal text-lg sm:text-xl leading-loose" style="font-weight: 700;">
-          Karla Yonuehn Orta Arenas<br>
-          Damian Aldair Nava Melo
+          Amairany Guadalupe<br>
+          Alejandro Nochebuena
         </p>
       </div>
     </section>
@@ -420,29 +458,83 @@
       <img src="separador.png" class="rama-floral rama-derecha" data-parallax="0.15" alt="Rama de flores derecha">
     </div>
 
-    <!-- SECCIÓN FECHA Y LUGAR CON FONDO DE PERGAMINO -->
+    <!-- SECCIÓN PADRINOS -->
     <section class="seccion-contenido">
-      <div class="contenedor-pergamino" data-aos="zoom-in" data-aos-duration="1000">
-        <h2 class="titulo-seccion text-3xl sm:text-4xl mb-4">27 de Diciembre<br>de 2026</h2>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-lg mx-auto">
-          <div>
-            <p class="texto-principal text-lg uppercase tracking-[.12em] mb-2" style="font-weight: 700; color: #b02a4e;">Ceremonia</p>
-            <p class="texto-principal text-lg mb-1" style="font-weight: 700;">5:00 p. m.</p>
-            <p class="texto-principal text-base">Capilla 3 Cruces</p>
-          </div>
-          <div>
-            <p class="texto-principal text-lg uppercase tracking-[.12em] mb-2" style="font-weight: 700; color: #b02a4e;">Recepción</p>
-            <p class="texto-principal text-lg mb-1" style="font-weight: 700;">7:00 p. m.</p>
-            <p class="texto-principal text-base">Jardín Campestre "Don Beto"<br>Huejutla de Reyes, Hidalgo</p>
-          </div>
-        </div>
+      <div data-aos="fade-up" data-aos-duration="1000">
+        <h2 class="titulo-dorado text-3xl sm:text-4xl mb-3">Mis Padrinos</h2>
+        <p class="texto-principal text-lg sm:text-xl leading-loose" style="font-weight: 700;">
+          Karla Yonuehn<br>
+          Damian Aldair
+        </p>
+      </div>
+    </section>
 
-        <!-- BOTÓN DE MAPA -->
+    <!-- SEPARADOR -->
+    <div class="separador-floral izq">
+      <img src="separador.png" class="rama-floral rama-izquierda" data-parallax="0.15" alt="Rama de flores izquierda">
+    </div>
+
+    <!-- SECCIÓN UBICACIÓN (Orden exacto) -->
+    <section class="seccion-contenido">
+      <div data-aos="fade-up" data-aos-duration="1000" class="flex flex-col items-center gap-4">
+        
+        <!-- VER MAPA (ceremonia) -->
         <a href="https://www.google.com/maps/place/Capilla+Santa+Cruz/@21.1364424,-98.4025939,18.8z/data=!4m6!3m5!1s0x85d727002c6b86d5:0xfa68e1782b814344!8m2!3d21.1362732!4d-98.4022777!16s%2Fg%2F11ymrd5m9c?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-mapa">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-          Ver Mapa
+          VER MAPA
         </a>
+
+        <!-- Ubicación -->
+        <h2 class="titulo-dorado text-3xl sm:text-4xl">Ubicación</h2>
+
+        <!-- Ceremonia religiosa -->
+        <p class="titulo-dorado text-xl sm:text-2xl uppercase tracking-[.12em]">CEREMONIA RELIGIOSA</p>
+        <p class="texto-principal text-lg" style="font-weight: 700;">Capilla 3 Cruces</p>
+        <p class="texto-principal text-lg">5:00 pm</p>
+
+        <!-- VER MAPA (recepción) -->
+        <a href="https://www.google.com/maps/place/Capilla+Santa+Cruz/@21.1364424,-98.4025939,18.8z/data=!4m6!3m5!1s0x85d727002c6b86d5:0xfa68e1782b814344!8m2!3d21.1362732!4d-98.4022777!16s%2Fg%2F11ymrd5m9c?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          VER MAPA
+        </a>
+
+        <!-- Fecha -->
+        <div class="contenedor-pergamino mt-4">
+          <p class="titulo-dorado text-2xl sm:text-3xl">27</p>
+          <p class="titulo-dorado text-2xl sm:text-3xl">Diciembre</p>
+          <p class="titulo-dorado text-2xl sm:text-3xl">2026</p>
+        </div>
+
+        <!-- Recepción -->
+        <p class="titulo-dorado text-xl sm:text-2xl uppercase tracking-[.12em]">Recepción</p>
+        <p class="texto-principal text-lg" style="font-weight: 700;">Jardín Campestre</p>
+        <p class="texto-principal text-lg">"Don Beto"</p>
+        <p class="texto-principal text-lg">7:00 pm</p>
+
+        <!-- Código de vestimenta -->
+        <h2 class="titulo-dorado text-3xl sm:text-4xl mt-4">Código de vestimenta:</h2>
+        <p class="texto-principal text-lg" style="font-weight: 700;">Formal casual.</p>
+        <p class="texto-principal text-base">Se agradece evitar los tonos rosa y morado.</p>
+
+        <!-- Botón de música -->
+        <button id="btn-musica" class="btn-musica mt-4">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+          Tocar a la música
+        </button>
+      </div>
+    </section>
+
+    <!-- SEPARADOR -->
+    <div class="separador-floral der">
+      <img src="separador.png" class="rama-floral rama-derecha" data-parallax="0.15" alt="Rama de flores derecha">
+    </div>
+
+    <!-- SECCIÓN REGALOS -->
+    <section class="seccion-contenido">
+      <div data-aos="fade-up" data-aos-duration="1000">
+        <p class="texto-principal max-w-lg text-lg sm:text-xl leading-relaxed mx-auto">
+          Su compañía es nuestro mejor regalo, pero si desean hacernos un presente, agradeceremos de corazón un obsequio en sobre.
+        </p>
       </div>
     </section>
 
@@ -453,20 +545,18 @@
 
     <!-- SECCIÓN FINAL: CONFIRMACIÓN DE ASISTENCIA -->
     <section id="seccion-final" class="seccion-contenido" style="padding-bottom: 4rem;">
-      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+      <div data-aos="fade-up" data-aos-duration="1000">
         <p class="texto-principal text-lg sm:text-xl leading-relaxed mb-4">
           Para una mejor organización del evento, agradeceremos confirmar su asistencia.
         </p>
-        <p class="titulo-seccion text-2xl sm:text-3xl mb-6">¡Esperamos contar con su presencia!</p>
+        <p class="titulo-dorado text-2xl sm:text-3xl mb-6">¡Esperamos contar con su presencia!</p>
         
         <div class="w-16 h-px bg-rosa-fuerte/50 my-4 mx-auto"></div>
 
-        <!-- BOTÓN DE CONFIRMACIÓN (VACÍO POR AHORA) -->
+        <!-- BOTÓN DE CONFIRMACIÓN (PASE PERSONAL) -->
         <button id="btn-confirmar" type="button" class="rounded-full border-2 border-rosa-fuerte px-8 py-3 text-sm uppercase tracking-[.15em] text-rosa-fuerte bg-white/60 backdrop-blur-sm transition hover:bg-rosa-fuerte hover:text-white font-bold" data-aos="fade-up" data-aos-duration="1000">
           Confirmar asistencia
         </button>
-        <!-- Aquí iría el número de lic Carmen, pero por ahora está vacío -->
-        <div id="info-lic-carmen" class="mt-4 text-sm text-texto-secundario hidden"></div>
       </div>
 
       <!-- Separador final antes del botón -->
@@ -492,10 +582,20 @@
     });
 
     // ==========================================
-    // LÓGICA DEL PASE DINÁMICO (ELIMINADA)
+    // LÓGICA DE MÚSICA (placeholder)
     // ==========================================
-    // La lógica de pases ha sido eliminada según lo solicitado.
-    // En su lugar, el botón de confirmación está vacío por ahora.
+    document.getElementById('btn-musica').addEventListener('click', () => {
+      alert('Aquí se reproduciría la música de fondo.');
+      // Aquí puedes agregar la lógica real para reproducir un audio
+    });
+
+    // ==========================================
+    // LÓGICA DE CONFIRMACIÓN (placeholder)
+    // ==========================================
+    document.getElementById('btn-confirmar').addEventListener('click', () => {
+      alert('Aquí se abriría el enlace o formulario de confirmación.');
+      // Aquí puedes agregar la lógica real para confirmar asistencia
+    });
 
     // ==========================================
     // EFECTO PARALLAX CON DESVANECIMIENTO (FADE)
