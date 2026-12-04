@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Mis XV años">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="1.jpeg">
+  <link rel="apple-touch-icon" href="1.jpeg"> <!-- Nota: esta línea sigue igual, pero la imagen principal ya no se usa -->
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -91,32 +91,24 @@
       z-index: 10;
     }
 
-    /* ===== ESPEJO CON FOTO DENTRO ===== */
-    .contenedor-espejo {
+    /* ===== NUEVA IMAGEN ÚNICA (NIÑA Y ESPEJO) ===== */
+    .contenedor-imagen-unica {
       position: relative;
-      width: min(420px, 95vw);
-      margin: 1rem auto;
+      width: min(420px, 90vw); /* Ajusta el ancho máximo */
+      margin: 1.5rem auto;
       z-index: 10;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
-    .foto-espejo {
-      position: absolute;
-      top: 12%;
-      left: 16%;
-      width: 59%;
-      height: 67%;
-      border-radius: 50%;
-      object-fit: cover;
-      z-index: 1;
-      border: 2px solid #fff;
-    }
-
-    .marco-espejo {
-      position: relative;
+    .imagen-unica-espejo {
       width: 100%;
+      height: auto;
       display: block;
-      z-index: 2;
-      pointer-events: none;
+      /* Sombra suave para integrarse con el fondo */
+      filter: drop-shadow(0 10px 25px rgba(176, 42, 78, 0.25));
+      border-radius: 20px; /* Opcional: si la imagen no es circular, redondea las esquinas */
     }
 
     /* ===== RAMAS FLORALES CON PARALLAX ===== */
@@ -290,7 +282,6 @@
       width: 100%;
       max-width: 550px;
       margin: 1.5rem auto;
-      /* AQUI PONES EL NOMBRE DE TU IMAGEN DE PERGAMINO */
       background-image: url('pergamino.png'); 
       background-size: 100% 100%;
       background-position: center;
@@ -379,9 +370,9 @@
         <h1 class="titulo-seccion luminous-text-rosa text-4xl sm:text-5xl md:text-6xl mt-2">Mis XV años</h1>
       </div>
       
-      <div class="contenedor-espejo" data-aos="zoom-in" data-aos-duration="1200" data-aos-delay="200">
-        <img src="1.jpeg" alt="Fotografía de la quinceañera" class="foto-espejo">
-        <img src="Espejo con rosas ovalo.png" alt="Marco de espejo con rosas" class="marco-espejo">
+      <!-- NUEVA IMAGEN ÚNICA: NIÑA Y ESPEJO -->
+      <div class="contenedor-imagen-unica" data-aos="zoom-in" data-aos-duration="1200" data-aos-delay="200">
+        <img src="niña y espejo.png" alt="Suzeth Alejandra con su espejo" class="imagen-unica-espejo">
       </div>
 
       <div class="caja-texto-difuminada mt-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
