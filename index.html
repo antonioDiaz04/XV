@@ -310,7 +310,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      margin-top: 1.5rem;
+      margin-top: 1rem;
       background-color: #b02a4e;
       color: white;
       padding: 0.75rem 1.5rem;
@@ -331,32 +331,99 @@
       transform: translateY(-2px);
     }
 
-    /* Botón de música */
-    .btn-musica {
-      display: inline-flex;
+    /* ===== REPRODUCTOR DE MÚSICA ===== */
+    .reproductor-musica {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 20px;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 8px 32px rgba(176, 42, 78, 0.2);
+      width: 100%;
+      max-width: 380px;
+      margin: 1rem auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .reproductor-controles {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-play {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #b02a4e;
+      color: white;
+      border: none;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      margin-top: 1rem;
-      background-color: #b02a4e;
-      color: white;
-      padding: 0.75rem 1.5rem;
-      border-radius: 9999px;
-      font-family: 'Lato', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      text-decoration: none;
-      transition: background-color 0.3s ease, transform 0.2s ease;
-      box-shadow: 0 4px 10px rgba(176, 42, 78, 0.3);
       cursor: pointer;
-      border: none;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(176, 42, 78, 0.4);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    
-    .btn-musica:hover {
-      background-color: #8a1f3d;
-      transform: translateY(-2px);
+
+    .btn-play:hover {
+      background: #8a1f3d;
+      transform: scale(1.05);
+    }
+
+    .btn-play svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .reproductor-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 0;
+    }
+
+    .reproductor-cancion {
+      font-family: 'Lato', Arial, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #b02a4e;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .barra-progreso {
+      width: 100%;
+      height: 6px;
+      background: rgba(176, 42, 78, 0.15);
+      border-radius: 3px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .barra-progreso-relleno {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #dd8ba6, #b02a4e);
+      border-radius: 3px;
+      transition: width 0.1s linear;
+    }
+
+    .reproductor-tiempo {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Lato', Arial, sans-serif;
+      font-size: 0.7rem;
+      color: #4a4a4a;
+      font-weight: 700;
     }
 
     @keyframes letter-glow { from { text-shadow: 0 0 2px rgb(176 42 78 / 15%); } to { text-shadow: 0 0 8px rgb(176 42 78 / 45%); } }
@@ -431,7 +498,7 @@
     <!-- SECCIÓN MENSAJE -->
     <section class="seccion-contenido">
       <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
-        <p class="texto-principal max-w-lg text-lg sm:text-xl leading-relaxed mx-auto">
+        <p class="texto-principal max-w-lg text-xl sm:text-2xl leading-relaxed mx-auto">
           ¡Estás invitado a celebrar conmigo mis XV años! Tu presencia hará este día aún más especial.
         </p>
       </div>
@@ -446,9 +513,9 @@
     <section class="seccion-contenido">
       <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
         <h2 class="titulo-dorado text-3xl sm:text-4xl mb-3">Mis Padres</h2>
-        <p class="texto-principal text-lg sm:text-xl leading-loose" style="font-weight: 700;">
-          Amairany Guadalupe<br>
-          Alejandro Nochebuena
+        <p class="texto-principal text-xl sm:text-2xl leading-loose" style="font-weight: 700;">
+          Amairany Guadalupe Morales Nochebuena<br>
+          Alejandro Nochebuena Medécigo
         </p>
       </div>
     </section>
@@ -462,9 +529,9 @@
     <section class="seccion-contenido">
       <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
         <h2 class="titulo-dorado text-3xl sm:text-4xl mb-3">Mis Padrinos</h2>
-        <p class="texto-principal text-lg sm:text-xl leading-loose" style="font-weight: 700;">
-          Karla Yonuehn<br>
-          Damian Aldair
+        <p class="texto-principal text-xl sm:text-2xl leading-loose" style="font-weight: 700;">
+          Karla Yonuehn Orta Arenas<br>
+          Damian Aldair Nava Melo
         </p>
       </div>
     </section>
@@ -474,54 +541,75 @@
       <img src="separador.png" class="rama-floral rama-izquierda" data-parallax="0.15" alt="Rama de flores izquierda">
     </div>
 
-    <!-- SECCIÓN UBICACIÓN -->
+    <!-- SECCIÓN UBICACIÓN (títulos en contenedores separados) -->
     <section class="seccion-contenido">
+      
+      <!-- Título Ubicación -->
       <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
-        
-        <!-- VER MAPA (ceremonia) -->
-        <a href="https://www.google.com/maps/place/Capilla+Santa+Cruz/@21.1364424,-98.4025939,18.8z/data=!4m6!3m5!1s0x85d727002c6b86d5:0xfa68e1782b814344!8m2!3d21.1362732!4d-98.4022777!16s%2Fg%2F11ymrd5m9c?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-mapa">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-          VER MAPA
-        </a>
-
-        <!-- Ubicación -->
-        <h2 class="titulo-dorado text-3xl sm:text-4xl mt-4">Ubicación</h2>
-
-        <!-- Ceremonia religiosa -->
-        <p class="titulo-dorado text-xl sm:text-2xl uppercase tracking-[.12em] mt-3">CEREMONIA RELIGIOSA</p>
-        <p class="texto-principal text-lg" style="font-weight: 700;">Capilla 3 Cruces</p>
-        <p class="texto-principal text-lg">5:00 pm</p>
-
-        <!-- VER MAPA (recepción) -->
-        <a href="https://www.google.com/maps/place/Capilla+Santa+Cruz/@21.1364424,-98.4025939,18.8z/data=!4m6!3m5!1s0x85d727002c6b86d5:0xfa68e1782b814344!8m2!3d21.1362732!4d-98.4022777!16s%2Fg%2F11ymrd5m9c?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-mapa">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-          VER MAPA
-        </a>
-
-        <!-- Fecha -->
-        <div class="contenedor-pergamino mt-4">
-          <p class="titulo-dorado text-2xl sm:text-3xl">27</p>
-          <p class="titulo-dorado text-2xl sm:text-3xl">Diciembre</p>
-          <p class="titulo-dorado text-2xl sm:text-3xl">2026</p>
-        </div>
-
-        <!-- Recepción -->
-        <p class="titulo-dorado text-xl sm:text-2xl uppercase tracking-[.12em]">Recepción</p>
-        <p class="texto-principal text-lg" style="font-weight: 700;">Jardín Campestre</p>
-        <p class="texto-principal text-lg">"Don Beto"</p>
-        <p class="texto-principal text-lg">7:00 pm</p>
-
-        <!-- Código de vestimenta -->
-        <h2 class="titulo-dorado text-3xl sm:text-4xl mt-4">Código de vestimenta:</h2>
-        <p class="texto-principal text-lg" style="font-weight: 700;">Formal casual.</p>
-        <p class="texto-principal text-base">Se agradece evitar los tonos rosa y morado.</p>
-
-        <!-- Botón de música -->
-        <button id="btn-musica" class="btn-musica mt-4">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-          Tocar a la música
-        </button>
+        <h2 class="titulo-dorado text-4xl sm:text-5xl">Ubicación</h2>
       </div>
+
+      <!-- Ceremonia -->
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+        <p class="titulo-dorado text-2xl sm:text-3xl uppercase tracking-[.12em]">CEREMONIA RELIGIOSA</p>
+        <p class="texto-principal text-xl sm:text-2xl mt-2" style="font-weight: 700;">Capilla 3 Cruces</p>
+        <p class="texto-principal text-xl sm:text-2xl">5:00 pm</p>
+        <a href="https://www.google.com/maps/place/Capilla+Santa+Cruz/@21.1362808,-98.4026325,19.25z/data=!4m6!3m5!1s0x85d727002c6b86d5:0xfa68e1782b814344!8m2!3d21.1362732!4d-98.4022777!16s%2Fg%2F11ymrd5m9c?entry=tts&g_ep=EgoyMDI2MTExOC4xIOC7DCoASAFQAw%3D%3D&skid=16705c13-4716-4bcd-8d10-2b89641c82c0" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          VER MAPA
+        </a>
+      </div>
+
+      <!-- Fecha -->
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+        <div class="contenedor-pergamino">
+          <p class="titulo-dorado text-4xl sm:text-5xl">27</p>
+          <p class="titulo-dorado text-4xl sm:text-5xl">Diciembre</p>
+          <p class="titulo-dorado text-4xl sm:text-5xl">2026</p>
+        </div>
+      </div>
+
+      <!-- Recepción -->
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+        <p class="titulo-dorado text-2xl sm:text-3xl uppercase tracking-[.12em]">Recepción</p>
+        <p class="texto-principal text-xl sm:text-2xl mt-2" style="font-weight: 700;">Jardín Campestre</p>
+        <p class="texto-principal text-xl sm:text-2xl">"Don Beto"</p>
+        <p class="texto-principal text-xl sm:text-2xl">7:00 pm</p>
+        <a href="https://www.google.com/maps/place/Campestre+Don+Beto+Sal%C3%B3n+%2B+Jard%C3%ADn/@21.1382264,-98.4025166,17z/data=!3m1!4b1!4m6!3m5!1s0x85d727df14550323:0xe6363a510087f07b!8m2!3d21.1382264!4d-98.3999417!16s%2Fg%2F11v0bjms_2?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          VER MAPA
+        </a>
+      </div>
+
+      <!-- Código de vestimenta -->
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+        <h2 class="titulo-dorado text-3xl sm:text-4xl">Código de vestimenta:</h2>
+        <p class="texto-principal text-xl sm:text-2xl mt-2" style="font-weight: 700;">Formal casual.</p>
+        <p class="texto-principal text-lg sm:text-xl">Se agradece evitar los tonos rosa y morado.</p>
+      </div>
+
+      <!-- Reproductor de música -->
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+        <div class="reproductor-musica">
+          <div class="reproductor-controles">
+            <button id="btn-play" class="btn-play" aria-label="Reproducir música">
+              <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            </button>
+            <div class="reproductor-info">
+              <span class="reproductor-cancion">Música de fondo</span>
+              <div class="barra-progreso" id="barra-progreso">
+                <div class="barra-progreso-relleno" id="barra-progreso-relleno"></div>
+              </div>
+              <div class="reproductor-tiempo">
+                <span id="tiempo-actual">0:00</span>
+                <span id="tiempo-total">0:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </section>
 
     <!-- SEPARADOR -->
@@ -532,7 +620,7 @@
     <!-- SECCIÓN REGALOS -->
     <section class="seccion-contenido">
       <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
-        <p class="texto-principal max-w-lg text-lg sm:text-xl leading-relaxed mx-auto">
+        <p class="texto-principal max-w-lg text-xl sm:text-2xl leading-relaxed mx-auto">
           Su compañía es nuestro mejor regalo, pero si desean hacernos un presente, agradeceremos de corazón un obsequio en sobre.
         </p>
       </div>
@@ -546,7 +634,7 @@
     <!-- SECCIÓN FINAL: CONFIRMACIÓN DE ASISTENCIA -->
     <section id="seccion-final" class="seccion-contenido" style="padding-bottom: 4rem;">
       <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
-        <p class="texto-principal text-lg sm:text-xl leading-relaxed mb-4">
+        <p class="texto-principal text-xl sm:text-2xl leading-relaxed mb-4">
           Para una mejor organización del evento, agradeceremos confirmar su asistencia.
         </p>
         <p class="titulo-dorado text-2xl sm:text-3xl mb-6">¡Esperamos contar con su presencia!</p>
@@ -571,6 +659,13 @@
 
   </main>
 
+  <!-- AUDIO (coloca tu archivo de música aquí) -->
+  <audio id="audio-musica" loop>
+    <!-- Cambia "musica.mp3" por el nombre de tu archivo de música -->
+    <source src="musica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
     AOS.init({ 
@@ -582,10 +677,55 @@
     });
 
     // ==========================================
-    // LÓGICA DE MÚSICA (placeholder)
+    // REPRODUCTOR DE MÚSICA
     // ==========================================
-    document.getElementById('btn-musica').addEventListener('click', () => {
-      alert('Aquí se reproduciría la música de fondo.');
+    const audio = document.getElementById('audio-musica');
+    const btnPlay = document.getElementById('btn-play');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const barraProgreso = document.getElementById('barra-progreso');
+    const barraProgresoRelleno = document.getElementById('barra-progreso-relleno');
+    const tiempoActual = document.getElementById('tiempo-actual');
+    const tiempoTotal = document.getElementById('tiempo-total');
+
+    function formatTiempo(segundos) {
+      if (isNaN(segundos)) return '0:00';
+      const min = Math.floor(segundos / 60);
+      const seg = Math.floor(segundos % 60);
+      return `${min}:${seg.toString().padStart(2, '0')}`;
+    }
+
+    btnPlay.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch(() => alert('No se pudo reproducir. Asegúrate de tener el archivo de música.'));
+        iconPlay.style.display = 'none';
+        iconPause.style.display = 'block';
+      } else {
+        audio.pause();
+        iconPlay.style.display = 'block';
+        iconPause.style.display = 'none';
+      }
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      tiempoTotal.textContent = formatTiempo(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        const porcentaje = (audio.currentTime / audio.duration) * 100;
+        barraProgresoRelleno.style.width = porcentaje + '%';
+        tiempoActual.textContent = formatTiempo(audio.currentTime);
+      }
+    });
+
+    barraProgreso.addEventListener('click', (e) => {
+      if (audio.duration) {
+        const rect = barraProgreso.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const porcentaje = clickX / rect.width;
+        audio.currentTime = porcentaje * audio.duration;
+      }
     });
 
     // ==========================================
