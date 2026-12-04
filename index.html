@@ -62,20 +62,20 @@
       letter-spacing: 0.3px;
     }
 
-    /* ===== CONTENEDOR DE TEXTO CON IMAGEN DE PERGAMINO ===== */
+    /* ===== CONTENEDOR BLANCO BORROSO ===== */
     .caja-texto-difuminada {
-      background-image: url('descarga (1).png');
-      background-size: 100% 100%;
-      background-position: center;
-      background-repeat: no-repeat;
-      /* Aumentamos el padding para que el texto no toque los bordes del pergamino */
-      padding: 3rem 2rem; 
+      background-color: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 8px 32px rgba(176, 42, 78, 0.15);
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       margin: 1.5rem auto;
       z-index: 10;
       position: relative;
-      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15)); /* Sombra suave */
     }
 
     /* ===== SECCIONES ===== */
@@ -290,6 +290,7 @@
       width: 100%;
       max-width: 550px;
       margin: 1.5rem auto;
+      /* AQUI PONES EL NOMBRE DE TU IMAGEN DE PERGAMINO */
       background-image: url('pergamino.png'); 
       background-size: 100% 100%;
       background-position: center;
