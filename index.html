@@ -71,7 +71,7 @@
       letter-spacing: 0.3px;
     }
 
-    /* ===== CONTENEDOR BLANCO BORROSO (solo para nombre y título) ===== */
+    /* ===== CONTENEDOR BLANCO BORROSO (para todos los textos) ===== */
     .caja-texto-difuminada {
       background-color: rgba(255, 255, 255, 0.45);
       backdrop-filter: blur(10px);
@@ -430,7 +430,7 @@
 
     <!-- SECCIÓN MENSAJE -->
     <section class="seccion-contenido">
-      <div data-aos="fade-up" data-aos-duration="1000">
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
         <p class="texto-principal max-w-lg text-lg sm:text-xl leading-relaxed mx-auto">
           ¡Estás invitado a celebrar conmigo mis XV años! Tu presencia hará este día aún más especial.
         </p>
@@ -444,7 +444,7 @@
 
     <!-- SECCIÓN PADRES -->
     <section class="seccion-contenido">
-      <div data-aos="fade-up" data-aos-duration="1000">
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
         <h2 class="titulo-dorado text-3xl sm:text-4xl mb-3">Mis Padres</h2>
         <p class="texto-principal text-lg sm:text-xl leading-loose" style="font-weight: 700;">
           Amairany Guadalupe<br>
@@ -460,7 +460,7 @@
 
     <!-- SECCIÓN PADRINOS -->
     <section class="seccion-contenido">
-      <div data-aos="fade-up" data-aos-duration="1000">
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
         <h2 class="titulo-dorado text-3xl sm:text-4xl mb-3">Mis Padrinos</h2>
         <p class="texto-principal text-lg sm:text-xl leading-loose" style="font-weight: 700;">
           Karla Yonuehn<br>
@@ -474,9 +474,9 @@
       <img src="separador.png" class="rama-floral rama-izquierda" data-parallax="0.15" alt="Rama de flores izquierda">
     </div>
 
-    <!-- SECCIÓN UBICACIÓN (Orden exacto) -->
+    <!-- SECCIÓN UBICACIÓN -->
     <section class="seccion-contenido">
-      <div data-aos="fade-up" data-aos-duration="1000" class="flex flex-col items-center gap-4">
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
         
         <!-- VER MAPA (ceremonia) -->
         <a href="https://www.google.com/maps/place/Capilla+Santa+Cruz/@21.1364424,-98.4025939,18.8z/data=!4m6!3m5!1s0x85d727002c6b86d5:0xfa68e1782b814344!8m2!3d21.1362732!4d-98.4022777!16s%2Fg%2F11ymrd5m9c?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-mapa">
@@ -485,10 +485,10 @@
         </a>
 
         <!-- Ubicación -->
-        <h2 class="titulo-dorado text-3xl sm:text-4xl">Ubicación</h2>
+        <h2 class="titulo-dorado text-3xl sm:text-4xl mt-4">Ubicación</h2>
 
         <!-- Ceremonia religiosa -->
-        <p class="titulo-dorado text-xl sm:text-2xl uppercase tracking-[.12em]">CEREMONIA RELIGIOSA</p>
+        <p class="titulo-dorado text-xl sm:text-2xl uppercase tracking-[.12em] mt-3">CEREMONIA RELIGIOSA</p>
         <p class="texto-principal text-lg" style="font-weight: 700;">Capilla 3 Cruces</p>
         <p class="texto-principal text-lg">5:00 pm</p>
 
@@ -531,7 +531,7 @@
 
     <!-- SECCIÓN REGALOS -->
     <section class="seccion-contenido">
-      <div data-aos="fade-up" data-aos-duration="1000">
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
         <p class="texto-principal max-w-lg text-lg sm:text-xl leading-relaxed mx-auto">
           Su compañía es nuestro mejor regalo, pero si desean hacernos un presente, agradeceremos de corazón un obsequio en sobre.
         </p>
@@ -545,7 +545,7 @@
 
     <!-- SECCIÓN FINAL: CONFIRMACIÓN DE ASISTENCIA -->
     <section id="seccion-final" class="seccion-contenido" style="padding-bottom: 4rem;">
-      <div data-aos="fade-up" data-aos-duration="1000">
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
         <p class="texto-principal text-lg sm:text-xl leading-relaxed mb-4">
           Para una mejor organización del evento, agradeceremos confirmar su asistencia.
         </p>
@@ -586,7 +586,6 @@
     // ==========================================
     document.getElementById('btn-musica').addEventListener('click', () => {
       alert('Aquí se reproduciría la música de fondo.');
-      // Aquí puedes agregar la lógica real para reproducir un audio
     });
 
     // ==========================================
@@ -594,7 +593,6 @@
     // ==========================================
     document.getElementById('btn-confirmar').addEventListener('click', () => {
       alert('Aquí se abriría el enlace o formulario de confirmación.');
-      // Aquí puedes agregar la lógica real para confirmar asistencia
     });
 
     // ==========================================
