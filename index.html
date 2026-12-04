@@ -307,26 +307,6 @@
       100% { transform: translateY(-110vh) rotate(-360deg); opacity: 0; }
     }
 
-    /* ===== FONDO DE PERGAMINO PARA LA FECHA ===== */
-    .contenedor-pergamino {
-      position: relative;
-      width: 100%;
-      max-width: 550px;
-      margin: 1.5rem auto;
-      background-image: url('pergamino.png'); 
-      background-size: 100% 100%;
-      background-position: center;
-      background-repeat: no-repeat;
-      padding: 3rem 2rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      z-index: 10;
-      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
-    }
-
     /* Botón de Mapa */
     .btn-mapa {
       display: inline-flex;
@@ -608,13 +588,15 @@
     <!-- SECCIÓN FINAL: FECHA, AVISO, CONFIRMACIÓN Y REGALOS -->
     <section id="seccion-final" class="seccion-contenido" style="padding-bottom: 4rem;">
 
-      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
-        <div class="contenedor-pergamino" style="margin-top: 0;">
-          <p class="titulo-dorado text-4xl sm:text-5xl">27</p>
-          <p class="titulo-dorado text-4xl sm:text-5xl">Diciembre</p>
-          <p class="titulo-dorado text-4xl sm:text-5xl">2026</p>
-        </div>
+      <!-- Fecha (fuera del contenedor, estilo título) -->
+      <div data-aos="fade-up" data-aos-duration="1000">
+        <h2 class="titulo-seccion text-5xl sm:text-6xl tracking-[.05em]">27</h2>
+        <h2 class="titulo-seccion text-5xl sm:text-6xl tracking-[.05em]">Diciembre</h2>
+        <h2 class="titulo-seccion text-5xl sm:text-6xl tracking-[.05em]">2026</h2>
+      </div>
 
+      <!-- Aviso + confirmación -->
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
         <p class="texto-principal text-xl sm:text-2xl leading-relaxed mb-4" style="font-weight: 700;">
           EVENTO PARA ADULTOS
         </p>
@@ -622,7 +604,7 @@
           Agradecemos su comprensión.
         </p>
         <p class="titulo-dorado text-2xl sm:text-3xl mb-6">¡Esperamos contar con su presencia!</p>
-        
+
         <div class="w-16 h-px bg-rosa-fuerte/50 my-4 mx-auto"></div>
 
         <button id="btn-confirmar" type="button" class="rounded-full border-2 border-rosa-fuerte px-8 py-3 text-sm uppercase tracking-[.15em] text-rosa-fuerte bg-white/60 backdrop-blur-sm transition hover:bg-rosa-fuerte hover:text-white font-bold" data-aos="fade-up" data-aos-duration="1000">
@@ -635,8 +617,9 @@
         <img src="separador.png" class="rama-floral rama-izquierda" data-parallax="0.15" alt="Rama de flores izquierda">
       </div>
 
-      <!-- Sugerencia de regalo (al final) -->
+      <!-- Sugerencia de regalo (con título) -->
       <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+        <h2 class="titulo-dorado text-2xl sm:text-3xl uppercase tracking-[.12em] mb-3">Sugerencia de regalo</h2>
         <p class="texto-principal max-w-lg text-xl sm:text-2xl leading-relaxed mx-auto">
           Su compañía es nuestro mejor regalo, pero si desean hacernos un presente, agradeceremos de corazón un obsequio en sobre.
         </p>
