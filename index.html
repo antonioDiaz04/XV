@@ -34,6 +34,7 @@
     rel="stylesheet">
   <style>
     html { scroll-behavior: smooth; }
+    html.auto-scroll-activo { scroll-behavior: auto !important; }
     html, body { margin: 0; padding: 0; overflow-x: hidden; }
 
     body {
@@ -51,6 +52,11 @@
     #particulas {
       position: fixed; inset: 0; width: 100vw; height: 100vh;
       pointer-events: none; z-index: 2;
+    }
+
+    #flores-caida {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      pointer-events: none; z-index: 100001;
     }
 
     .titulo-seccion {
@@ -110,7 +116,7 @@
     .rama-floral {
       position: relative; display: block; height: auto;
       width: 340px; max-width: 85vw;
-      filter: drop-shadow(0 3px 3px rgba(176, 42, 78, 0.55)) drop-shadow(0 10px 14px rgba(176, 42, 78, 0.45)) drop-shadow(0 22px 30px rgba(120, 20, 50, 0.35));
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.85));
       will-change: transform, opacity; transition: opacity 0.3s ease-out;
     }
     .rama-derecha { transform: scaleX(-1) rotate(-20deg); margin-right: -30px; }
@@ -188,9 +194,9 @@
 
     /* ===== SELLO CON IMAGEN corazon.png ===== */
     .sobre-intro-sello {
-      position: absolute; left: 50%; top: 50%;
+      position: absolute; left: 50%; top: 65%;
       translate: -50% -50%;
-      width: 60px; height: 60px; border-radius: 50%;
+      width: 72px; height: 72px; border-radius: 50%;
       overflow: hidden;
       z-index: 6;
       display: flex; align-items: center; justify-content: center;
@@ -327,6 +333,7 @@
 <body class="min-h-screen font-elegante scroll-locked">
 
   <canvas id="particulas" aria-hidden="true"></canvas>
+  <canvas id="flores-caida" aria-hidden="true"></canvas>
 
   <!-- SOBRE INICIAL -->
   <div id="intro-sobre" role="dialog" aria-label="Invitación" tabindex="0">
@@ -420,7 +427,7 @@
       <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
         <p class="titulo-dorado text-2xl sm:text-3xl uppercase tracking-[.12em]">CEREMONIA RELIGIOSA</p>
         <p class="texto-principal text-xl sm:text-2xl mt-2" style="font-weight: 700;">Capilla 3 Cruces</p>
-        <p class="texto-principal text-xl sm:text-2xl">5:00 PM (de la tarde)</p>
+        <p class="texto-principal text-xl sm:text-2xl">5:00 PM</p>
         <a href="https://www.google.com/maps/place/Capilla+Santa+Cruz/@21.1362808,-98.4026325,19.25z/data=!4m6!3m5!1s0x85d727002c6b86d5:0xfa68e1782b814344!8m2!3d21.1362732!4d-98.4022777!16s%2Fg%2F11ymrd5m9c?entry=tts&g_ep=EgoyMDI2MTExOC4xIOC7DCoASAFQAw%3D%3D&skid=16705c13-4716-4bcd-8d10-2b89641c82c0"
           target="_blank" rel="noopener noreferrer" class="btn-mapa">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -500,17 +507,19 @@
         <div class="w-16 h-px bg-rosa-fuerte/50 my-4 mx-auto"></div>
 
         <!-- TARJETA DEL INVITADO -->
-        <div id="tarjeta-invitado" class="w-full max-w-sm mx-auto">
+        <div id="tarjeta-invitado" class="w-full max-w-sm mx-auto" hidden>
           <div class="rounded-2xl bg-rosa-suave/60 border border-rosa-fuerte/30 p-5 text-center shadow-sm">
-            <p class="text-xs uppercase tracking-[.25em] text-rosa-fuerte font-bold mb-2">Invitación válida para</p>
-            <p id="nombre-invitado" class="text-lg sm:text-xl font-bold text-texto-principal leading-snug">Cargando…</p>
-            <div class="my-3 w-10 h-px bg-rosa-fuerte/40 mx-auto"></div>
-            <p class="text-sm text-texto-secundario">
-              Pases disponibles:
-              <span id="pases-invitado" class="text-3xl font-bold text-rosa-fuerte align-middle ml-1">—</span>
-            </p>
+            <div id="datos-invitado">
+              <p class="text-xs uppercase tracking-[.25em] text-rosa-fuerte font-bold mb-2">Invitación válida para</p>
+              <p id="nombre-invitado" class="text-lg sm:text-xl font-bold text-texto-principal leading-snug">Cargando…</p>
+              <div class="my-3 w-10 h-px bg-rosa-fuerte/40 mx-auto"></div>
+              <p class="text-sm text-texto-secundario">
+                Pases disponibles:
+                <span id="pases-invitado" class="text-3xl font-bold text-rosa-fuerte align-middle ml-1">—</span>
+              </p>
+            </div>
             <button id="btn-confirmar" type="button"
-              class="mt-5 w-full rounded-full bg-rosa-fuerte text-white px-6 py-3 text-xs uppercase tracking-[.18em] font-bold hover:bg-[#8a1f3d] transition shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+              class="mt-5 w-full rounded-full bg-rosa-fuerte text-white px-6 py-3 text-xs uppercase tracking-[.18em] font-bold hover:bg-[#8a1f3d] transition shadow-md"
               disabled>
               Confirmar por WhatsApp
             </button>
@@ -538,7 +547,7 @@
 
   </main>
 
-  <audio id="audio-musica" loop>
+  <audio id="audio-musica" autoplay loop>
     <source src="musica.mp3" type="audio/mpeg">
     Tu navegador no soporta audio.
   </audio>
@@ -575,13 +584,19 @@
     btnPlay.addEventListener('click', () => {
       if (audio.paused) {
         audio.play().catch(() => alert('No se pudo reproducir. Asegúrate de tener el archivo de música.'));
-        iconPlay.style.display = 'none';
-        iconPause.style.display = 'block';
       } else {
         audio.pause();
-        iconPlay.style.display = 'block';
-        iconPause.style.display = 'none';
       }
+    });
+
+    audio.addEventListener('play', () => {
+      iconPlay.style.display = 'none';
+      iconPause.style.display = 'block';
+    });
+
+    audio.addEventListener('pause', () => {
+      iconPlay.style.display = 'block';
+      iconPause.style.display = 'none';
     });
 
     audio.addEventListener('loadedmetadata', () => {
@@ -612,6 +627,8 @@
     const WHATSAPP_NUMERO = '527715559722';
 
     let invitadoActual = null;
+    const tarjetaInvitado = document.getElementById('tarjeta-invitado');
+    const datosInvitado = document.getElementById('datos-invitado');
     const nombreEl = document.getElementById('nombre-invitado');
     const pasesEl = document.getElementById('pases-invitado');
     const btnConfirmar = document.getElementById('btn-confirmar');
@@ -630,11 +647,15 @@
       const token = obtenerTokenDeURL();
 
       if (!token) {
-        nombreEl.textContent = 'Acceso no válido';
-        pasesEl.textContent = '—';
-        btnConfirmar.style.display = 'none';
+        tarjetaInvitado.hidden = false;
+        datosInvitado.hidden = true;
+        btnConfirmar.style.display = '';
+        btnConfirmar.disabled = false;
         return;
       }
+
+      tarjetaInvitado.hidden = false;
+      datosInvitado.hidden = false;
 
       let usuarios = [];
       try {
@@ -662,24 +683,26 @@
 
       invitadoActual = encontrado;
       nombreEl.textContent = encontrado.nombre;
-      pasesEl.textContent = encontrado.no_pase;
-
-      // 🔒 Ocultar botón WhatsApp si NO tiene teléfono
-      if (!encontrado.telefono) {
-        btnConfirmar.style.display = 'none';
-      } else {
-        btnConfirmar.style.display = '';
-        btnConfirmar.disabled = false;
-      }
+      const tienePases = encontrado.no_pase !== null &&
+        encontrado.no_pase !== undefined &&
+        String(encontrado.no_pase).trim() !== '';
+      pasesEl.textContent = tienePases ? encontrado.no_pase : '—';
+      btnConfirmar.style.display = '';
+      btnConfirmar.disabled = false;
     }
 
     cargarInvitadoDesdeURL();
 
     btnConfirmar.addEventListener('click', () => {
-      if (!invitadoActual || !invitadoActual.telefono) return;
+      const nombre = invitadoActual && invitadoActual.nombre;
+      const tienePases = invitadoActual && invitadoActual.no_pase !== null &&
+        invitadoActual.no_pase !== undefined &&
+        String(invitadoActual.no_pase).trim() !== '';
+      const detallePases = tienePases ? ` Tengo ${invitadoActual.no_pase} pase(s).` : '';
       const msg = encodeURIComponent(
-        `Hola, soy ${invitadoActual.nombre} y confirmo mi asistencia a los XV años de Suzeth. ` +
-        `Tengo ${invitadoActual.no_pase} pase(s).`
+        nombre
+          ? `Hola, soy ${nombre} y confirmo mi asistencia a los XV años de Suzeth.${detallePases}`
+          : 'Hola, confirmo mi asistencia a los XV años de Suzeth.'
       );
       window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${msg}`, '_blank');
     });
@@ -688,6 +711,8 @@
     // EFECTO PARALLAX CON DESVANECIMIENTO (FADE)
     // ==========================================
     const ramasParallax = document.querySelectorAll('[data-parallax]');
+    const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let parallaxFrame = null;
 
     function aplicarParallax() {
       if (window.innerWidth < 768) return;
@@ -702,18 +727,29 @@
         const moveY = distanceFromCenter * speed;
 
         let opacity = 1 - Math.abs(distanceFromCenter / (viewportH * 0.7));
-        opacity = Math.max(0.35, Math.min(1, opacity));
+        opacity = Math.max(0.75, Math.min(1, opacity));
 
         const rotate = rama.classList.contains('rama-derecha') ? 'scaleX(-1) rotate(-20deg)' : 'rotate(-20deg)';
         rama.style.transform = `translateY(${moveY}px) ${rotate}`;
         rama.style.opacity = opacity;
       });
-
-      requestAnimationFrame(aplicarParallax);
     }
 
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      requestAnimationFrame(aplicarParallax);
+    function programarParallax() {
+      if (reducirMovimiento || window.innerWidth < 768 || parallaxFrame !== null ||
+          document.documentElement.classList.contains('auto-scroll-activo')) return;
+      parallaxFrame = requestAnimationFrame(() => {
+        parallaxFrame = null;
+        if (!document.documentElement.classList.contains('auto-scroll-activo')) {
+          aplicarParallax();
+        }
+      });
+    }
+
+    if (!reducirMovimiento) {
+      window.addEventListener('scroll', programarParallax, {passive: true});
+      window.addEventListener('resize', programarParallax, {passive: true});
+      programarParallax();
     }
 
     // ==========================================
@@ -724,9 +760,12 @@
       const ctx = canvas.getContext('2d');
       const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let W, H, dpr, particulas = [];
+      let animacionFrame = null;
+      let autoScrollActivo = false;
+      let ultimoFrame = null;
 
       function ajustar() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         W = window.innerWidth;
         H = window.innerHeight;
         canvas.width = W * dpr;
@@ -744,7 +783,7 @@
       ];
 
       function crear() {
-        const cantidad = W < 768 ? 70 : 130;
+        const cantidad = W < 768 ? 30 : 48;
         particulas = [];
         for (let i = 0; i < cantidad; i++) {
           const tipo = Math.random();
@@ -761,41 +800,58 @@
             color: colores[Math.floor(Math.random() * colores.length)],
             fase: Math.random() * Math.PI * 2,
             velParpadeo: 0.004 + Math.random() * 0.012,
-            base: 0.35 + Math.random() * 0.45
+            base: 0.55 + Math.random() * 0.35
           });
         }
       }
 
-      function dibujar() {
+      function dibujar(timestamp) {
+        const intervalo = autoScrollActivo ? 1000 / 30 : 0;
+        if (ultimoFrame !== null && timestamp - ultimoFrame < intervalo) {
+          animacionFrame = requestAnimationFrame(dibujar);
+          return;
+        }
+
+        const avance = ultimoFrame === null
+          ? 1
+          : Math.min((timestamp - ultimoFrame) / (1000 / 60), 6);
+        ultimoFrame = timestamp;
         ctx.clearRect(0, 0, W, H);
         for (const p of particulas) {
-          p.fase += p.velParpadeo;
+          p.fase += p.velParpadeo * avance;
           const parpadeo = 0.5 + 0.5 * Math.sin(p.fase);
-          const alfa = p.base * (0.25 + 0.75 * parpadeo);
+          const alfa = p.base * (0.6 + 0.4 * parpadeo);
 
           if (!reducir) {
-            p.x += p.vx + Math.sin(p.fase * 0.7) * 0.05;
-            p.y += p.vy;
+            p.x += (p.vx + Math.sin(p.fase * 0.7) * 0.05) * avance;
+            p.y += p.vy * avance;
             if (p.y < -20) {p.y = H + 20; p.x = Math.random() * W;}
             if (p.x < -20) p.x = W + 20;
             if (p.x > W + 20) p.x = -20;
           }
 
-          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.2);
+          const g = ctx.createRadialGradient(p.x, p.y, p.r * 0.35, p.x, p.y, p.r * 1.8);
           g.addColorStop(0, `rgba(${p.color},${alfa})`);
-          g.addColorStop(0.45, `rgba(${p.color},${alfa * 0.45})`);
+          g.addColorStop(0.55, `rgba(${p.color},${alfa * 0.45})`);
           g.addColorStop(1, `rgba(${p.color},0)`);
           ctx.fillStyle = g;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 2.2, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.r * 1.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = `rgba(${p.color},${alfa})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(1, p.r * 0.4), 0, Math.PI * 2);
           ctx.fill();
         }
-        requestAnimationFrame(dibujar);
+        animacionFrame = requestAnimationFrame(dibujar);
       }
 
       ajustar();
       crear();
-      requestAnimationFrame(dibujar);
+      animacionFrame = requestAnimationFrame(dibujar);
+      window.addEventListener('auto-scroll-state', (event) => {
+        autoScrollActivo = event.detail.activo;
+      });
       window.addEventListener('resize', () => {ajustar(); crear();});
     })();
 
@@ -806,16 +862,249 @@
     const introSobre = document.getElementById('intro-sobre');
     const sobreWrapper = document.getElementById('sobre-intro-wrapper');
     let introAbierta = false;
+    const canvasFlores = document.getElementById('flores-caida');
+    const ctxFlores = canvasFlores.getContext('2d');
+    const spriteFlor = new Image();
+    const flores = [];
+    let floresIniciadas = false;
+    let animacionFloresActiva = false;
+    let frameFlores = null;
+    let tiempoUltimoFrameFlores = null;
+    let anchoFlores = 0;
+    let altoFlores = 0;
+
+    spriteFlor.addEventListener('error', () => {
+      console.error('No se pudo cargar flor-tranaparente canva.png.');
+    });
+    spriteFlor.src = 'flor-tranaparente canva.png';
+
+    function ajustarCanvasFlores() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      anchoFlores = window.innerWidth;
+      altoFlores = window.innerHeight;
+      canvasFlores.width = anchoFlores * dpr;
+      canvasFlores.height = altoFlores * dpr;
+      ctxFlores.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function crearFlor() {
+      const movil = window.innerWidth < 768;
+      const grande = Math.random() < 0.25;
+      const tamanoBase = grande
+        ? (movil ? 32 : 40) + Math.random() * (movil ? 8 : 12)
+        : (movil ? 22 : 26) + Math.random() * 8;
+      const gira = Math.random() < 0.4;
+      const sentidoGiro = Math.random() < 0.5 ? -1 : 1;
+
+      return {
+        x: Math.random(),
+        y: -Math.random() * altoFlores * 0.3 - 30,
+        tamano: tamanoBase,
+        velocidad: 28 + Math.random() * 17,
+        rotacion: Math.random() * Math.PI * 2,
+        velocidadRotacion: gira ? sentidoGiro * (0.7 + Math.random() * 0.8) : 0,
+        balanceo: 8 + Math.random() * 12,
+        frecuenciaBalanceo: 0.7 + Math.random() * 0.8,
+        fase: Math.random() * Math.PI * 2
+      };
+    }
+
+    function crearFlores() {
+      const cantidad = window.innerWidth < 768 ? 10 : 16;
+      for (let i = 0; i < cantidad; i++) {
+        const flor = crearFlor();
+        flor.y = Math.random() * altoFlores * 0.8 - altoFlores * 0.2;
+        flores.push(flor);
+      }
+    }
+
+    function dibujarFlores(timestamp) {
+      if (!animacionFloresActiva) {
+        frameFlores = null;
+        return;
+      }
+
+      const delta = tiempoUltimoFrameFlores === null
+        ? 0
+        : Math.min((timestamp - tiempoUltimoFrameFlores) / 1000, 0.1);
+      tiempoUltimoFrameFlores = timestamp;
+      ctxFlores.clearRect(0, 0, anchoFlores, altoFlores);
+
+      for (let i = flores.length - 1; i >= 0; i--) {
+        const flor = flores[i];
+        flor.y += flor.velocidad * delta;
+        flor.rotacion += flor.velocidadRotacion * delta;
+
+        const progresoDesvanecer = Math.max(0, Math.min(
+          1,
+          (flor.y - altoFlores * 0.72) / (altoFlores * 0.28)
+        ));
+        const ancho = flor.tamano;
+        const alto = ancho * spriteFlor.naturalHeight / spriteFlor.naturalWidth;
+        const x = flor.x * anchoFlores +
+          Math.sin(timestamp / 1000 * flor.frecuenciaBalanceo + flor.fase) * flor.balanceo;
+
+        ctxFlores.save();
+        ctxFlores.translate(x, flor.y);
+        ctxFlores.rotate(flor.rotacion);
+        ctxFlores.globalAlpha = 1 - progresoDesvanecer;
+        ctxFlores.filter = `blur(${progresoDesvanecer * 4}px)`;
+        ctxFlores.drawImage(spriteFlor, -ancho / 2, -alto / 2, ancho, alto);
+        ctxFlores.restore();
+
+        if (flor.y > altoFlores + alto) flores[i] = crearFlor();
+      }
+
+      if (flores.length) {
+        frameFlores = requestAnimationFrame(dibujarFlores);
+      } else {
+        animacionFloresActiva = false;
+        frameFlores = null;
+        ctxFlores.clearRect(0, 0, anchoFlores, altoFlores);
+      }
+    }
+
+    function iniciarAnimacionFlores() {
+      ajustarCanvasFlores();
+      crearFlores();
+      animacionFloresActiva = true;
+      tiempoUltimoFrameFlores = null;
+      frameFlores = requestAnimationFrame(dibujarFlores);
+    }
+
+    function iniciarFlores() {
+      if (reduceMotion || floresIniciadas) return;
+      floresIniciadas = true;
+
+      if (spriteFlor.complete && spriteFlor.naturalWidth > 0) {
+        iniciarAnimacionFlores();
+      } else {
+        spriteFlor.addEventListener('load', iniciarAnimacionFlores, {once: true});
+      }
+    }
+
+    window.addEventListener('resize', ajustarCanvasFlores, {passive: true});
+
+    let autoScrollActivo = false;
+    let autoScrollPausado = false;
+    let punteroPresionado = false;
+    let autoScrollFrame = null;
+    let ultimoFrameAutoScroll = null;
+    let temporizadorRueda = null;
+    const velocidadAutoScroll = 50;
+
+    function avanzarAutoScroll(timestamp) {
+      if (!autoScrollActivo || autoScrollPausado) {
+        autoScrollFrame = null;
+        ultimoFrameAutoScroll = null;
+        return;
+      }
+
+      if (ultimoFrameAutoScroll === null) ultimoFrameAutoScroll = timestamp;
+      const delta = Math.min(timestamp - ultimoFrameAutoScroll, 100);
+      ultimoFrameAutoScroll = timestamp;
+
+      const limite = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY >= limite) {
+        detenerAutoScroll();
+        return;
+      }
+
+      window.scrollBy(0, velocidadAutoScroll * delta / 1000);
+      autoScrollFrame = requestAnimationFrame(avanzarAutoScroll);
+    }
+
+    function iniciarAutoScroll() {
+      if (reduceMotion || autoScrollActivo) return;
+      autoScrollActivo = true;
+      document.documentElement.classList.add('auto-scroll-activo');
+      if (parallaxFrame !== null) cancelAnimationFrame(parallaxFrame);
+      parallaxFrame = null;
+      window.dispatchEvent(new CustomEvent('auto-scroll-state', {detail: {activo: true}}));
+      autoScrollFrame = requestAnimationFrame(avanzarAutoScroll);
+    }
+
+    function detenerAutoScroll() {
+      autoScrollActivo = false;
+      autoScrollPausado = false;
+      window.clearTimeout(temporizadorRueda);
+      if (autoScrollFrame !== null) cancelAnimationFrame(autoScrollFrame);
+      autoScrollFrame = null;
+      ultimoFrameAutoScroll = null;
+      document.documentElement.classList.remove('auto-scroll-activo');
+      window.dispatchEvent(new CustomEvent('auto-scroll-state', {detail: {activo: false}}));
+      programarParallax();
+    }
+
+    function pausarAutoScroll() {
+      if (!autoScrollActivo || autoScrollPausado) return;
+      autoScrollPausado = true;
+      if (autoScrollFrame !== null) cancelAnimationFrame(autoScrollFrame);
+      autoScrollFrame = null;
+      ultimoFrameAutoScroll = null;
+    }
+
+    function continuarAutoScroll() {
+      if (!autoScrollActivo || !autoScrollPausado || punteroPresionado) return;
+      autoScrollPausado = false;
+      autoScrollFrame = requestAnimationFrame(avanzarAutoScroll);
+    }
+
+    document.addEventListener('pointerdown', (event) => {
+      punteroPresionado = true;
+      pausarAutoScroll();
+    }, {passive: true});
+    document.addEventListener('pointerup', (event) => {
+      if (event.pointerType === 'touch') return;
+      punteroPresionado = false;
+      continuarAutoScroll();
+    }, {passive: true});
+    document.addEventListener('pointercancel', (event) => {
+      if (event.pointerType === 'touch') return;
+      punteroPresionado = false;
+      continuarAutoScroll();
+    }, {passive: true});
+    document.addEventListener('touchstart', () => {
+      punteroPresionado = true;
+      pausarAutoScroll();
+    }, {passive: true});
+    document.addEventListener('touchend', (event) => {
+      if (event.touches.length > 0) return;
+      punteroPresionado = false;
+      continuarAutoScroll();
+    }, {passive: true});
+    document.addEventListener('touchcancel', (event) => {
+      if (event.touches.length > 0) return;
+      punteroPresionado = false;
+      continuarAutoScroll();
+    }, {passive: true});
+    window.addEventListener('blur', () => {
+      punteroPresionado = false;
+      continuarAutoScroll();
+    });
+    window.addEventListener('wheel', () => {
+      if (!autoScrollActivo) return;
+      pausarAutoScroll();
+      window.clearTimeout(temporizadorRueda);
+      temporizadorRueda = window.setTimeout(continuarAutoScroll, 1000);
+    }, {passive: true});
 
     function abrirIntro() {
       if (introAbierta) return;
       introAbierta = true;
+      iniciarFlores();
+      if (audio.paused) {
+        audio.play().catch(() => alert('No se pudo reproducir. Asegúrate de tener el archivo de música.'));
+      }
       sobreWrapper.classList.add('abierto');
 
       setTimeout(() => {
         introSobre.classList.add('oculta');
         document.body.classList.remove('scroll-locked');
-        setTimeout(() => {introSobre.style.display = 'none';}, 1100);
+        setTimeout(() => {
+          introSobre.style.display = 'none';
+          iniciarAutoScroll();
+        }, 1100);
       }, 1600);
     }
 
@@ -840,13 +1129,11 @@
     btnVolver.addEventListener('click', () => {
       if (volviendo) return;
       volviendo = true;
+      if (autoScrollActivo) detenerAutoScroll();
       lanzarLluviaSobres(45, 4500);
       setTimeout(() => {
-        const original = document.documentElement.style.scrollBehavior;
-        document.documentElement.style.scrollBehavior = 'auto';
-        window.scrollTo({top: 0, left: 0, behavior: 'instant'});
-        document.documentElement.style.scrollBehavior = original;
-        volviendo = false;
+        window.scrollTo({top: 0, left: 0, behavior: reduceMotion ? 'auto' : 'smooth'});
+        setTimeout(() => {volviendo = false;}, 1800);
       }, 1000);
     });
 
