@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis XV años | Suzeth Alejandra</title>
+  <meta name="theme-color" content="#f8c8dc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mis XV años">
+  <link rel="apple-touch-icon" href="1.jpeg">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rosa: {fondo: '#fdf2f6', pagina: '#ffffff', oscuro: '#d65f82', fuerte: '#b02a4e', suave: '#fbd3e0'},
+            texto: {principal: '#1a1a1a', secundario: '#4a4a4a'},
+            titulo: '#dd8ba6',
+          },
+          fontFamily: {
+            elegante: ['"Lato"', 'Arial', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+
+    body {
+      background-image: url('fondo op1.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: #1a1a1a;
+      font-family: 'Lato', Arial, sans-serif;
+    }
+
+    body.scroll-locked { overflow: hidden !important; height: 100vh !important; }
+
+    #particulas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      pointer-events: none; z-index: 2;
+    }
+
+    .titulo-seccion {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #b02a4e; font-weight: 700; line-height: 1.2; letter-spacing: 0.5px;
+    }
+    .titulo-dorado {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: rgb(221 139 166); font-weight: 700; line-height: 1.2; letter-spacing: 0.5px;
+    }
+    .texto-principal {
+      font-family: 'Lato', Arial, sans-serif;
+      color: #1a1a1a; font-weight: 400; letter-spacing: 0.3px;
+    }
+
+    .caja-texto-difuminada {
+      background-color: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 8px 32px rgba(176, 42, 78, 0.15);
+      width: 100%; max-width: 480px; margin: 1.5rem auto;
+      z-index: 10; position: relative;
+    }
+
+    .seccion-contenido {
+      position: relative; width: 100%; padding: 1.25rem 1.5rem;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; z-index: 10;
+    }
+
+    .contenedor-imagen-unica {
+      position: relative; width: min(420px, 90vw); margin: 1.5rem auto; z-index: 10;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .imagen-unica-espejo {
+      width: 100%; height: auto; display: block;
+      filter: drop-shadow(0 10px 25px rgba(176, 42, 78, 0.25));
+      border-radius: 20px;
+    }
+    .imagen-vestimenta {
+      display: block; width: 100%; max-width: 200px; height: auto;
+      margin: 1rem auto 0;
+      filter: drop-shadow(0 6px 12px rgba(176, 42, 78, 0.25));
+    }
+
+    .separador-floral {
+      position: relative; width: 100vw; height: auto;
+      margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+      padding: 0.25rem 0; pointer-events: none; overflow: visible;
+      display: flex; z-index: 5;
+    }
+    .separador-floral.der { justify-content: flex-end; }
+    .separador-floral.izq { justify-content: flex-start; }
+    .rama-floral {
+      position: relative; display: block; height: auto;
+      width: 340px; max-width: 85vw;
+      filter: drop-shadow(0 3px 3px rgba(176, 42, 78, 0.55)) drop-shadow(0 10px 14px rgba(176, 42, 78, 0.45)) drop-shadow(0 22px 30px rgba(120, 20, 50, 0.35));
+      will-change: transform, opacity; transition: opacity 0.3s ease-out;
+    }
+    .rama-derecha { transform: scaleX(-1) rotate(-20deg); margin-right: -30px; }
+    .rama-izquierda { transform: rotate(-20deg); margin-left: -30px; }
+
+    #intro-sobre {
+      position: fixed; inset: 0; z-index: 100000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background-image: url('fondo op1.jpeg');
+      background-size: cover; background-position: center;
+      transition: opacity 1s ease; cursor: pointer; padding: 1.5rem 1rem;
+    }
+    #intro-sobre.oculta { opacity: 0; pointer-events: none; }
+
+    .sobre-intro-wrapper {
+      perspective: 1200px; position: relative;
+      width: min(300px, 80vw); aspect-ratio: 4/5; max-height: 70vh;
+      margin-top: 2vh; flex-shrink: 0;
+      animation: sobre-entrada 1.2s cubic-bezier(.2, .75, .25, 1) both;
+    }
+    @keyframes sobre-entrada {
+      0% { opacity: 0; transform: scale(.6) translateY(40px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .sobre-fondo {
+      position: absolute; inset: 0;
+      background-color: rgba(255, 250, 251, 0.9);
+      border: 2px solid #ffffff; border-radius: 8px;
+      box-shadow: 0 25px 60px rgba(176, 42, 78, 0.3);
+      z-index: 1; backdrop-filter: blur(4px);
+    }
+    .sobre-intro-solapa {
+      position: absolute; top: 0; left: 0; width: 100%; height: 65%;
+      background: linear-gradient(160deg, #fbd3e0 0%, #d65f82 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 1.1s cubic-bezier(.6, -0.3, .3, 1.4);
+      z-index: 3; border-radius: 6px 6px 0 0;
+    }
+    .sobre-intro-wrapper.abierto .sobre-intro-solapa { transform: rotateX(-180deg); }
+
+    .sobre-intro-carta {
+      position: absolute; left: 5%; right: 5%; bottom: 5%; top: 5%;
+      background: transparent;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 2rem 1.5rem; text-align: center;
+      transform: translateY(0); opacity: 0;
+      transition: transform 1.1s cubic-bezier(.3, .9, .3, 1) 0.3s, opacity .5s ease 0.3s;
+      z-index: 4;
+    }
+    .sobre-intro-wrapper.abierto .sobre-intro-carta {
+      transform: translateY(-45%) scale(1.05); opacity: 1; z-index: 5;
+    }
+    .carta-diseno { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
+    .carta-mis {
+      font-family: 'Lato', Arial, sans-serif; color: #b02a4e;
+      font-size: clamp(0.9rem, 4vw, 1.2rem); letter-spacing: .3em;
+      margin-bottom: -0.5rem; text-transform: uppercase; font-weight: 700;
+    }
+    .carta-xv {
+      font-family: 'Playfair Display', serif; font-style: italic; color: #b02a4e;
+      font-size: clamp(5rem, 20vw, 7rem); line-height: 1; letter-spacing: -0.1em; margin: 0;
+      text-shadow: 0 4px 10px rgba(176, 42, 78, 0.2);
+    }
+    .carta-nombre {
+      font-family: 'Lato', Arial, sans-serif; color: #c084d6;
+      font-size: clamp(1.4rem, 6vw, 2rem); letter-spacing: .15em; margin-top: 1rem;
+      text-transform: uppercase; font-weight: 700;
+    }
+    .carta-fecha {
+      font-family: 'Lato', Arial, sans-serif; color: #b02a4e;
+      font-size: clamp(0.7rem, 3vw, 0.9rem); letter-spacing: .2em; margin-top: 0.8rem;
+      text-transform: uppercase; font-weight: 700;
+    }
+
+    /* ===== SELLO CON IMAGEN corazon.png ===== */
+    .sobre-intro-sello {
+      position: absolute; left: 50%; top: 50%;
+      translate: -50% -50%;
+      width: 60px; height: 60px; border-radius: 50%;
+      overflow: hidden;
+      z-index: 6;
+      display: flex; align-items: center; justify-content: center;
+      filter: drop-shadow(0 4px 10px rgba(176, 42, 78, .45));
+      transition: opacity .4s ease, transform .4s ease;
+    }
+    .sobre-intro-sello img {
+      width: 100%; height: 100%; object-fit: contain;
+    }
+    .sobre-intro-wrapper.abierto .sobre-intro-sello {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.6);
+    }
+
+    .sobre-intro-hint {
+      margin-top: 1.5rem; font-family: 'Lato', Arial, sans-serif;
+      font-size: .85rem; color: #4a4a4a; letter-spacing: .15em;
+      text-transform: uppercase; opacity: .8;
+      animation: parpadeo 2s ease-in-out infinite;
+    }
+    @keyframes parpadeo {
+      0%, 100% { opacity: .5; }
+      50% { opacity: 1; }
+    }
+
+    .sobre-lluvia {
+      position: fixed; bottom: -60px; pointer-events: none; z-index: 99998;
+      width: 44px; height: 32px;
+      background: linear-gradient(145deg, #fff 0%, #fbd3e0 100%);
+      border: 1.5px solid #d65f82; border-radius: 5px;
+      box-shadow: 0 4px 12px rgba(176, 42, 78, .25);
+      animation: subir-sobre linear forwards;
+    }
+    .sobre-lluvia::before {
+      content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 65%;
+      background: #fbd3e0; clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    .sobre-lluvia::after {
+      content: "♥"; position: absolute; left: 50%; top: 50%;
+      translate: -50% -50%; color: #b02a4e; font-size: 12px; z-index: 2;
+    }
+    @keyframes subir-sobre {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(-360deg); opacity: 0; }
+    }
+
+    .btn-mapa {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      margin-top: 1rem; background-color: #b02a4e; color: white;
+      padding: 0.75rem 1.5rem; border-radius: 9999px;
+      font-family: 'Lato', sans-serif; font-weight: 700; font-size: 0.85rem;
+      text-transform: uppercase; letter-spacing: 0.1em; text-decoration: none;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 10px rgba(176, 42, 78, 0.3); cursor: pointer;
+    }
+    .btn-mapa:hover { background-color: #8a1f3d; transform: translateY(-2px); }
+
+    .reproductor-fino {
+      display: flex; align-items: center; gap: 0.9rem;
+      width: 100%; max-width: 320px; margin: 1.5rem auto;
+      padding: 0.5rem 0.9rem;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-radius: 9999px; box-shadow: 0 4px 16px rgba(176, 42, 78, 0.18);
+      position: relative; z-index: 10;
+    }
+    .btn-play {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #b02a4e; color: white; border: none;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(176, 42, 78, 0.4);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn-play:hover { background: #8a1f3d; transform: scale(1.05); }
+    .btn-play svg { width: 18px; height: 18px; }
+    .reproductor-info { flex: 1; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+    .barra-progreso {
+      width: 100%; height: 6px; background: rgba(176, 42, 78, 0.15);
+      border-radius: 3px; overflow: hidden; cursor: pointer;
+    }
+    .barra-progreso-relleno {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #dd8ba6, #b02a4e);
+      border-radius: 3px; transition: width 0.1s linear;
+    }
+    .reproductor-tiempo {
+      display: flex; justify-content: space-between;
+      font-family: 'Lato', Arial, sans-serif; font-size: 0.7rem;
+      color: #4a4a4a; font-weight: 700;
+    }
+
+    @keyframes letter-glow {
+      from { text-shadow: 0 0 2px rgb(176 42 78 / 15%); }
+      to { text-shadow: 0 0 8px rgb(176 42 78 / 45%); }
+    }
+    .luminous-text-rosa :is(h1, h2, .titulo-rosa) {
+      animation: letter-glow 2200ms ease-in-out infinite alternate;
+    }
+
+    .click-sparkle {
+      position: fixed; pointer-events: none; z-index: 9999;
+      width: 10px; height: 10px; translate: -50% -50%; border-radius: 9999px;
+      background: radial-gradient(circle, #fff 0%, #ffd6e5 40%, #b02a4e 100%);
+      box-shadow: 0 0 6px 2px rgb(255 255 255 / 90%), 0 0 14px 6px rgb(176 42 78 / 70%);
+      animation: click-sparkle-burst 900ms cubic-bezier(.2, .75, .25, 1) forwards;
+    }
+    @keyframes click-sparkle-burst {
+      0% { opacity: 1; scale: .3; filter: blur(0); }
+      40% { opacity: 1; scale: 1.4; }
+      100% { opacity: 0; scale: 2.4; filter: blur(6px); }
+    }
+
+    #tarjeta-invitado { animation: fadeInUp .5s ease both; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      body.scroll-locked { overflow: auto !important; height: auto !important; }
+      .luminous-text-rosa>*, .click-sparkle, .sobre-intro-wrapper,
+      .sobre-intro-hint, .sobre-lluvia { animation: none; }
+      .click-sparkle { display: none; }
+      .sobre-intro-solapa, .sobre-intro-carta, .sobre-intro-sello { transition: none !important; }
+      .rama-floral { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen font-elegante scroll-locked">
+
+  <canvas id="particulas" aria-hidden="true"></canvas>
+
+  <!-- SOBRE INICIAL -->
+  <div id="intro-sobre" role="dialog" aria-label="Invitación" tabindex="0">
+    <div class="sobre-intro-wrapper" id="sobre-intro-wrapper">
+      <div class="sobre-fondo"></div>
+      <div class="sobre-intro-carta">
+        <div class="carta-diseno">
+          <div class="carta-mis">MIS</div>
+          <div class="carta-xv">XV</div>
+          <div class="carta-nombre">SUZETH</div>
+          <div class="carta-fecha">27 DE DICIEMBRE DE 2026</div>
+        </div>
+      </div>
+      <div class="sobre-intro-solapa"></div>
+      <!-- SELLO CON IMAGEN corazon.png -->
+      <div class="sobre-intro-sello">
+        <img src="corazon.png" alt="Corazón">
+      </div>
+    </div>
+    <p class="sobre-intro-hint">Toca para abrir</p>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="relative z-10 w-full flex flex-col items-center overflow-x-clip">
+
+    <section class="seccion-contenido" style="min-height: 100svh; justify-content: flex-start; padding-top: 6vh;">
+      <div class="caja-texto-difuminada mt-4" data-aos="fade-down" data-aos-duration="1000">
+        <p class="texto-principal text-xs sm:text-sm uppercase tracking-[.25em]" style="font-weight: 700;">Te invitamos a celebrar</p>
+        <h1 class="titulo-seccion luminous-text-rosa text-4xl sm:text-5xl md:text-6xl mt-2">Mis XV años</h1>
+      </div>
+
+      <div class="contenedor-imagen-unica" data-aos="zoom-in" data-aos-duration="1200" data-aos-delay="200">
+        <img src="niña y espejo.png" alt="Suzeth Alejandra con su espejo" class="imagen-unica-espejo">
+      </div>
+
+      <div class="mt-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+        <p class="titulo-seccion text-5xl sm:text-6xl tracking-[.05em]">Suzeth</p>
+        <p class="titulo-seccion text-5xl sm:text-6xl tracking-[.05em]">Alejandra</p>
+      </div>
+    </section>
+
+    <div class="separador-floral der">
+      <img src="separador.png" class="rama-floral rama-derecha" data-parallax="0.15" alt="Rama de flores derecha">
+    </div>
+
+    <section class="seccion-contenido">
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+        <p class="texto-principal max-w-lg text-xl sm:text-2xl leading-relaxed mx-auto">
+          Con la bendición de Dios y el amor de mis padres, quiero compartir contigo la alegría de celebrar esta etapa de mi vida. Será un placer contar con tu presencia.
+        </p>
+      </div>
+    </section>
+
+    <div class="separador-floral izq">
+      <img src="separador.png" class="rama-floral rama-izquierda" data-parallax="0.15" alt="Rama de flores izquierda">
+    </div>
+
+    <section class="seccion-contenido">
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+        <h2 class="titulo-dorado text-3xl sm:text-4xl mb-3">Mis Padres</h2>
+        <p class="texto-principal text-xl sm:text-2xl leading-loose" style="font-weight: 700;">
+          Amairany Gpe. Morales Nochebuena<br>
+          Alejandro Nochebuena Medécigo
+        </p>
+      </div>
+    </section>
+
+    <div class="separador-floral der">
+      <img src="separador.png" class="rama-floral rama-derecha" data-parallax="0.15" alt="Rama de flores derecha">
+    </div>
+
+    <section class="seccion-contenido">
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+        <h2 class="titulo-dorado text-3xl sm:text-4xl mb-3">Mis Padrinos</h2>
+        <p class="texto-principal text-xl sm:text-2xl leading-loose" style="font-weight: 700;">
+          Karla Yonuehn Orta Arenas<br>
+          Damian Aldair Nava Melo
+        </p>
+      </div>
+    </section>
+
+    <div class="separador-floral izq">
+      <img src="separador.png" class="rama-floral rama-izquierda" data-parallax="0.15" alt="Rama de flores izquierda">
+    </div>
+
+    <section class="seccion-contenido">
+      <div data-aos="fade-up" data-aos-duration="1000">
+        <h2 class="titulo-seccion text-5xl sm:text-6xl tracking-[.05em]">Ubicación</h2>
+      </div>
+
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+        <p class="titulo-dorado text-2xl sm:text-3xl uppercase tracking-[.12em]">CEREMONIA RELIGIOSA</p>
+        <p class="texto-principal text-xl sm:text-2xl mt-2" style="font-weight: 700;">Capilla 3 Cruces</p>
+        <p class="texto-principal text-xl sm:text-2xl">5:00 PM (de la tarde)</p>
+        <a href="https://www.google.com/maps/place/Capilla+Santa+Cruz/@21.1362808,-98.4026325,19.25z/data=!4m6!3m5!1s0x85d727002c6b86d5:0xfa68e1782b814344!8m2!3d21.1362732!4d-98.4022777!16s%2Fg%2F11ymrd5m9c?entry=tts&g_ep=EgoyMDI2MTExOC4xIOC7DCoASAFQAw%3D%3D&skid=16705c13-4716-4bcd-8d10-2b89641c82c0"
+          target="_blank" rel="noopener noreferrer" class="btn-mapa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          VER MAPA
+        </a>
+      </div>
+
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+        <p class="titulo-dorado text-2xl sm:text-3xl uppercase tracking-[.12em]">Recepción</p>
+        <p class="texto-principal text-xl sm:text-2xl mt-2" style="font-weight: 700;">Jardín Campestre</p>
+        <p class="texto-principal text-xl sm:text-2xl">"Don Beto"</p>
+        <p class="texto-principal text-xl sm:text-2xl">7:00 PM</p>
+        <a href="https://www.google.com/maps/place/Campestre+Don+Beto+Sal%C3%B3n+%2B+Jard%C3%ADn/@21.1382264,-98.4025166,17z/data=!3m1!4b1!4m6!3m5!1s0x85d727df14550323:0xe6363a510087f07b!8m2!3d21.1382264!4d-98.3999417!16s%2Fg%2F11v0bjms_2?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D"
+          target="_blank" rel="noopener noreferrer" class="btn-mapa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          VER MAPA
+        </a>
+      </div>
+
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+        <h2 class="titulo-dorado text-3xl sm:text-4xl">CÓDIGO DE VESTIMENTA:</h2>
+        <img src="vestimenta.jpg" alt="Código de vestimenta" class="imagen-vestimenta">
+        <p class="texto-principal text-xl sm:text-2xl mt-3" style="font-weight: 700;">SEMIFORMAL</p>
+        <p class="texto-principal text-lg sm:text-xl">Agradecemos evitar los tonos rosa y lila.</p>
+      </div>
+
+      <div class="reproductor-fino" data-aos="fade-up" data-aos-duration="1000">
+        <button id="btn-play" class="btn-play" aria-label="Reproducir música">
+          <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+          </svg>
+        </button>
+        <div class="reproductor-info">
+          <div class="barra-progreso" id="barra-progreso">
+            <div class="barra-progreso-relleno" id="barra-progreso-relleno"></div>
+          </div>
+          <div class="reproductor-tiempo">
+            <span id="tiempo-actual">0:00</span>
+            <span id="tiempo-total">0:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="separador-floral der">
+      <img src="separador.png" class="rama-floral rama-derecha" data-parallax="0.15" alt="Rama de flores derecha">
+    </div>
+
+    <section id="seccion-final" class="seccion-contenido" style="padding-bottom: 4rem;">
+
+      <div data-aos="fade-up" data-aos-duration="1000">
+        <h2 class="titulo-seccion text-5xl sm:text-6xl tracking-[.05em]">27</h2>
+        <h2 class="titulo-seccion text-5xl sm:text-6xl tracking-[.05em]">Diciembre</h2>
+        <h2 class="titulo-seccion text-5xl sm:text-6xl tracking-[.05em]">2026</h2>
+      </div>
+
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+        <p class="texto-principal text-xl sm:text-2xl leading-relaxed mb-4" style="font-weight: 700;">
+          EVENTO PARA ADULTOS
+        </p>
+        <p class="texto-principal text-lg sm:text-xl leading-relaxed mb-4">
+          Agradecemos su comprensión.
+        </p>
+        <p class="titulo-dorado text-2xl sm:text-3xl mb-6">¡Esperamos contar con su presencia!</p>
+
+        <div class="w-16 h-px bg-rosa-fuerte/50 my-4 mx-auto"></div>
+
+        <!-- TARJETA DEL INVITADO -->
+        <div id="tarjeta-invitado" class="w-full max-w-sm mx-auto">
+          <div class="rounded-2xl bg-rosa-suave/60 border border-rosa-fuerte/30 p-5 text-center shadow-sm">
+            <p class="text-xs uppercase tracking-[.25em] text-rosa-fuerte font-bold mb-2">Invitación válida para</p>
+            <p id="nombre-invitado" class="text-lg sm:text-xl font-bold text-texto-principal leading-snug">Cargando…</p>
+            <div class="my-3 w-10 h-px bg-rosa-fuerte/40 mx-auto"></div>
+            <p class="text-sm text-texto-secundario">
+              Pases disponibles:
+              <span id="pases-invitado" class="text-3xl font-bold text-rosa-fuerte align-middle ml-1">—</span>
+            </p>
+            <button id="btn-confirmar" type="button"
+              class="mt-5 w-full rounded-full bg-rosa-fuerte text-white px-6 py-3 text-xs uppercase tracking-[.18em] font-bold hover:bg-[#8a1f3d] transition shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled>
+              Confirmar por WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="separador-floral izq">
+        <img src="separador.png" class="rama-floral rama-izquierda" data-parallax="0.15" alt="Rama de flores izquierda">
+      </div>
+
+      <div class="caja-texto-difuminada" data-aos="fade-up" data-aos-duration="1000">
+        <h2 class="titulo-dorado text-2xl sm:text-3xl uppercase tracking-[.12em] mb-3">SUGERENCIA DE REGALO</h2>
+        <p class="texto-principal max-w-lg text-xl sm:text-2xl leading-relaxed mx-auto">
+          Tu presencia es mi mejor regalo, si deseas obsequiarme algo, agradeceré mucho tu detalle en sobre.
+        </p>
+      </div>
+
+      <button id="btn-volver" type="button"
+        class="mt-4 rounded-full border-2 border-rosa-fuerte px-8 py-3 text-sm uppercase tracking-[.15em] text-rosa-fuerte bg-white/60 backdrop-blur-sm transition hover:bg-rosa-fuerte hover:text-white font-bold"
+        data-aos="fade-up" data-aos-duration="1000">
+        Volver al inicio
+      </button>
+    </section>
+
+  </main>
+
+  <audio id="audio-musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 50,
+      disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    });
+
+    // ==========================================
+    // REPRODUCTOR DE MÚSICA
+    // ==========================================
+    const audio = document.getElementById('audio-musica');
+    const btnPlay = document.getElementById('btn-play');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const barraProgreso = document.getElementById('barra-progreso');
+    const barraProgresoRelleno = document.getElementById('barra-progreso-relleno');
+    const tiempoActual = document.getElementById('tiempo-actual');
+    const tiempoTotal = document.getElementById('tiempo-total');
+
+    function formatTiempo(segundos) {
+      if (isNaN(segundos)) return '0:00';
+      const min = Math.floor(segundos / 60);
+      const seg = Math.floor(segundos % 60);
+      return `${min}:${seg.toString().padStart(2, '0')}`;
+    }
+
+    btnPlay.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch(() => alert('No se pudo reproducir. Asegúrate de tener el archivo de música.'));
+        iconPlay.style.display = 'none';
+        iconPause.style.display = 'block';
+      } else {
+        audio.pause();
+        iconPlay.style.display = 'block';
+        iconPause.style.display = 'none';
+      }
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      tiempoTotal.textContent = formatTiempo(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        const porcentaje = (audio.currentTime / audio.duration) * 100;
+        barraProgresoRelleno.style.width = porcentaje + '%';
+        tiempoActual.textContent = formatTiempo(audio.currentTime);
+      }
+    });
+
+    barraProgreso.addEventListener('click', (e) => {
+      if (audio.duration) {
+        const rect = barraProgreso.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const porcentaje = clickX / rect.width;
+        audio.currentTime = porcentaje * audio.duration;
+      }
+    });
+
+    // ==========================================
+    // INVITADO DESDE URL — TOKEN OPACO (solo pases.js)
+    // ==========================================
+    const PASES_URL = 'pases.js';
+    const WHATSAPP_NUMERO = '527715559722';
+
+    let invitadoActual = null;
+    const nombreEl = document.getElementById('nombre-invitado');
+    const pasesEl = document.getElementById('pases-invitado');
+    const btnConfirmar = document.getElementById('btn-confirmar');
+
+    function obtenerTokenDeURL() {
+      const params = new URLSearchParams(window.location.search);
+      let token = params.get('token');
+      if (!token) {
+        const hash = window.location.hash.replace(/^#\/?/, '');
+        if (hash) token = hash.split('?')[0];
+      }
+      return (token || '').trim();
+    }
+
+    async function cargarInvitadoDesdeURL() {
+      const token = obtenerTokenDeURL();
+
+      if (!token) {
+        nombreEl.textContent = 'Acceso no válido';
+        pasesEl.textContent = '—';
+        btnConfirmar.style.display = 'none';
+        return;
+      }
+
+      let usuarios = [];
+      try {
+        const res = await fetch(PASES_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('No se pudo cargar pases.js');
+        const data = await res.json();
+        usuarios = Array.isArray(data.usuarios) ? data.usuarios : [];
+      } catch (err) {
+        console.error('Error cargando pases.js:', err);
+        nombreEl.textContent = 'Acceso no válido';
+        pasesEl.textContent = '—';
+        btnConfirmar.style.display = 'none';
+        return;
+      }
+
+      const encontrado = usuarios.find(u => u.token_url === token);
+
+      if (!encontrado) {
+        invitadoActual = null;
+        nombreEl.textContent = 'Acceso no válido';
+        pasesEl.textContent = '—';
+        btnConfirmar.style.display = 'none';
+        return;
+      }
+
+      invitadoActual = encontrado;
+      nombreEl.textContent = encontrado.nombre;
+      pasesEl.textContent = encontrado.no_pase;
+
+      // 🔒 Ocultar botón WhatsApp si NO tiene teléfono
+      if (!encontrado.telefono) {
+        btnConfirmar.style.display = 'none';
+      } else {
+        btnConfirmar.style.display = '';
+        btnConfirmar.disabled = false;
+      }
+    }
+
+    cargarInvitadoDesdeURL();
+
+    btnConfirmar.addEventListener('click', () => {
+      if (!invitadoActual || !invitadoActual.telefono) return;
+      const msg = encodeURIComponent(
+        `Hola, soy ${invitadoActual.nombre} y confirmo mi asistencia a los XV años de Suzeth. ` +
+        `Tengo ${invitadoActual.no_pase} pase(s).`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${msg}`, '_blank');
+    });
+
+    // ==========================================
+    // EFECTO PARALLAX CON DESVANECIMIENTO (FADE)
+    // ==========================================
+    const ramasParallax = document.querySelectorAll('[data-parallax]');
+
+    function aplicarParallax() {
+      if (window.innerWidth < 768) return;
+
+      const viewportH = window.innerHeight;
+
+      ramasParallax.forEach(rama => {
+        const rect = rama.getBoundingClientRect();
+        const speed = parseFloat(rama.getAttribute('data-parallax')) || 0.15;
+
+        const distanceFromCenter = (rect.top + rect.height / 2) - (viewportH / 2);
+        const moveY = distanceFromCenter * speed;
+
+        let opacity = 1 - Math.abs(distanceFromCenter / (viewportH * 0.7));
+        opacity = Math.max(0.35, Math.min(1, opacity));
+
+        const rotate = rama.classList.contains('rama-derecha') ? 'scaleX(-1) rotate(-20deg)' : 'rotate(-20deg)';
+        rama.style.transform = `translateY(${moveY}px) ${rotate}`;
+        rama.style.opacity = opacity;
+      });
+
+      requestAnimationFrame(aplicarParallax);
+    }
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      requestAnimationFrame(aplicarParallax);
+    }
+
+    // ==========================================
+    // PARTÍCULAS BLANCAS Y DORADAS (FONDO)
+    // ==========================================
+    (function () {
+      const canvas = document.getElementById('particulas');
+      const ctx = canvas.getContext('2d');
+      const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let W, H, dpr, particulas = [];
+
+      function ajustar() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      const colores = [
+        '255,255,255',
+        '255,255,255',
+        '255,248,225',
+        '255,224,150',
+        '233,196,106',
+        '212,175,55'
+      ];
+
+      function crear() {
+        const cantidad = W < 768 ? 70 : 130;
+        particulas = [];
+        for (let i = 0; i < cantidad; i++) {
+          const tipo = Math.random();
+          let r;
+          if (tipo < 0.15) r = 7 + Math.random() * 7;
+          else if (tipo < 0.5) r = 3.5 + Math.random() * 3;
+          else r = 1 + Math.random() * 2;
+          particulas.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r,
+            vx: (Math.random() - 0.5) * 0.18,
+            vy: -0.05 - Math.random() * 0.22,
+            color: colores[Math.floor(Math.random() * colores.length)],
+            fase: Math.random() * Math.PI * 2,
+            velParpadeo: 0.004 + Math.random() * 0.012,
+            base: 0.35 + Math.random() * 0.45
+          });
+        }
+      }
+
+      function dibujar() {
+        ctx.clearRect(0, 0, W, H);
+        for (const p of particulas) {
+          p.fase += p.velParpadeo;
+          const parpadeo = 0.5 + 0.5 * Math.sin(p.fase);
+          const alfa = p.base * (0.25 + 0.75 * parpadeo);
+
+          if (!reducir) {
+            p.x += p.vx + Math.sin(p.fase * 0.7) * 0.05;
+            p.y += p.vy;
+            if (p.y < -20) {p.y = H + 20; p.x = Math.random() * W;}
+            if (p.x < -20) p.x = W + 20;
+            if (p.x > W + 20) p.x = -20;
+          }
+
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.2);
+          g.addColorStop(0, `rgba(${p.color},${alfa})`);
+          g.addColorStop(0.45, `rgba(${p.color},${alfa * 0.45})`);
+          g.addColorStop(1, `rgba(${p.color},0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(dibujar);
+      }
+
+      ajustar();
+      crear();
+      requestAnimationFrame(dibujar);
+      window.addEventListener('resize', () => {ajustar(); crear();});
+    })();
+
+    // ==========================================
+    // LÓGICA DEL SOBRE Y LLUVIA
+    // ==========================================
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const introSobre = document.getElementById('intro-sobre');
+    const sobreWrapper = document.getElementById('sobre-intro-wrapper');
+    let introAbierta = false;
+
+    function abrirIntro() {
+      if (introAbierta) return;
+      introAbierta = true;
+      sobreWrapper.classList.add('abierto');
+
+      setTimeout(() => {
+        introSobre.classList.add('oculta');
+        document.body.classList.remove('scroll-locked');
+        setTimeout(() => {introSobre.style.display = 'none';}, 1100);
+      }, 1600);
+    }
+
+    introSobre.addEventListener('click', abrirIntro);
+    introSobre.addEventListener('keydown', (e) => {if (e.key === 'Enter' || e.key === ' ') {e.preventDefault(); abrirIntro();} });
+
+    const seccionFinal = document.getElementById('seccion-final');
+    let lluviaFinalLanzada = false;
+    const observadorFinal = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting && introAbierta && !lluviaFinalLanzada) {
+          lluviaFinalLanzada = true;
+          lanzarLluviaSobres(35, 4000);
+          observadorFinal.disconnect();
+        }
+      });
+    }, {threshold: 0.15});
+    observadorFinal.observe(seccionFinal);
+
+    const btnVolver = document.getElementById('btn-volver');
+    let volviendo = false;
+    btnVolver.addEventListener('click', () => {
+      if (volviendo) return;
+      volviendo = true;
+      lanzarLluviaSobres(45, 4500);
+      setTimeout(() => {
+        const original = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = 'auto';
+        window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+        document.documentElement.style.scrollBehavior = original;
+        volviendo = false;
+      }, 1000);
+    });
+
+    function lanzarLluviaSobres(cantidad = 30, duracion = 3500) {
+      if (reduceMotion) return;
+      const colores = ['#fff', '#fbd3e0', '#fdf2f6', '#f8c8dc'];
+      for (let i = 0; i < cantidad; i++) {
+        const sobre = document.createElement('div');
+        sobre.className = 'sobre-lluvia';
+        sobre.style.left = Math.random() * 100 + 'vw';
+        sobre.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+        sobre.style.animationDelay = (Math.random() * 1.5) + 's';
+        sobre.style.background = `linear-gradient(145deg, ${colores[Math.floor(Math.random() * colores.length)]} 0%, #fbd3e0 100%)`;
+        sobre.style.transform = `scale(${0.6 + Math.random() * 0.8})`;
+        sobre.style.width = (38 + Math.random() * 20) + 'px';
+        sobre.style.height = (28 + Math.random() * 14) + 'px';
+        document.body.appendChild(sobre);
+        setTimeout(() => sobre.remove(), duracion + 2000);
+      }
+    }
+
+    function createSparkleBurst(x, y) {
+      if (reduceMotion) return;
+      const star = document.createElement('span');
+      star.className = 'click-sparkle';
+      star.style.left = x + 'px'; star.style.top = y + 'px';
+      document.body.appendChild(star);
+      setTimeout(() => star.remove(), 950);
+    }
+    document.addEventListener('pointerdown', (event) => {
+      if (event.target.closest('#btn-volver')) return;
+      createSparkleBurst(event.clientX, event.clientY);
+    });
+  </script>
+</body>
+
+</html>
